@@ -25,4 +25,4 @@ button:active,.btn:active{transform:scale(.97)}
 .vm a{text-decoration:underline;text-underline-offset:4px;padding:10px 0;display:inline-block}
 .err{font-size:14px;min-height:1.4em;margin-top:8px}
 @media(prefers-reduced-motion:reduce){.js [data-r]{opacity:1}.intro,.js .intro{display:none}*{animation:none!important;transition-duration:.01ms!important}}
-.ln{padding-bottom:.16em}.ln-mask{margin-bottom:-.16em}
+.ln{padding-bottom:.16em}.ln-mask{margin-bottom:-.16em;overflow-clip-margin:.1em}

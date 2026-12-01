@@ -11,7 +11,7 @@ for(const f of readdirSync(R+"fuente").filter(f=>f.endsWith(".html"))){const n=f
  s=s.replace(/\{\{img:(.+?)\}\}/g,(_,x)=>im(...x.split("|")));
  const libs=["gsap.min.js","ScrollTrigger.min.js","SplitText.min.js",...(meta.libs||[]),"lenis.min.js","base.js"].map(x=>`<script src="${L}${x}"></script>`).join("\n");
  const[css,resto]=s.split("<!--cuerpo-->");const[cuerpo,js]=resto.split("<!--js-->");
- const pie=raiz?"":`<div class="vm"><span>Sitio de demostración: el negocio, los precios y los datos son ficticios.</span><span><a href="creditos.html">Créditos de fotos</a> &nbsp; <a href="../index.html">Ver los 6 demos</a> &nbsp; <a href="https://vmprojects.site" target="_blank" rel="noopener">Diseño: V&amp;M Projects</a></span></div>`;
+ const pie=raiz?"":`<div class="vm"><span>Sitio de demostración: el negocio, los precios y los datos son ficticios.</span><span><a href="creditos.html">Créditos de fotos</a> &nbsp; <a href="../index.html">Ver todos los demos</a> &nbsp; <a href="https://vmprojects.site" target="_blank" rel="noopener">Diseño: V&amp;M Projects</a></span></div>`;
  const out=`<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${meta.titulo}</title><meta name="description" content="${meta.desc}"><meta name="robots" content="noindex"><meta name="theme-color" content="${meta.color}">
