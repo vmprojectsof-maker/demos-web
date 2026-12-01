@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brasa Nativa, cocina de fuego</title><meta name="description" content="Restaurante de cocina a la leña: carta, platos y reservas. Sitio de demostración de V&M Projects."><meta name="robots" content="noindex"><meta name="theme-color" content="#0f0b09">
+<meta property="og:title" content="Brasa Nativa, cocina de fuego"><meta property="og:description" content="Restaurante de cocina a la leña: carta, platos y reservas. Sitio de demostración de V&M Projects."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e4572a'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.VM||!VM.ok)document.documentElement.classList.remove('js')},4000)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400..600&display=swap">
+<link rel="stylesheet" href="../lib/base.css">
+<style>
+:root{--n:#0f0b09;--h:#f1e7d9;--f:#ef6a35;--l:#f1e7d926;--m:clamp(20px,4.4vw,72px)}
+body{background:var(--n);color:var(--h);font:400 17px/1.6 Figtree,system-ui,sans-serif}
+h1,h2,h3,.g{font-family:Gloock,Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1}
+h2{font-size:clamp(42px,6.6vw,112px)}
+.intro{position:fixed;inset:0;z-index:100;background:var(--n);place-items:center}
+.intro i{width:1px;height:1px;border-radius:50%;background:var(--f);box-shadow:0 0 40px 14px #ef6a3599}
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:22px var(--m);transition:transform .5s cubic-bezier(.22,1,.36,1),background-color .4s}
+.nav.solida{background:#0f0b09f2}.nav.fuera{transform:translateY(-101%)}
+.nav ul{display:flex;gap:32px}.nav a{padding:12px 0;display:inline-block;transition:color .3s}.nav a:hover{color:var(--f)}.marca{font:400 25px/1 Gloock,serif}.nav .d{justify-self:end}
+.burger{display:none;justify-self:end;width:48px;height:48px;position:relative}.burger::before,.burger::after{content:"";position:absolute;left:10px;right:10px;height:2px;background:currentColor;top:19px;transition:transform .4s}.burger::after{top:28px}.menu .burger::before{transform:translateY(4.5px) rotate(45deg)}.menu .burger::after{transform:translateY(-4.5px) rotate(-45deg)}
+.menu .nav{color:var(--n);background:none}.panel{position:fixed;inset:0;z-index:40;background:var(--f);color:var(--n);display:flex;flex-direction:column;justify-content:center;padding:var(--m);clip-path:circle(0 at 92% 46px);transition:clip-path .8s cubic-bezier(.76,0,.24,1)}.menu .panel{clip-path:circle(150% at 92% 46px)}.panel a{font:400 50px/1.3 Gloock,serif;padding:4px 0}
+.btn{display:inline-flex;align-items:center;min-height:56px;padding:0 30px;border-radius:99px;background:var(--f);color:#180a03;font-weight:600;transition:background-color .3s,transform .16s}.btn:hover{background:var(--h)}
+/* portada */
+.hero{height:100svh;min-height:600px;position:relative;overflow:hidden}
+.foto{position:absolute;inset:0;clip-path:inset(17% 38% 17% 38% round 400px)}
+.foto,.dentro,.hero h1 span{will-change:transform}.foto img{will-change:transform;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(#0f0b0930,#0f0b0900 40%,#0f0b09b0)}
+.hero h1{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 var(--m);font-size:clamp(58px,13.2vw,250px);letter-spacing:-.035em;pointer-events:none;z-index:2}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.sub{position:absolute;z-index:4;left:var(--m);right:var(--m);bottom:clamp(28px,5vh,54px);display:flex;justify-content:space-between;align-items:end;gap:24px}.sub p{max-width:20em;font-size:18px}
+.dentro{position:absolute;inset:0;z-index:4;display:grid;place-items:center;text-align:center;padding:var(--m);opacity:0}.dentro p{font:400 clamp(38px,6vw,104px)/1.02 Gloock,serif;letter-spacing:-.02em;max-width:11em;text-shadow:0 2px 40px #000a}
+/* historia */
+.hist{padding:clamp(100px,14vw,230px) var(--m);display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2vw,32px)}
+.hist h2{grid-column:1/9}.hist .t{grid-column:8/13;margin-top:34px;font-size:19px;opacity:.86}
+.hist .a{grid-column:1/8;height:min(80vh,58vw);margin-top:clamp(30px,5vw,80px)}.hist .b{grid-column:9/13;height:min(60vh,44vw);margin-top:clamp(90px,15vw,240px)}
+/* rueda de platos */
+.plat{height:100svh;min-height:640px;position:relative;overflow:hidden;background:#1a110d}
+.rueda{position:absolute;width:190vh;height:190vh;right:-112vh;top:50%;margin-top:-95vh;border-radius:50%;will-change:transform}
+.rueda::before{content:"";position:absolute;inset:27vh;border-radius:50%;border:1px solid var(--l)}
+.plato{position:absolute;left:50%;top:50%;width:54vh;height:54vh;margin:-27vh;border-radius:50%;overflow:hidden;background:#000}
+.plato img{width:100%;height:100%;object-fit:cover}
+.txt{position:absolute;left:var(--m);top:50%;transform:translateY(-50%);width:min(40vw,620px)}
+.txt h2{font-size:clamp(34px,3.4vw,52px);margin-bottom:34px;color:var(--f)}
+.pt{display:grid}.pt article{grid-area:1/1;opacity:0;visibility:hidden}.pt article:first-child{opacity:1;visibility:visible}.pt h3{font-size:clamp(46px,6.2vw,104px);margin-bottom:20px}.pt p{max-width:23em;font-size:19px}.pt b{display:block;margin-top:22px;font:400 30px/1 Gloock,serif}
+.puntos{display:flex;gap:10px;margin-top:40px}.puntos i{width:34px;height:3px;background:var(--l);transition:background-color .3s}.puntos i.si{background:var(--f)}
+/* carta */
+.carta{background:var(--h);color:var(--n);padding:clamp(90px,11vw,180px) var(--m)}
+.carta .cab{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,76px)}
+.tabs{display:flex;position:relative;gap:4px;background:#0f0b0910;border-radius:99px;padding:5px}
+.tabs button{min-height:48px;padding:0 22px;border-radius:99px;position:relative;z-index:1;transition:color .3s}.tabs button[aria-selected=true]{color:var(--h)}
+.tabs span{position:absolute;left:0;top:5px;bottom:5px;width:10px;background:var(--n);border-radius:99px;transition:transform .5s cubic-bezier(.22,1,.36,1),width .5s cubic-bezier(.22,1,.36,1)}
+.pl{display:none;grid-template-columns:1fr 1fr;gap:0 clamp(40px,6vw,110px)}.pl.si{display:grid}
+.it{border-top:1px solid #0f0b0926;padding:24px 0;display:grid;grid-template-columns:1fr auto;gap:4px 20px;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+@media(hover:hover){.it:hover{transform:translateX(10px)}}.it h3{font-size:clamp(24px,2.2vw,34px)}.it b{font:400 24px/1.2 Gloock,serif}.it p{opacity:.72;grid-column:1}
+/* salon */
+.salon{height:130vh;position:relative}.salon .frame{position:sticky;top:0;height:100vh}.salon .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(#0f0b09cc,#0f0b0900 30%,#0f0b0900 60%,#0f0b09)}
+.salon h2{position:absolute;z-index:2;left:var(--m);bottom:10vh;max-width:9em}
+/* reserva */
+.res{padding:clamp(90px,11vw,180px) var(--m);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(40px,6vw,110px);align-items:start}
+.res h2{margin-bottom:44px}.res legend{font-size:17px;margin-bottom:14px;opacity:.8}.res fieldset{margin-bottom:36px}
+.paso{display:inline-flex;align-items:center;gap:22px;font:400 46px/1 Gloock,serif}.paso button{width:54px;height:54px;border-radius:50%;border:1px solid #f1e7d960;font:400 26px/1 Figtree;transition:background-color .3s,color .3s}.paso button:hover{background:var(--h);color:var(--n)}.paso output{min-width:1.4em;text-align:center}
+.tira{display:flex;gap:10px;overflow-x:auto;padding:4px;margin:-4px;scrollbar-width:none}.tira button{flex:none;width:78px;height:96px;border:1px solid var(--l);border-radius:16px;font-size:15px;transition:background-color .25s,color .25s,border-color .25s}.tira b{display:block;font:400 30px/1.15 Gloock,serif}
+.hr{display:flex;flex-wrap:wrap;gap:10px}.hr button{min-height:50px;padding:0 22px;border:1px solid var(--l);border-radius:99px;transition:background-color .25s,color .25s}
+[aria-pressed=true]{background:var(--f)!important;color:#180a03!important;border-color:var(--f)!important}
+.tick{background:var(--h);color:var(--n);padding:40px;border-radius:22px;position:sticky;top:110px;-webkit-mask:radial-gradient(circle 13px at 0 66%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 66%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 13px at 0 66%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 66%,#0000 98%,#000) right/51% 100% no-repeat}
+.tick .g{font-size:36px;margin-bottom:30px}.tick dl{display:grid;gap:18px}.tick dt{font-size:15px;opacity:.7}.tick dd{font:400 27px/1.15 Gloock,serif}.tick .btn{width:100%;justify-content:center;margin-top:52px}.tick .btn:hover{background:var(--n);color:var(--h)}
+footer{border-top:1px solid var(--l)}.pie{padding:clamp(60px,8vw,120px) var(--m);display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}.pie .g{font-size:clamp(40px,5vw,80px)}
+@media(max-width:900px){.nav{grid-template-columns:1fr auto}.nav ul,.nav .d{display:none}.burger{display:block}.foto{clip-path:inset(20% 17% 25% 17% round 400px)}.hero h1{flex-direction:column;justify-content:center;gap:26vh;font-size:23vw;padding-bottom:8vh}.hero h1 span:first-child{align-self:start}.hero h1 span:last-child{align-self:end}.sub p{display:none}.sub .btn{width:100%;justify-content:center}
+.hist h2,.hist .t,.hist .a,.hist .b{grid-column:1/-1}.hist .a{height:100vw}.hist .b{height:80vw;margin:12px 0 0 30%}
+.rueda{width:150vw;height:150vw;right:auto;left:50%;margin:0 0 0 -75vw;top:-78vw}.rueda::before{inset:20vw}.plato{width:66vw;height:66vw;margin:-33vw}.txt{top:auto;bottom:6vh;transform:none;width:auto;right:var(--m)}.txt h2{font-size:24px;margin-bottom:16px}.pt h3{font-size:44px;margin-bottom:12px}.pt p{font-size:17px}.puntos{margin-top:24px}
+.pl.si{grid-template-columns:1fr}.tabs{width:100%;overflow-x:auto;scrollbar-width:none}.tabs button{padding:0 16px}.res,.pie{grid-template-columns:minmax(0,1fr)}.tick{position:static;padding:30px}}
+</style>
+</head><body><a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="intro" aria-hidden="true"><i></i></div>
+<header class="nav" data-nav><ul><li><a href="#platos">Platos</a></li><li><a href="#carta">Carta</a></li></ul><a class="marca" href="#inicio">Brasa Nativa</a><a class="d" href="#reserva">Reservar mesa</a><button class="burger" data-burger aria-expanded="false" aria-controls="panel" aria-label="Menú"></button></header>
+<nav class="panel" id="panel" data-menu aria-label="Menú"><a href="#platos">Platos</a><a href="#carta">Carta</a><a href="#reserva">Reservar</a></nav>
+<main id="contenido">
+<section class="hero" id="inicio"><div class="foto"><img src="img/fuego.webp" srcset="img/fuego-m.webp 900w, img/fuego.webp 2000w" sizes="100vw" width="2000" height="1125" alt="Carne sobre la parrilla con llamas" decoding="async" fetchpriority="high"></div><h1 aria-label="Brasa Nativa"><span>Brasa</span><span>Nativa</span></h1><canvas aria-hidden="true"></canvas><div class="sub"><p>Cocina de leña, producto de la región.</p><a class="btn" href="#reserva">Reservar mesa</a></div><div class="dentro"><p>Todo lo que servimos pasó por el fuego</p></div></section>
+<section class="hist"><h2 data-l>Leña de roble, paciencia y buen producto</h2><p class="t" data-r>Encendemos a mediodía para cocinar de noche. Cada corte, cada verdura y cada postre busca su punto exacto de calor, sin prisa.</p><div class="frame a" data-par data-abre><img src="img/chef.webp" srcset="img/chef-m.webp 900w, img/chef.webp 1600w" sizes="58vw" width="1600" height="1067" alt="Cocinero emplatando con precisión" decoding="async" loading="lazy"></div><div class="frame b" data-par data-abre="inset(0 0 100% 0)"><img src="img/parrilla.webp" srcset="img/parrilla-m.webp 900w, img/parrilla.webp 1400w" sizes="34vw" width="1400" height="2098" alt="Brochetas sobre brasas encendidas" decoding="async" loading="lazy"></div></section>
+<section class="plat" id="platos"><div class="rueda" aria-hidden="true"><div class="plato"><img src="img/plato1.webp" srcset="img/plato1-m.webp 900w, img/plato1.webp 1200w" sizes="54vh" width="1200" height="1638" alt="" decoding="async" loading="lazy"></div><div class="plato"><img src="img/plato3.webp" srcset="img/plato3-m.webp 900w, img/plato3.webp 1200w" sizes="54vh" width="1200" height="1200" alt="" decoding="async" loading="lazy"></div><div class="plato"><img src="img/plato2.webp" srcset="img/plato2-m.webp 900w, img/plato2.webp 1400w" sizes="54vh" width="1400" height="932" alt="" decoding="async" loading="lazy"></div><div class="plato"><img src="img/plato4.webp" srcset="img/plato4-m.webp 900w, img/plato4.webp 1200w" sizes="54vh" width="1200" height="1800" alt="" decoding="async" loading="lazy"></div><div class="plato"><img src="img/plato5.webp" srcset="img/plato5-m.webp 900w, img/plato5.webp 1200w" sizes="54vh" width="1200" height="1800" alt="" decoding="async" loading="lazy"></div></div>
+<div class="txt"><h2>Los que no salen de la carta</h2><div class="pt"><article><h3>Pulpo al carbón</h3><p>Salsa de pimiento quemado, hierbas frescas y pan de leña.</p><b>L 420</b></article><article><h3>Vieiras tibias</h3><p>Mantequilla tostada, limón y un caldo claro que se sirve en la mesa.</p><b>L 390</b></article><article><h3>Lomo a fuego lento</h3><p>Vegetales de la huerta asados y reducción de vino tinto.</p><b>L 560</b></article><article><h3>Tartar rojo</h3><p>Tomate, betabel ahumado y aceite de albahaca.</p><b>L 280</b></article><article><h3>Croqueta dorada</h3><p>Crujiente por fuera, crema de queso ahumado por dentro.</p><b>L 240</b></article></div><div class="puntos" aria-hidden="true"><i class="si"></i><i></i><i></i><i></i><i></i></div></div></section>
+<section class="carta" id="carta"><div class="cab"><h2 data-l>La carta</h2><div class="tabs" role="tablist" aria-label="Secciones de la carta"><span></span><button role="tab" id="t0" aria-controls="c0" aria-selected="true">Entradas</button><button role="tab" id="t1" aria-controls="c1" aria-selected="false" tabindex="-1">Brasas</button><button role="tab" id="t2" aria-controls="c2" aria-selected="false" tabindex="-1">Dulces</button><button role="tab" id="t3" aria-controls="c3" aria-selected="false" tabindex="-1">Copas</button></div></div>
+<div class="pl si" id="c0" role="tabpanel" aria-labelledby="t0"><div class="it"><h3>Pan de leña</h3><b>L 90</b><p>Mantequilla batida con sal de mar</p></div><div class="it"><h3>Croqueta dorada</h3><b>L 240</b><p>Queso ahumado</p></div><div class="it"><h3>Tartar rojo</h3><b>L 280</b><p>Tomate, betabel y albahaca</p></div><div class="it"><h3>Elote tatemado</h3><b>L 160</b><p>Chile dulce y queso seco</p></div><div class="it"><h3>Vieiras tibias</h3><b>L 390</b><p>Mantequilla tostada y limón</p></div><div class="it"><h3>Ensalada de brasa</h3><b>L 190</b><p>Lechuga asada, nuez y cítricos</p></div></div>
+<div class="pl" id="c1" role="tabpanel" aria-labelledby="t1"><div class="it"><h3>Lomo a fuego lento</h3><b>L 560</b><p>Vegetales asados y vino tinto</p></div><div class="it"><h3>Pulpo al carbón</h3><b>L 420</b><p>Pimiento quemado</p></div><div class="it"><h3>Costilla de res</h3><b>L 620</b><p>Doce horas, glaseado de café</p></div><div class="it"><h3>Pescado entero</h3><b>L 480</b><p>Hoja de plátano y hierbas</p></div><div class="it"><h3>Coliflor rostizada</h3><b>L 270</b><p>Crema de semillas</p></div><div class="it"><h3>Pollo de patio</h3><b>L 360</b><p>Adobo de achiote</p></div></div>
+<div class="pl" id="c2" role="tabpanel" aria-labelledby="t2"><div class="it"><h3>Higos a la brasa</h3><b>L 170</b><p>Crema fresca y miel</p></div><div class="it"><h3>Chocolate ahumado</h3><b>L 190</b><p>Sal y aceite de oliva</p></div><div class="it"><h3>Piña tatemada</h3><b>L 150</b><p>Ron y helado de coco</p></div><div class="it"><h3>Flan quemado</h3><b>L 140</b><p>Caramelo oscuro</p></div></div>
+<div class="pl" id="c3" role="tabpanel" aria-labelledby="t3"><div class="it"><h3>Humo de naranja</h3><b>L 180</b><p>Ron añejo, naranja y canela</p></div><div class="it"><h3>Nativa</h3><b>L 170</b><p>Maracuyá y jengibre</p></div><div class="it"><h3>Tinto de la casa</h3><b>L 160</b><p>Por copa</p></div><div class="it"><h3>Agua de tamarindo</h3><b>L 70</b><p>Sin alcohol</p></div></div></section>
+<section class="salon"><div class="frame" data-par><img src="img/salon2.webp" srcset="img/salon2-m.webp 900w, img/salon2.webp 1800w" sizes="100vw" width="1800" height="1206" alt="Salón del restaurante con luz tenue" decoding="async" loading="lazy"><h2 data-l>Quédese a la sobremesa</h2></div></section>
+<section class="res" id="reserva"><div><h2 data-l>Su mesa</h2><fieldset><legend>Personas</legend><div class="paso"><button type="button" data-d="-1" aria-label="Una persona menos">−</button><output id="per" aria-live="polite">2</output><button type="button" data-d="1" aria-label="Una persona más">+</button></div></fieldset><fieldset><legend>Día</legend><div class="tira" id="dias"></div></fieldset><fieldset><legend>Hora</legend><div class="hr" id="horas"><button type="button" aria-pressed="false">18:00</button><button type="button" aria-pressed="false">18:45</button><button type="button" aria-pressed="true">19:30</button><button type="button" aria-pressed="false">20:15</button><button type="button" aria-pressed="false">21:00</button></div></fieldset></div>
+<aside class="tick"><p class="g">Brasa Nativa</p><dl><div><dt>Cuándo</dt><dd id="rd"></dd></div><div><dt>Hora</dt><dd id="rh">19:30</dd></div><div><dt>Mesa para</dt><dd id="rp">2 personas</dd></div></dl><button class="btn" id="conf">Confirmar mesa</button><p class="err" role="status"></p></aside></section>
+</main>
+<footer><div class="pie"><p class="g">Nos vemos junto al fuego</p><p>Barrio El Centro<br>Martes a domingo, 12:00 a 23:00</p><p>mesa@brasanativa.example</p></div><div class="vm"><span>Sitio de demostración: el negocio, los precios y los datos son ficticios.</span><span><a href="creditos.html">Créditos de fotos</a> &nbsp; <a href="../index.html">Ver los 6 demos</a> &nbsp; <a href="https://vmprojects.site" target="_blank" rel="noopener">Diseño: V&amp;M Projects</a></span></div></footer>
+<script src="../lib/gsap.min.js"></script>
+<script src="../lib/ScrollTrigger.min.js"></script>
+<script src="../lib/SplitText.min.js"></script>
+<script src="../lib/lenis.min.js"></script>
+<script src="../lib/base.js"></script>
+<script>
+VM.inicia(function(){var $=VM.$,$$=VM.$$,mm=gsap.matchMedia();
+/* reserva */
+var dd=VM.dias(14).filter(function(d){return d.getDay()!==1}),cont=$('#dias');dd.forEach(function(d,i){var b=document.createElement('button');b.type='button';b.dataset.v=i;b.setAttribute('aria-pressed',i===0);b.innerHTML=VM.fecha(d,{weekday:'short'})+'<b>'+d.getDate()+'</b>'+VM.fecha(d,{month:'short'});b.setAttribute('aria-label',VM.fecha(d));cont.appendChild(b)});
+function pon(id,t){var e=$(id);if(e.textContent===t)return;e.textContent=t;if(!VM.rm)gsap.fromTo(e,{y:14,opacity:0},{y:0,opacity:1,duration:.4})}
+pon('#rd',VM.fecha(dd[0]));VM.chips(cont,function(v){pon('#rd',VM.fecha(dd[+v]))});VM.chips('#horas',function(v){pon('#rh',v)});
+var n=2;$('.paso').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;n=Math.max(1,Math.min(12,n+ +b.dataset.d));$('#per').textContent=n;pon('#rp',n+(n===1?' persona':' personas'))});
+$('#conf').addEventListener('click',function(){$('.tick .err').textContent='Listo. En el sitio real esta reserva llegaría al restaurante.';if(!VM.rm)gsap.fromTo('.tick',{rotate:-1.5,y:-10},{rotate:0,y:0,duration:.7})});
+/* carta */
+var tabs=$$('.tabs button'),pill=$('.tabs span');function mueve(b){pill.style.width=b.offsetWidth+'px';pill.style.transform='translateX('+b.offsetLeft+'px)'}
+function elige(b){tabs.forEach(function(t){var s=t===b;t.setAttribute('aria-selected',s);t.tabIndex=s?0:-1;$('#'+t.getAttribute('aria-controls')).classList.toggle('si',s)});mueve(b);if(!VM.rm)gsap.fromTo('.pl.si .it',{y:24,opacity:0},{y:0,opacity:1,stagger:.05,duration:.6,clearProps:'transform'});ScrollTrigger.refresh()}
+tabs.forEach(function(b,i){b.addEventListener('click',function(){elige(b)});b.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){var t=tabs[(i+d+tabs.length)%tabs.length];t.focus();elige(t)}})});mueve(tabs[0]);addEventListener('resize',function(){mueve($('.tabs [aria-selected=true]'))});
+/* rueda */
+var R=$('.rueda'),pl=$$('.plato'),ar=$$('.pt article'),pu=$$('.puntos i'),act=0;
+function coloca(){var movil=innerWidth<=900,r=movil?innerWidth*.55:innerHeight*.68,base=movil?90:180;pl.forEach(function(p,i){var a=(base+i*72)*Math.PI/180;gsap.set(p,{x:Math.cos(a)*r,y:Math.sin(a)*r,rotation:i*72})})}
+coloca();ScrollTrigger.addEventListener('refreshInit',coloca);
+function cambia(i){if(i===act)return;var s=i>act?1:-1,v=ar[act];act=i;pu.forEach(function(p,k){p.classList.toggle('si',k===i)});ar.forEach(function(a){if(a!==v&&a!==ar[i]){gsap.killTweensOf(a);gsap.set(a,{autoAlpha:0})}});gsap.to(v,{autoAlpha:0,y:-34*s,duration:.3,overwrite:true});gsap.fromTo(ar[i],{autoAlpha:0,y:44*s},{autoAlpha:1,y:0,duration:.65,delay:.12,overwrite:true})}
+ScrollTrigger.create({trigger:'.plat',start:'top top',end:'+=320%',pin:true,anticipatePin:1,scrub:true,animation:gsap.to(R,{rotation:-288,ease:'none'}),onUpdate:function(s){cambia(Math.round(s.progress*4))},snap:VM.rm?undefined:{snapTo:.25,duration:{min:.2,max:.55},delay:.06,ease:'power2.inOut'}});
+if(VM.rm){$('.foto').style.clipPath='none';return}
+/* portada */
+gsap.set('.foto img',{scale:1.25});
+gsap.timeline().to('.intro i',{width:130,height:130,duration:.8,ease:'power2.in'}).to('.intro',{opacity:0,duration:.45}).set('.intro',{display:'none'}).from('.foto',{scale:.6,opacity:0,duration:1.4,ease:'expo.out'},'-=.4').to('.foto img',{scale:1.1,duration:1.8,ease:'expo.out'},'<').from('.hero h1 span',{yPercent:60,opacity:0,stagger:.12,duration:1.2,ease:'power4.out'},'<.1').from('.sub>*',{y:24,opacity:0,stagger:.1},'-=.7');
+var ini=function(){return getComputedStyle($('.foto')).clipPath};
+gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'+=130%',pin:true,scrub:.5,anticipatePin:1}})
+ .fromTo('.foto',{clipPath:innerWidth<=900?'inset(20% 17% 25% 17% round 400px 400px 400px 400px)':'inset(15% 38.5% 15% 38.5% round 400px 400px 400px 400px)'},{clipPath:'inset(0% 0% 0% 0% round 0px 0px 0px 0px)',ease:'power1.inOut',duration:1},0)
+ .to('.hero h1 span:first-child',{x:function(){return-innerWidth*(innerWidth<901?1.15:.6)},ease:'power1.in',duration:.8},0).to('.hero h1 span:last-child',{x:function(){return innerWidth*(innerWidth<901?1.15:.6)},ease:'power1.in',duration:.8},0)
+ .to('.sub',{opacity:0,duration:.25,pointerEvents:'none'},0).fromTo('.dentro',{opacity:0,y:60},{opacity:1,y:0,duration:.4},.75);
+/* chispas */
+var c=$('.hero canvas'),x=c.getContext('2d'),W,Hh,dpr=Math.min(1.5,devicePixelRatio||1),P=[],on=true,N=innerWidth<700?32:64;
+function tam(){W=c.clientWidth;Hh=c.clientHeight;c.width=W*dpr;c.height=Hh*dpr;x.setTransform(dpr,0,0,dpr,0,0)}tam();addEventListener('resize',tam);
+function nace(p,y){p.x=W*(.1+Math.random()*.8);p.y=y==null?Hh+10:y;p.v=.5+Math.random()*1.5;p.r=.7+Math.random()*1.9;p.f=Math.random()*6.3;p.a=.35+Math.random()*.65;return p}
+for(var i=0;i<N;i++)P.push(nace({},Math.random()*Hh));
+new IntersectionObserver(function(e){on=e[0].isIntersecting}).observe(c);
+gsap.ticker.add(function(t){if(!on||document.hidden)return;x.clearRect(0,0,W,Hh);for(var i=0;i<N;i++){var p=P[i];p.y-=p.v;p.x+=Math.sin(t*1.3+p.f)*.45;if(p.y<-10)nace(p);x.globalAlpha=p.a*Math.min(1,p.y/(Hh*.5))*(.6+.4*Math.sin(t*5+p.f));x.fillStyle=p.r>1.8?'#ffd09a':'#ff7a3c';x.fillRect(p.x,p.y,p.r,p.r*1.7)}});
+VM.iman('.sub .btn');
+});
+</script>
+</body></html>
