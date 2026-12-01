@@ -24,7 +24,7 @@ for(const f of readdirSync(F).filter(f=>f.endsWith(".mjs")&&f!=="armar.mjs")){
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${t.titulo}, V&amp;M Projects</title><meta name="robots" content="noindex"><meta name="theme-color" content="${t.color}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?${t.fuentes}&family=Montserrat:wght@600&display=swap">
 <link rel="stylesheet" href="lib/deck.css"><style>${t.css}</style></head><body>
-<main id="st">${sl.join("\n")}<div class="fijo" aria-hidden="true">${t.fijo||""}</div><div id="tr" aria-hidden="true"></div></main>
+<main id="st">${sl.map((h,i)=>i?h.replace(/<img([^>]*?) src="/g,'<img$1 data-src="'):h).join("\n")}<div class="fijo" aria-hidden="true">${t.fijo||""}</div><div id="tr" aria-hidden="true"></div></main>
 <div class="nota" role="note"></div><p class="giro">Gire el teléfono para verla más grande</p>
 <nav class="ui" aria-label="Controles"><button data-a="-1" aria-label="Anterior">←</button><span></span><button data-a="1" aria-label="Siguiente">→</button><button data-a="n" aria-label="Notas para quien presenta" title="Notas (N)">N</button><button data-a="f" aria-label="Pantalla completa" title="Pantalla completa (F)">⛶</button></nav>
 <script src="../lib/gsap.min.js"></script><script src="../lib/SplitText.min.js"></script><script src="lib/deck.js"></script>

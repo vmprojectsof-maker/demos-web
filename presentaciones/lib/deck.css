@@ -3,7 +3,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}img,svg{display:block}a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 h1,h2,h3{font-family:var(--ti);font-weight:var(--pe,400);text-wrap:balance}
 h1{font-size:var(--h1,190px);line-height:var(--lh,.95);letter-spacing:var(--ls,-.03em)}h2{font-size:var(--h2,104px);line-height:1.02;letter-spacing:var(--ls,-.03em)}h3{font-size:44px;line-height:1.1;letter-spacing:-.015em}
-#st{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--bg)}
+#st{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--bg);opacity:0;transition:opacity .35s}.listo #st{opacity:1}
 .s{position:absolute;inset:0;visibility:hidden;padding:110px 120px;overflow:hidden;background:var(--bg);color:var(--fg)}
 .s.on{visibility:visible}
 .s:not(.on) *{animation-play-state:paused!important}
