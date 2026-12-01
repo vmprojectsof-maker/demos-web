@@ -133,7 +133,7 @@ footer{background:var(--tinta);color:var(--papel)}
 <script src="../lib/lenis.min.js"></script>
 <script src="../lib/base.js"></script>
 <script>
-VM.inicia(function(){var $=VM.$,$$=VM.$$,mm=gsap.matchMedia();
+VM.inicia(function(){var D=document,$=VM.$,$$=VM.$$,mm=gsap.matchMedia();
 VM.acordeon('.lista .area>button');VM.acordeon('.preg .area>button');
 VM.chips('#tema');
 $('form').addEventListener('submit',function(e){e.preventDefault();var n=$('#nom'),t=$('#tel'),er=$('.err');if(!n.value.trim()||t.value.replace(/\D/g,'').length<7){er.textContent='Escriba su nombre y un teléfono válido.';(n.value.trim()?t:n).focus();return}
@@ -159,9 +159,15 @@ mm.add('(min-width:901px)',function(){var r=$('.riel');var tw=gsap.to(r,{x:funct
 mm.add('(max-width:900px)',function(){$$('.cap').forEach(function(c){gsap.from(c.children,{y:40,opacity:0,stagger:.12,scrollTrigger:{trigger:c,start:'top 85%',once:true}})})});
 var w=SplitText.create('[data-palabras]',{type:'words'});gsap.fromTo(w.words,{opacity:.13},{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'.prom',start:'top 62%',end:'bottom 78%',scrub:true}});
 gsap.from('.gran',{yPercent:60,ease:'none',scrollTrigger:{trigger:'.gran',start:'top bottom',end:'bottom bottom',scrub:true}});
-if(VM.fino){var s=$('.sigue'),x=gsap.quickTo(s,'x',{duration:.7}),y=gsap.quickTo(s,'y',{duration:.7}),li=$('.lista');gsap.set(s,{scale:.85});
- li.addEventListener('pointermove',function(e){x(e.clientX-150+90);y(e.clientY-190)});li.addEventListener('pointerleave',function(){gsap.to(s,{opacity:0,scale:.85,duration:.35})});
- $$('.lista button').forEach(function(b){b.addEventListener('pointerenter',function(){gsap.to(s,{opacity:1,scale:1,duration:.45});$$('img',s).forEach(function(i){i.classList.toggle('si',i.dataset.n===b.dataset.f)})})})}
+/* foto que sigue al mouse: se decide siempre por lo que hay bajo el puntero, tambien al bajar sin moverlo */
+if(VM.fino){var s=$('.sigue'),x=gsap.quickTo(s,'x',{duration:.7}),y=gsap.quickTo(s,'y',{duration:.7}),li=$('.lista'),cx=-1,cy=-1,ver=false,act=null;gsap.set(s,{scale:.85});
+ function oculta(){if(!ver)return;ver=false;act=null;gsap.to(s,{opacity:0,scale:.85,duration:.3,overwrite:'auto'})}
+ function mira(){if(cx<0)return oculta();var e=D.elementFromPoint(cx,cy),b=e&&e.closest&&e.closest('.lista .area>button');if(!b)return oculta();var px=cx-60,py=cy-190;
+  if(!ver){ver=true;x(px,px);y(py,py);gsap.to(s,{opacity:1,scale:1,duration:.4,overwrite:'auto'})}else{x(px);y(py)}
+  if(b!==act){act=b;$$('img',s).forEach(function(i){i.classList.toggle('si',i.dataset.n===b.dataset.f)})}}
+ addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;cx=e.clientX;cy=e.clientY;mira()},{passive:true});
+ D.documentElement.addEventListener('pointerleave',function(){cx=-1;oculta()});addEventListener('blur',oculta);
+ ScrollTrigger.create({trigger:li,start:'top bottom',end:'bottom top',onUpdate:mira,onLeave:oculta,onLeaveBack:oculta})}
 VM.iman('.ht .btn');
 });
 </script>
