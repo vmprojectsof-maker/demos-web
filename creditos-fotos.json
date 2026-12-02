@@ -807,5 +807,35 @@
    "w": 7008,
    "h": 4672
   }
+ ],
+ "cafe": [
+  {
+   "archivo": "niebla",
+   "autor": "Andrew A",
+   "link": "https://unsplash.com/photos/a-forest-filled-with-lots-of-trees-covered-in-fog-XNZjueEeLO8",
+   "w": 4206,
+   "h": 2804
+  },
+  {
+   "archivo": "grano",
+   "autor": "blackieshoot",
+   "link": "https://unsplash.com/photos/brown-seed-on-black-surface-vimMDduzk_k",
+   "w": 3983,
+   "h": 5233
+  },
+  {
+   "archivo": "granos",
+   "autor": "Nathan Dumlao",
+   "link": "https://unsplash.com/photos/brown-coffee-beans-on-brown-wooden-surface-PDipEilB0b8",
+   "w": 5464,
+   "h": 8192
+  },
+  {
+   "archivo": "taza",
+   "autor": "Jordan Merrick",
+   "link": "https://unsplash.com/photos/white-ceramic-coffee-mug-with-capuccino-6cY1xBGn9ZI",
+   "w": 3872,
+   "h": 2592
+  }
  ]
 }
