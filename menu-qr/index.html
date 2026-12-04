@@ -5,22 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>V&amp;M Menú · Menú por QR para restaurantes</title>
 <meta name="description" content="V&M Menú: el cliente escanea el QR de su mesa, ordena y paga desde el celular; el pedido llega al instante a la pantalla de cocina. Demo de V&M Projects.">
-<meta name="theme-color" content="#221C18">
+<meta name="theme-color" content="#13201A">
 <meta property="og:title" content="V&amp;M Menú · Menú por QR para restaurantes">
 <meta property="og:description" content="Menú digital, pedidos a cocina en vivo y ventas del día. Por V&M Projects.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="img/baleada-todo.webp">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23221C18'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23F7F2EA'%3EV%3Ctspan fill='%23E3A72F'%3E%26%3C/tspan%3EM%3C/text%3E%3C/svg%3E">
+<meta property="og:image" content="img/tipico.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2313201A'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23F5F0E6'%3EV%3Ctspan fill='%23D9C18E'%3E%26%3C/tspan%3EM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --crema:#F7F2EA;--papel:#FFFDF9;--tinta:#221C18;--tinta2:#5E544C;--tinta3:#8A7F75;--linea:#E7DDD0;
-  --barro:#B6462A;--barro2:#963820;--barro3:#F6E3DA;--maiz:#E3A72F;--maiz2:#FBEFD3;--verde:#2F7A55;--verde2:#DDEFE4;
-  --noche:#15120F;--noche2:#211D19;--noche3:#2E2822;--noche4:#3D362E;
-  --r:16px;--r2:10px;--sombra:0 1px 2px rgba(34,28,24,.06),0 6px 20px rgba(34,28,24,.07);
-  --f-tit:"Bricolage Grotesque",system-ui,sans-serif;--f:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --crema:#F5F0E6;--papel:#FFFDF8;--tinta:#13201A;--tinta2:#4B5751;--tinta3:#7C847E;--linea:#E2D9C7;
+  --barro:#1D3B2F;--barro2:#122A20;--barro3:#E4ECE6;--maiz:#B08D4C;--maiz2:#F2EADA;--verde:#3B7A57;--verde2:#E0EDE4;
+  --oro:#B08D4C;--oro2:#D9C18E;--rojo:#9B2C1F;
+  --noche:#0D1411;--noche2:#141E19;--noche3:#1C2822;--noche4:#2B3A33;
+  --r:6px;--r2:6px;--sombra:0 1px 0 rgba(19,32,26,.04),0 12px 32px -14px rgba(19,32,26,.22);
+  --f-tit:"Cormorant Garamond",Georgia,"Times New Roman",serif;--f:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -339,6 +340,129 @@ input[type=password]{width:100%;border:1.5px solid var(--linea);border-radius:12
 body[data-vista=cliente] .cats{top:0}
 body[data-vista=cliente] .cat{scroll-margin-top:70px}
 
+/* ===== Identidad Casa Ceiba (fina) ===== */
+body{font-size:15.5px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:600;letter-spacing:0;line-height:1.05;font-variant-numeric:lining-nums}
+.kpi b,.qr-mesa,.ped-mesa,.pago-demo .monto,.col h2 .n{font-variant-numeric:lining-nums tabular-nums}
+.sup{color:var(--oro);letter-spacing:.24em;font-size:.7rem;font-weight:600}
+.btn{border-radius:3px;font-weight:600;letter-spacing:.06em;font-size:.86rem;padding:.85em 1.55em;background:var(--barro);color:#F7F2E8;transition:background .2s,color .2s,box-shadow .2s,transform .1s}
+.btn:hover{background:var(--barro2)}
+.btn.sec{background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 1px rgba(19,32,26,.32)}
+.btn.sec:hover{background:rgba(19,32,26,.04);box-shadow:inset 0 0 0 1px var(--tinta)}
+.btn.chica{font-size:.78rem;padding:.5em 1.1em;min-height:36px;background:transparent;color:var(--barro);box-shadow:inset 0 0 0 1px rgba(29,59,47,.55)}
+.btn.chica:hover{background:var(--barro);color:#F7F2E8;box-shadow:none}
+.btn.grande{font-size:.9rem;padding:1.05em 1.3em}
+.enlace{color:var(--barro);font-weight:600}
+.marca{font-size:1.25rem;font-weight:700;letter-spacing:.01em}
+.marca span i{color:var(--oro2)}
+.demo nav a{font-weight:500;letter-spacing:.02em}
+.demo nav a.on{background:transparent;color:#F5F0E6;box-shadow:inset 0 -1.5px 0 var(--oro2);border-radius:0}
+.idioma{border:1px solid rgba(245,240,230,.35);font-weight:600;letter-spacing:.08em;border-radius:3px}
+/* Inicio */
+.ini-hero h1{font-size:clamp(2.5rem,5.6vw,4.4rem);font-weight:500;max-width:17ch}
+.ini-t{border-radius:4px;box-shadow:none;border:1px solid var(--linea);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.ini-t:hover{transform:translateY(-4px);box-shadow:var(--sombra)}
+.ini-t h2{font-size:1.75rem}
+.ini-t .ir{color:var(--barro);font-weight:600;letter-spacing:.04em;font-size:.9rem}
+.ini-juntos{background:var(--tinta);color:#E9E3D6;border-radius:4px;padding:22px 24px}
+.ini-juntos p{color:#C9C3B6}
+.ini-juntos .btn{background:var(--oro2);color:var(--tinta)}
+.ini-juntos .btn:hover{background:#E6D3A9}
+/* Cliente */
+.cli{max-width:1080px}
+.cli-cab{min-height:clamp(320px,44vw,460px);justify-content:center;text-align:center}
+.cli-cab img{transform:scale(1.02)}
+.cli-cab::after{background:linear-gradient(180deg,rgba(13,20,17,.45) 0%,rgba(13,20,17,.2) 38%,rgba(13,20,17,.9) 100%)}
+.cab-txt{padding:30px 20px 40px;display:flex;flex-direction:column;align-items:center;max-width:100%}
+.cab-txt h1{font-size:clamp(3rem,9vw,5rem);font-weight:500;letter-spacing:.02em;line-height:.95}
+.cab-txt p{opacity:.88;margin-top:14px;font-variant-caps:all-small-caps;letter-spacing:.2em;font-size:1.02rem;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.cab-txt p::before,.cab-txt p::after{content:"";width:26px;height:1px;background:var(--oro2);opacity:.8}
+.mesa-chip{background:transparent;color:var(--oro2);border:1px solid rgba(217,193,142,.55);font-weight:600;font-variant-caps:all-small-caps;letter-spacing:.18em;font-size:.95rem;padding:.2em 1.1em;margin-bottom:18px}
+.cab-idioma{background:rgba(13,20,17,.35);border-color:rgba(245,240,230,.4)}
+.aviso-pedido{border-radius:4px;margin:16px 16px 0;background:var(--barro3);color:var(--barro2)}
+.cats{background:rgba(245,240,230,.94);-webkit-backdrop-filter:saturate(1.2) blur(10px);backdrop-filter:saturate(1.2) blur(10px);justify-content:safe center;gap:2px;padding:6px 12px}
+.cats button{background:transparent;box-shadow:none;border-radius:0;padding:.7em 1em;font-weight:500;color:var(--tinta2);letter-spacing:.03em;font-size:.93rem}
+.cats button:hover{color:var(--tinta)}
+.cats button.on{background:transparent;color:var(--tinta);box-shadow:inset 0 -1.5px 0 var(--oro)}
+.cat{padding:56px 24px 8px}
+.cat h2{font-size:clamp(2rem,4.2vw,2.7rem);font-weight:500;text-align:center;margin-bottom:30px;display:flex;align-items:center;gap:18px}
+.cat h2::before,.cat h2::after{content:"";flex:1;height:1px;background:var(--linea)}
+.platos{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:40px 26px}
+.plato{flex-direction:column;gap:0;background:transparent;border-radius:0;padding:0;box-shadow:none}
+.plato .foto{width:100%;height:auto;aspect-ratio:4/3;border-radius:3px;background:var(--maiz2)}
+.plato .foto img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.plato:not(.agotado):hover .foto img{transform:scale(1.045)}
+.plato .info{padding:18px 2px 0;gap:6px}
+.plato h3{font-size:1.55rem;font-weight:600}
+.plato .info p{font-size:.9rem;line-height:1.6}
+.plato .pie{margin-top:12px;padding-top:12px;border-top:1px solid var(--linea)}
+.plato .pie b{font-weight:600;font-size:.98rem;letter-spacing:.03em;font-variant-numeric:tabular-nums}
+.plato.agotado .foto img{filter:grayscale(1) contrast(.9);opacity:.55}
+.etq-agotado{background:transparent;border:1px solid var(--linea);color:var(--tinta3);font-weight:600;font-variant-caps:all-small-caps;letter-spacing:.14em;border-radius:3px}
+.sin-foto{font-family:var(--f-tit);color:var(--oro);background:var(--maiz2)}
+.barra-car{background:linear-gradient(180deg,rgba(245,240,230,0),var(--crema) 40%)}
+.barra-car .btn{box-shadow:0 14px 34px -10px rgba(13,20,17,.55);border-radius:4px}
+.barra-car .n{background:var(--oro2);color:var(--tinta)}
+.pie-cli{padding-top:44px;letter-spacing:.04em}
+/* Estado */
+.est-cab h1{font-size:2.6rem;font-weight:500}
+.est-ped{border-radius:6px;box-shadow:none;border:1px solid var(--linea)}
+.pasos li.actual .bola{background:var(--barro);box-shadow:0 0 0 5px var(--barro3)}
+.sello{border-radius:3px;font-weight:600}
+/* Ventanas y formularios */
+.fondo{background:rgba(13,20,17,.6)}
+.modal{border-radius:10px}
+.m-foto{max-height:340px}
+.m-cuerpo{padding:24px 24px 22px;gap:12px}
+.m-cuerpo h2{font-size:2.1rem;font-weight:600}
+.m-cuerpo .precio{font-weight:600;letter-spacing:.03em;color:var(--barro)}
+.m-cab h2{font-size:1.9rem}
+.cerrar-x{background:rgba(255,253,248,.92);font-weight:300}
+.cant{background:var(--crema)}
+.cant button{font-weight:500;box-shadow:inset 0 0 0 1px var(--linea);background:var(--papel)}
+.chip{border-radius:999px;box-shadow:inset 0 0 0 1px var(--linea);background:transparent;font-weight:500}
+.chip.on{background:var(--barro3);box-shadow:inset 0 0 0 1px var(--barro);color:var(--barro)}
+textarea,input[type=text],input[type=number],input[type=password],select{border:1px solid var(--linea);border-radius:4px}
+input[type=password]:focus,textarea:focus,input:focus,select:focus{border-color:var(--barro);box-shadow:0 0 0 3px rgba(29,59,47,.12)}
+.opc{border:1px solid var(--linea);border-radius:6px}
+.pago-demo{border-radius:6px}
+.pago-demo .monto{font-weight:600;font-size:2.6rem}
+.tarjeta-falsa span{border-radius:3px}
+.toast{border-radius:6px;font-weight:500}
+.toast.nuevo{background:var(--oro2);color:var(--tinta)}
+.error{color:var(--rojo)}
+.caja-entrar{border-radius:8px;padding:34px 28px}
+.caja-entrar h1{font-size:2.3rem;font-weight:500}
+/* Cocina */
+.coc-cab h1{font-size:2.5rem;font-weight:500}
+.col{border-radius:8px}
+.col-nuevo h2{color:var(--oro2)}
+.col-nuevo .ped{border-left-color:var(--oro2)}
+.ped{border-radius:8px;border-left-width:3px}
+.ped-mesa{font-weight:600;font-size:1.7rem}
+.ped li b{color:var(--oro2)}
+.btn-son,.btn-atras{border-width:1px}
+.btn-son.on{border-color:var(--oro2);color:var(--oro2)}
+.aviso-son{border:1px dashed var(--oro2);color:var(--oro2);background:rgba(217,193,142,.07);border-radius:6px}
+body[data-vista=cocina] .btn{background:var(--oro2);color:var(--noche)}
+body[data-vista=cocina] .btn:hover{background:#E6D3A9}
+.ped-pago.pend{background:rgba(217,193,142,.1);color:var(--oro2)}
+@keyframes llega{0%{transform:scale(1.03);box-shadow:0 0 0 3px var(--oro2)}100%{transform:none;box-shadow:0 0 0 0 transparent}}
+/* Dueño */
+.adm-cab h1{font-size:clamp(2.2rem,4.5vw,3rem);font-weight:500}
+.tabs{border-bottom:1px solid var(--linea)}
+.tabs a{font-weight:600;letter-spacing:.02em}
+.tabs a.on{border-bottom-color:var(--oro)}
+.kpi,.panel,.adm-platos li,.qr-card{box-shadow:none;border:1px solid var(--linea)}
+.kpi b{font-family:var(--f);font-weight:600;font-size:1.75rem;letter-spacing:-.01em}
+.panel h2{font-size:1.6rem;font-weight:600}
+.adm-cat header h2{font-size:1.7rem}
+.top .barra i{background:var(--oro)}
+.est{border-radius:3px;font-weight:600}
+.qr-rest{font-weight:600;font-size:1.35rem}
+.qr-mesa{font-weight:600;font-size:2rem;color:var(--barro)}
+.switch input:checked{background:var(--barro)}
+
 @media (max-width:860px){
   .ini-tarjetas{grid-template-columns:1fr}
   .platos{grid-template-columns:1fr}
@@ -354,9 +478,14 @@ body[data-vista=cliente] .cat{scroll-margin-top:70px}
   .marca{font-size:.95rem}
   .demo nav a{padding:.45em .6em;font-size:.84rem}
   .inicio{padding:32px 16px 56px}
-  .plato .foto{width:96px;height:96px}
+  .plato .foto{aspect-ratio:16/11}
+  .cab-txt p{letter-spacing:.12em;font-size:.92rem;gap:8px}
+  .cab-txt p::before,.cab-txt p::after{display:none}
+  .cli-cab{min-height:300px}
+  .cat{padding:36px 16px 4px}
+  .platos{gap:30px}
   #capa{align-items:flex-end;padding:0}
-  .modal.hoja{border-radius:20px 20px 0 0;max-height:92dvh;width:100%}
+  .modal.hoja{border-radius:14px 14px 0 0;max-height:92dvh;width:100%}
   .fila2{grid-template-columns:1fr}
   .adm{padding:20px 14px 50px}
   .kpi b{font-size:1.35rem}

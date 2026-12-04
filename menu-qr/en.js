@@ -182,7 +182,7 @@ window.VMMENU_EN = {
   'Se borran los cambios del menú, las mesas y los pedidos hechos en este navegador.': 'Changes to the menu, tables and orders made in this browser will be erased.',
   'Sí, restaurar': 'Yes, restore',
   'Datos de ejemplo restaurados': 'Sample data restored',
-  'Fotos de Wikimedia Commons con licencia libre. El restaurante del demo es ficticio.': 'Photos from Wikimedia Commons under free licenses. The demo restaurant is fictional.',
+  'Fotos de stock con licencia CC0 (dominio público), de rawpixel y StockSnap. El restaurante del demo es ficticio.': 'CC0 (public domain) stock photos from rawpixel and StockSnap. The demo restaurant is fictional.',
   'Marcado como agotado': 'Marked as sold out',
   'Disponible otra vez': 'Available again',
   'No se pudo leer esa foto.': 'That photo could not be read.',

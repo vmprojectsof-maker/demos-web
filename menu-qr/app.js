@@ -41,29 +41,29 @@ const NOTAS = ['Sin cebolla', 'Sin chile', 'Sin aguacate', 'Bien cocido', 'Para 
 /* ---------- Datos de ejemplo (restaurante ficticio) ---------- */
 function semilla() {
   const cats = [
-    { id: 'desayunos', nombre: 'Desayunos', en: 'Breakfast' },
-    { id: 'antojitos', nombre: 'Antojitos', en: 'Snacks' },
-    { id: 'fuertes', nombre: 'Platos fuertes', en: 'Main dishes' },
-    { id: 'bebidas', nombre: 'Bebidas', en: 'Drinks' },
-    { id: 'postres', nombre: 'Postres', en: 'Desserts' }
+    { id: 'desayunos', nombre: 'Para empezar', en: 'To begin' },
+    { id: 'antojitos', nombre: 'Del mar', en: 'From the sea' },
+    { id: 'fuertes', nombre: 'Del fuego', en: 'From the fire' },
+    { id: 'bebidas', nombre: 'Barra', en: 'Bar' },
+    { id: 'postres', nombre: 'Dulce final', en: 'Sweet finale' }
   ];
   const P = (id, cat, nombre, precio, desc, en, foto = id, extra = {}) =>
     ({ id, cat, nombre, precio, desc, desc_en: en, foto: foto ? `img/${foto}.webp` : '', agotado: false, ...extra });
   const platos = [
-    P('baleada', 'desayunos', 'Baleada sencilla', 35, 'Tortilla de harina hecha a mano con frijoles molidos, queso seco y mantequilla.', 'Handmade flour tortilla with refried beans, dry cheese and Honduran cream.'),
-    P('baleada-todo', 'desayunos', 'Baleada con todo', 70, 'Frijoles, queso, mantequilla, huevo, aguacate y carne asada.', 'Beans, cheese, cream, egg, avocado and grilled beef.'),
-    P('desayuno', 'desayunos', 'Desayuno catracho', 120, 'Huevos al gusto, frijoles fritos, plátano maduro, queso, mantequilla y tortillas.', 'Eggs your way, fried beans, sweet plantain, cheese, cream and tortillas.', ''),
-    P('tajadas', 'antojitos', 'Plátano con queso', 60, 'Plátano maduro horneado con queso rallado.', 'Baked sweet plantain topped with grated cheese.'),
-    P('nacatamal', 'antojitos', 'Nacatamal', 55, 'Masa de maíz con cerdo, arroz y papa, envuelta en hoja de plátano.', 'Corn dough with pork, rice and potato, wrapped in banana leaf.'),
-    P('enchiladas', 'antojitos', 'Enchiladas hondureñas', 90, 'Tortilla tostada con carne molida, repollo, salsa de tomate y queso.', 'Crispy tortilla with ground beef, cabbage, tomato sauce and cheese.', '', { agotado: true }),
-    P('tipico', 'fuertes', 'Plato típico', 175, 'Carne molida, arroz, frijoles, tajada de maduro, aguacate y ensalada.', 'Ground beef, rice, beans, sweet plantain, avocado and salad.'),
-    P('chuleta', 'fuertes', 'Chuleta con tajadas', 190, 'Chuleta de cerdo frita con tajadas de guineo verde, repollo y aderezo.', 'Fried pork chop with green banana chips, cabbage and dressing.'),
-    P('asada', 'fuertes', 'Carne asada', 230, 'Res a la parrilla con arroz, frijoles, chismol, aguacate y tortillas.', 'Grilled beef with rice, beans, pico de gallo, avocado and tortillas.'),
-    P('caracol', 'fuertes', 'Sopa de caracol', 250, 'Caracol en leche de coco con yuca, guineo verde y cilantro. Receta de la costa norte.', 'Conch in coconut milk with cassava, green banana and cilantro. A north-coast recipe.'),
-    P('horchata', 'bebidas', 'Horchata', 35, 'De morro, hecha en casa todos los días.', 'Homemade with morro seeds, made fresh every day.'),
-    P('licuado', 'bebidas', 'Licuado', 55, 'De banano, mango o fresa, con leche o con agua.', 'Banana, mango or strawberry, with milk or water.'),
-    P('cafe', 'bebidas', 'Café de Marcala', 30, 'Café de altura, negro o con leche.', 'Highland coffee, black or with milk.'),
-    P('tresleches', 'postres', 'Pastel de tres leches', 75, 'Bizcocho bañado en tres leches, con merengue.', 'Sponge cake soaked in three milks, with meringue.')
+    P('baleada', 'desayunos', 'Cóctel de camarón del Golfo', 295, 'Camarón del Golfo de Fonseca, salsa de tomate asado, limón mandarina y cilantro.', 'Gulf of Fonseca shrimp, roasted tomato sauce, mandarin lime and cilantro.'),
+    P('baleada-todo', 'desayunos', 'Tiradito de salmón', 345, 'Salmón curado en sal de mar, costra de quinoa, tomate amarillo y eneldo.', 'Sea-salt cured salmon, quinoa crust, yellow tomato and dill.'),
+    P('desayuno', 'desayunos', 'Jardín de la huerta', 280, 'Burrata, calabacín a la brasa, romanesco, aguacate y flores de capuchina.', 'Burrata, charred zucchini, romanesco, avocado and nasturtium flowers.'),
+    P('tajadas', 'antojitos', 'Pargo de Roatán', 540, 'Pargo dorado en mantequilla de achiote, espárragos y emulsión de limón.', 'Roatán snapper seared in annatto butter, asparagus and lime emulsion.'),
+    P('nacatamal', 'antojitos', 'Langostinos en kataifi', 560, 'Langostinos envueltos en masa crujiente, ensalada de pepino y alioli de coco.', 'Prawns wrapped in crisp kataifi, cucumber salad and coconut aioli.'),
+    P('enchiladas', 'antojitos', 'Langosta del Caribe', 890, 'Langosta de La Mosquitia con su bisque, aceite de hierbas y pan de coco.', 'Mosquitia lobster with its own bisque, herb oil and coconut bread.', 'enchiladas', { agotado: true }),
+    P('tipico', 'fuertes', 'Lomito a la leña', 640, 'Lomito de res madurado, demi-glace de café, espárragos y tomate gratinado.', 'Aged beef tenderloin, coffee demi-glace, asparagus and gratin tomato.'),
+    P('chuleta', 'fuertes', 'Pato a la brasa', 590, 'Pechuga de pato, reducción de tamarindo y zanahorias glaseadas con miel.', 'Duck breast, tamarind reduction and honey-glazed carrots.'),
+    P('asada', 'fuertes', 'Rib eye de Olancho', 720, 'Corte de 400 g a la parrilla, papas rústicas y chimichurri de culantro.', '400 g grilled cut, rustic potatoes and culantro chimichurri.'),
+    P('caracol', 'fuertes', 'Sopa de caracol de autor', 420, 'Caracol y langosta en leche de coco, yuca tierna y cilantro. Receta de la costa norte.', 'Conch and lobster in coconut milk, tender cassava and cilantro. A north-coast recipe.'),
+    P('horchata', 'bebidas', 'Gin tonic de la casa', 185, 'Gin, tónica artesanal, limón mandarina y pimienta rosa.', 'Gin, craft tonic, mandarin lime and pink pepper.'),
+    P('licuado', 'bebidas', 'Mojito de hierbabuena', 165, 'Ron hondureño de siete años, hierbabuena, limón y caña.', 'Seven-year Honduran rum, mint, lime and cane sugar.'),
+    P('cafe', 'bebidas', 'Café de Marcala', 85, 'Microlote de altura, en espresso, cortado o latte.', 'Highland micro-lot, as espresso, cortado or latte.'),
+    P('tresleches', 'postres', 'Tres leches de autor', 195, 'Bizcocho de tres leches, cerezas al ron, frutos rojos y helado de vainilla.', 'Three-milk sponge, rum cherries, red berries and vanilla ice cream.')
   ];
   const mesas = Array.from({ length: 8 }, (_, i) => ({ n: i + 1 }));
   const ahora = Date.now(), min = 60000;
@@ -84,12 +84,12 @@ function semilla() {
     ped(105, 3, 7, 'prep', 'linea', true, [it('chuleta', 1, 'Sin repollo'), it('licuado', 1)]),
     ped(106, 6, 1, 'nuevo', 'caja', false, [it('baleada-todo', 3, 'Una sin aguacate'), it('cafe', 1)])
   ];
-  return { v: 1, rev: 1, cfg: { nombre: 'La Comalera', lugar: 'Cocina catracha · Tegucigalpa' }, cats, platos, mesas, pedidos };
+  return { v: 2, rev: 1, cfg: { nombre: 'Casa Ceiba', lugar: 'Cocina hondureña de autor · Tegucigalpa' }, cats, platos, mesas, pedidos };
 }
 
 /* ---------- Guardar y sincronizar ---------- */
 function cargar() {
-  try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.v === 1) return d; } catch (e) { /* datos dañados */ }
+  try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.v === 2) return d; } catch (e) { /* datos dañados */ }
   const d = semilla(); try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { /* nada */ }
   return d;
 }
@@ -328,7 +328,7 @@ function vCliente(r) {
       <div class="info"><h3>${esc(p.nombre)}</h3><p>${esc(descDe(p))}</p>
         <div class="pie"><b>${money(p.precio)}</b>${p.agotado ? `<span class="etq-agotado">${t('Agotado')}</span>` : `<button type="button" class="btn chica" data-a="ver" data-id="${esc(p.id)}" aria-label="${t('Agregar')}: ${esc(p.nombre)}">${t('Agregar')}</button>`}</div></div></article>`;
   return `<main class="cli">
-    <section class="cli-cab"><img src="img/tipico.webp" alt="" width="640" height="480">${btnIdioma('cab-idioma')}<div class="cab-txt"><span class="mesa-chip">${t('Mesa')} ${mesa.n}</span><h1>${esc(D.cfg.nombre)}</h1><p>${esc(D.cfg.lugar)}</p></div></section>
+    <section class="cli-cab"><img src="img/sala.webp" alt="" width="960" height="540">${btnIdioma('cab-idioma')}<div class="cab-txt"><span class="mesa-chip">${t('Mesa')} ${mesa.n}</span><h1>${esc(D.cfg.nombre)}</h1><p>${esc(D.cfg.lugar)}</p></div></section>
     ${activos.length ? `<a class="aviso-pedido" href="#mesa=${mesa.n}&ver=pedido"><span class="punto"></span><span>${t('Pedido')} #${activos[0].num} · ${t(ESTC[activos[0].estado])}</span><b>${t('Ver')} →</b></a>` : ''}
     <nav class="cats" aria-label="${t('Categorías')}">${cats.map((c, i) => `<button type="button" class="${i === 0 ? 'on' : ''}" data-a="irCat" data-id="${esc(c.id)}">${esc(catNom(c))}</button>`).join('')}</nav>
     ${cats.map(c => `<section class="cat" id="cat-${esc(c.id)}"><h2>${esc(catNom(c))}</h2><div class="platos">${D.platos.filter(p => p.cat === c.id).map(tarjeta).join('')}</div></section>`).join('')}
@@ -652,7 +652,7 @@ const acciones = {
   async creditos() {
     let lista = {}; try { lista = await (await fetch('img/creditos.json')).json(); } catch (e) { /* sin red */ }
     abrir(`<div class="m-cab"><h2>${t('Créditos de las fotos')}</h2><button type="button" class="btn-icono enlace" data-a="cerrar">${t('Cerrar')}</button></div>
-      <p class="nota-chica" style="padding:0 20px 10px">${t('Fotos de Wikimedia Commons con licencia libre. El restaurante del demo es ficticio.')}</p>
+      <p class="nota-chica" style="padding:0 20px 10px">${t('Fotos de stock con licencia CC0 (dominio público), de rawpixel y StockSnap. El restaurante del demo es ficticio.')}</p>
       <ul class="creditos">${Object.values(lista).map(c => `<li><a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.archivo.replace(/^File:/, ''))}</a> · ${esc(c.autor)} · ${esc(c.licencia)}</li>`).join('')}</ul>`);
   }
 };
