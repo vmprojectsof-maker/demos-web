@@ -107,8 +107,9 @@ h3{font-weight:700;letter-spacing:-.02em;line-height:1.15}
 @media(hover:none){.mas{transform:none;opacity:1}}
 /* catalogo */
 .cat{display:grid;grid-template-columns:270px 1fr;gap:clamp(20px,3vw,44px);align-items:start}
-.fil{position:sticky;top:96px;display:grid;gap:22px}
-.fil h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--g);margin-bottom:10px;font-weight:700}
+.fil{position:sticky;top:84px;display:grid;gap:12px}
+@media(min-width:901px){.fil{max-height:calc(100vh - 100px);overflow-y:auto;overscroll-behavior:contain;padding:2px 8px 12px 2px;scrollbar-width:thin;scrollbar-color:#c9c1b6 transparent}.fil .chs{gap:6px}.fil .chs button{padding:6px 12px;font-size:13.5px}.fil .tog{font-size:14px;padding:2px 0}}
+.fil h3{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--g);margin-bottom:6px;font-weight:700}
 .chs{display:flex;flex-wrap:wrap;gap:7px}
 .chs button{padding:8px 14px;border-radius:99px;background:var(--b);box-shadow:inset 0 0 0 1px var(--l);font-size:14px;font-weight:600;transition:background .2s,color .2s,box-shadow .2s}
 .chs button:hover{box-shadow:inset 0 0 0 1px var(--t)}
@@ -126,6 +127,8 @@ h3{font-weight:700;letter-spacing:-.02em;line-height:1.15}
 .gri{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
 .vac{grid-column:1/-1;padding:60px 20px;text-align:center;color:var(--g);border:1.5px dashed var(--l);border-radius:var(--r)}
 .vermas{display:flex;justify-content:center;margin-top:28px}
+[hidden]{display:none!important}
+@media(min-width:901px){.cat>div:last-child{min-height:calc(100vh - 100px)}}
 @media(max-width:900px){.cat{grid-template-columns:1fr}.fil{position:fixed;z-index:70;inset:auto 0 0 0;top:auto;max-height:82svh;overflow:auto;background:var(--p);padding:24px var(--m) 100px;border-radius:24px 24px 0 0;box-shadow:0 -20px 60px rgba(0,0,0,.3);transform:translateY(105%);transition:transform .45s var(--e);visibility:hidden}
  .fil.ab{transform:none;visibility:visible}.fbtn{display:inline-flex}.fcer{position:sticky;bottom:-100px;margin:0 calc(var(--m)*-1) -100px;padding:14px var(--m) 24px;background:var(--p);display:flex;gap:10px}.fcer .btn{flex:1}
  .gri{grid-template-columns:1fr 1fr;gap:10px}.ca .in{padding:12px}.ca h3{font-size:15px}}
@@ -286,7 +289,7 @@ dialog::backdrop{background:rgba(10,8,6,.55);backdrop-filter:blur(3px)}
 <section class="wrap" id="catalogo" aria-labelledby="t-cat">
  <div class="cab"><div><span class="eti">Catálogo completo</span><h2 id="t-cat" data-l>Todo, en un <span class="se">solo lugar.</span></h2></div><p data-r>Filtra por tipo, estilo, color y medida. Toca cualquier modelo para ver sus fotos, calcular cuánto necesitas y agregarlo a tu cotización.</p></div>
  <div class="cat">
-  <aside class="fil" data-fil aria-label="Filtros">
+  <aside class="fil" data-fil data-lenis-prevent aria-label="Filtros">
    <div><h3>Tipo</h3><div class="chs" data-g="t"></div></div>
    <div><h3>Estilo</h3><div class="chs" data-g="e"></div></div>
    <div><h3>Color</h3><div class="chs" data-g="c"></div></div>
@@ -513,7 +516,7 @@ function pinta(rei){if(rei)ver=pag;var r=filtra(),act=['t','e','c','f','q'].some
  gri.innerHTML=r.length?r.slice(0,ver).map(card).join(''):'<p class="vac">No encontramos modelos con esa búsqueda. Prueba con otra palabra o quita algún filtro.</p>';
  vm.hidden=r.length<=ver;vm.textContent='Ver más modelos ('+(r.length-Math.min(ver,r.length))+')';
  $('[data-abrefil]').textContent='Filtros'+(act?' •':'');
- if(rei)ScrollTrigger.refresh()}
+ if(rei){ScrollTrigger.refresh();var br=$('.bar');if(br.getBoundingClientRect().top<70&&!fil.classList.contains('ab')){var y=br.getBoundingClientRect().top+scrollY-96;if(VM.lenis)VM.lenis.scrollTo(y,{immediate:true});else scrollTo(0,y)}}}
 res.addEventListener('click',function(e){if(e.target.closest('[data-lim2]')){limpia();pinta(true)}});
 vm.addEventListener('click',function(){ver+=pag;pinta()});
 var fil=$('[data-fil]'),velo=$('[data-velo]');
