@@ -445,12 +445,18 @@ var P=window.SUN.map(function(a,i){var o={s:a[0],n:a[1],r:a[2],k:a[3],x:a[4],sim
  if(!c&&o.e)c=/negr|black|nero|dark|graphite|grephite/.test(d)?'Negro':/blanc|white|bianco|calacat|statuario|perla/.test(d)?'Blanco':/beige|crema|sand|arena|almond/.test(d)?'Beige':/gris|grey|gray|griggio|grigio/.test(d)?'Gris':/café|cafe|brown|madera|miel|cognac|oak/.test(d)?'Café':/azul|blue/.test(d)?'Azul':'';
  o.c=c;var fm=o.n.match(/(\d+(?:\.\d+)?)\s*[xX]\s*(\d+(?:\.\d+)?)/);if(fm&&t!=='herramienta'&&t!=='pegamento'){o.a=+fm[1];o.b=+fm[2];o.fmt=fm[1]+' x '+fm[2]+' cm'}
  o.tam=!o.a?'':Math.max(o.a,o.b)>=100?'g':Math.max(o.a,o.b)>=58?'m':'p';
+ if(!o.p){var mx=Math.max(o.a||0,o.b||0),mn=Math.min(o.a||0,o.b||0),e=0;
+  if(t==='porcelanato')e=mx>=150?560:mx>=100?490:mx>=80?420:350;
+  else if(t==='pared')e=o.car==='Relieve y textura'?240:225;
+  else if(t==='ceramica')e=(o.e==='Madera'&&mn&&mn<=16)?259:mx>=120?310:mx>=75?290:mx>=56?260:220;
+  else if(t==='malla')e=120;
+  if(e){o.p=e;o.ap=true}}
  o.bq=(o.n+' '+o.d+' '+o.e+' '+o.c+' '+t+' '+(o.fmt||'')+' '+o.s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
  return o});
 var PS={};P.forEach(function(o){PS[o.s]=o});
 var TN={ceramica:'Cerámica de piso',porcelanato:'Porcelanato',pared:'Pared',malla:'Malla decorativa',pegamento:'Pegamento',herramienta:'Herramienta'};
-function precio(o,cls){return o.p?'<span class="pre">'+L(o.p)+'</span><small>/'+o.u+' + ISV</small>':'<span class="co">Cotizar</span>'}
-function card(o){var b='';if(o.p)b+='<span class="o">Rebaja</span>';if(o.nu)b+='<span class="n">Nuevo</span>';if(o.mil)b+='<span>+1.000 m²</span>';if(!o.st)b+='<span class="a">Agotado</span>';
+function precio(o,cls){return o.p?'<span class="pre">'+(o.ap?'≈ ':'')+L(o.p)+'</span><small>/'+o.u+(o.ap?' aprox.':' + ISV')+'</small>':'<span class="co">Cotizar</span>'}
+function card(o){var b='';if(o.p&&!o.ap)b+='<span class="o">Rebaja</span>';if(o.nu)b+='<span class="n">Nuevo</span>';if(o.mil)b+='<span>+1.000 m²</span>';if(!o.st)b+='<span class="a">Agotado</span>';
  return '<article class="ca"><div class="fo"><img src="'+img(o.f[0],420)+'" alt="'+esc(o.n)+'" width="420" height="420" loading="lazy" decoding="async">'+(o.f[1]?'<img src="'+img(o.f[1],420)+'" alt="" width="420" height="420" loading="lazy" decoding="async">':'')+'<div class="ins">'+b+'</div><button class="mas" type="button" data-add="'+o.s+'" aria-label="Agregar '+esc(o.n)+' a la cotización"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></button></div>'+
  '<div class="in"><h3><a href="#" data-ver="'+o.s+'" style="outline-offset:2px">'+esc(o.n)+'</a></h3><p class="me">'+TN[o.t]+(o.e&&o.e!=='Liso'?' · tipo '+o.e.toLowerCase():'')+'</p><div class="pi">'+precio(o)+'</div></div></article>'}
 D.addEventListener('click',function(e){var v=e.target.closest('[data-ver]');if(v){e.preventDefault();ficha(PS[v.dataset.ver]);return}
@@ -489,7 +495,7 @@ $('[data-rub]').addEventListener('click',function(e){var b=e.target.closest('[da
   .add(function(){},2.4);
  var ob={v:0};tl.to(ob,{v:1,duration:.45,onUpdate:function(){nb.forEach(function(b){var t=+b.dataset.c,v=Math.round(t*ob.v);b.textContent=(b.dataset.pre||'')+v.toLocaleString('es-HN')})}},1.9)})();
 /* ---------- rebajas ---------- */
-var REB=P.filter(function(o){return o.p});var rb=$('[data-reb]');rb.innerHTML=REB.map(card).join('');
+var REB=P.filter(function(o){return o.p&&!o.ap});var rb=$('[data-reb]');rb.innerHTML=REB.map(card).join('');
 $$('[data-fl]').forEach(function(b){b.addEventListener('click',function(){rb.scrollBy({left:+b.dataset.fl*rb.clientWidth*.8,behavior:rm?'auto':'smooth'})})});
 /* ---------- catalogo ---------- */
 var F={t:'',e:'',c:'',f:'',q:'',pr:false,nu:false,di:false,o:'d'},pag=24,ver=pag;
@@ -506,9 +512,9 @@ function sinc(){$$('[data-g]').forEach(function(g){var v=F[g.dataset.g]==='malla
 $('[data-limpia]').addEventListener('click',function(){limpia();pinta(true)});
 function filtra(){var q=F.q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s*x\s*/g,'x').split(/\s+/).filter(Boolean);
  var r=P.filter(function(o){if(F.t==='mallapeg'){if(o.t!=='malla'&&o.t!=='pegamento')return false}else if(F.t==='pared'){if(!o.pared)return false}else if(F.t&&o.t!==F.t)return false;
-  if(F.e&&o.e!==F.e)return false;if(F.c&&o.c!==F.c)return false;if(F.f&&o.tam!==F.f)return false;if(F.pr&&!o.p)return false;if(F.nu&&!o.nu)return false;if(F.di&&!o.st)return false;
+  if(F.e&&o.e!==F.e)return false;if(F.c&&o.c!==F.c)return false;if(F.f&&o.tam!==F.f)return false;if(F.pr&&(!o.p||o.ap))return false;if(F.nu&&!o.nu)return false;if(F.di&&!o.st)return false;
   var b=o.bq.replace(/\s*x\s*/g,'x');return q.every(function(w){return b.indexOf(w)>=0})});
- var s={d:function(a,b){return (b.nu+b.mil+(b.p?1.5:0)+b.st*2)-(a.nu+a.mil+(a.p?1.5:0)+a.st*2)||a.i-b.i},pa:function(a,b){return (a.p||1e9)-(b.p||1e9)},pd:function(a,b){return (b.p||-1)-(a.p||-1)},n:function(a,b){return a.n.localeCompare(b.n,'es')},g:function(a,b){return ((b.a||0)*(b.b||0))-((a.a||0)*(a.b||0))}}[F.o];
+ var s={d:function(a,b){return (b.nu+b.mil+(b.p&&!b.ap?1.5:0)+b.st*2)-(a.nu+a.mil+(a.p&&!a.ap?1.5:0)+a.st*2)||a.i-b.i},pa:function(a,b){return (a.p||1e9)-(b.p||1e9)},pd:function(a,b){return (b.p||-1)-(a.p||-1)},n:function(a,b){return a.n.localeCompare(b.n,'es')},g:function(a,b){return ((b.a||0)*(b.b||0))-((a.a||0)*(a.b||0))}}[F.o];
  return r.sort(s)}
 var gri=$('[data-gri]'),res=$('[data-res]'),vm=$('[data-vm]');
 function pinta(rei){if(rei)ver=pag;var r=filtra(),act=['t','e','c','f','q'].some(function(k){return F[k]})||F.pr||F.nu||F.di;
@@ -531,12 +537,12 @@ function guarda(){try{localStorage.setItem(CK,JSON.stringify(C))}catch(e){}num.t
 function agrega(o,q){var x=C.find(function(y){return y.s===o.s});if(x)x.q=Math.round((x.q+q)*10)/10;else C.push({s:o.s,q:q});guarda();
  var b=$('.cot');b.classList.remove('pul');void b.offsetWidth;b.classList.add('pul');
  $('[data-tt]').textContent=o.n+' agregado';toast.classList.add('ve');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('ve')},3200)}
-function tot(){var s=0,cot=0;C.forEach(function(x){var o=PS[x.s];if(o.p)s+=o.p*x.q;else cot++});return{s:s,i:s*.15,t:s*1.15,c:cot}}
-function msj(){var t=tot(),l=['Hola Sun Cerámicas, quiero cotizar:'];C.forEach(function(x){var o=PS[x.s];l.push('• '+o.n+': '+N1(x.q)+' '+o.u+(o.p?' ('+L(o.p*x.q)+' + ISV)':''))});if(t.s)l.push('Total con precio publicado: '+L(t.t)+' con ISV');if(t.c)l.push(t.c+' producto(s) sin precio publicado: favor confirmar precio.');l.push('¿Tienen existencia y cuándo puedo pasar?');return 'https://wa.me/'+WA+'?text='+encodeURIComponent(l.join('\n'))}
+function tot(){var s=0,cot=0,ap=0;C.forEach(function(x){var o=PS[x.s];if(o.p){s+=o.p*x.q;if(o.ap)ap++}else cot++});return{s:s,i:s*.15,t:s*1.15,c:cot,a:ap}}
+function msj(){var t=tot(),l=['Hola Sun Cerámicas, quiero cotizar:'];C.forEach(function(x){var o=PS[x.s];l.push('• '+o.n+': '+N1(x.q)+' '+o.u+(o.p?' ('+(o.ap?'aprox. ':'')+L(o.p*x.q)+' + ISV)':''))});if(t.s)l.push('Total'+(t.a?' aproximado':'')+': '+L(t.t)+' con ISV');if(t.a)l.push(t.a+' producto(s) con precio aproximado: favor confirmar precio exacto.');if(t.c)l.push(t.c+' producto(s) sin precio publicado: favor confirmar precio.');l.push('¿Tienen existencia y cuándo puedo pasar?');return 'https://wa.me/'+WA+'?text='+encodeURIComponent(l.join('\n'))}
 function pintaC(){var di=$('[data-dri]'),df=$('[data-drf]');
  if(!C.length){di.innerHTML='<div class="vac" style="margin-top:10px">Todavía no agregas nada. Toca el <b>+</b> en cualquier modelo o usa la calculadora.</div>';df.innerHTML='<a class="btn" href="#catalogo" data-cierra>Ver catálogo</a>';return}
- di.innerHTML=C.map(function(x){var o=PS[x.s];return '<div class="it"><img src="'+img(o.f[0],140)+'" alt="" width="64" height="64" loading="lazy"><div><h3>'+esc(o.n)+'</h3><p class="me">'+(o.p?L(o.p)+'/'+o.u+' · '+L(o.p*x.q):'Precio por confirmar')+'</p><button class="qu" type="button" data-qu="'+o.s+'">Quitar</button></div><div class="qt"><button type="button" data-cq="-1" data-s="'+o.s+'" aria-label="Menos">−</button><label class="sr" for="c-'+o.s+'">'+o.u+' de '+esc(o.n)+'</label><input id="c-'+o.s+'" type="number" min="0" step="'+(o.u==='m²'?'0.5':'1')+'" value="'+x.q+'" data-ci="'+o.s+'"><button type="button" data-cq="1" data-s="'+o.s+'" aria-label="Más">+</button></div></div>'}).join('');
- var t=tot();df.innerHTML='<dl><dt>Subtotal</dt><dd>'+L(t.s)+'</dd><dt>ISV (15%)</dt><dd>'+L(t.i)+'</dd><dt class="to">Total</dt><dd class="to">'+L(t.t)+'</dd></dl>'+(t.c?'<p class="fis">'+t.c+' producto(s) sin precio publicado: te lo confirmamos por WhatsApp.</p>':'')+'<a class="btn wa" href="'+msj()+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Enviar cotización por WhatsApp</a><button class="btn li" type="button" data-vacia>Vaciar cotización</button>'}
+ di.innerHTML=C.map(function(x){var o=PS[x.s];return '<div class="it"><img src="'+img(o.f[0],140)+'" alt="" width="64" height="64" loading="lazy"><div><h3>'+esc(o.n)+'</h3><p class="me">'+(o.p?(o.ap?'≈ ':'')+L(o.p)+'/'+o.u+' · '+L(o.p*x.q)+(o.ap?' aprox.':''):'Precio por confirmar')+'</p><button class="qu" type="button" data-qu="'+o.s+'">Quitar</button></div><div class="qt"><button type="button" data-cq="-1" data-s="'+o.s+'" aria-label="Menos">−</button><label class="sr" for="c-'+o.s+'">'+o.u+' de '+esc(o.n)+'</label><input id="c-'+o.s+'" type="number" min="0" step="'+(o.u==='m²'?'0.5':'1')+'" value="'+x.q+'" data-ci="'+o.s+'"><button type="button" data-cq="1" data-s="'+o.s+'" aria-label="Más">+</button></div></div>'}).join('');
+ var t=tot();df.innerHTML='<dl><dt>Subtotal</dt><dd>'+L(t.s)+'</dd><dt>ISV (15%)</dt><dd>'+L(t.i)+'</dd><dt class="to">Total'+(t.a?' aprox.':'')+'</dt><dd class="to">'+L(t.t)+'</dd></dl>'+(t.a?'<p class="fis">'+t.a+' producto(s) con precio aproximado (≈). Sun Cerámicas te confirma el precio exacto.</p>':'')+(t.c?'<p class="fis">'+t.c+' producto(s) sin precio publicado: te lo confirmamos por WhatsApp.</p>':'')+'<a class="btn wa" href="'+msj()+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Enviar cotización por WhatsApp</a><button class="btn li" type="button" data-vacia>Vaciar cotización</button>'}
 dr.addEventListener('click',function(e){var b=e.target.closest('[data-cq]');if(b){var x=C.find(function(y){return y.s===b.dataset.s}),o=PS[x.s],st=o.u==='m²'?1:1;x.q=Math.max(0,Math.round((x.q+ +b.dataset.cq*st)*10)/10);if(!x.q)C.splice(C.indexOf(x),1);guarda();return}
  var qu=e.target.closest('[data-qu]');if(qu){C=C.filter(function(y){return y.s!==qu.dataset.qu});guarda();return}
  if(e.target.closest('[data-vacia]')){C=[];guarda();return}
@@ -551,14 +557,14 @@ var fi=$('[data-fi]'),fo=null;
 function ficha(o){fo=o;$('[data-fti]').textContent=TN[o.t]+(o.nu?' · Nuevo modelo':'');$('[data-ftt]').textContent=o.n;$('[data-fds]').textContent=o.d;
  var gp=$('[data-fgp]');gp.src=img(o.f[0],900,1);gp.alt=o.n;
  $('[data-fmi]').innerHTML=o.f.length>1?o.f.map(function(f,i){return '<button type="button" aria-label="Foto '+(i+1)+'" aria-current="'+(i===0)+'" data-fm="'+i+'"><img src="'+img(f,140)+'" alt="" width="62" height="62"></button>'}).join(''):'';
- $('[data-fpr]').innerHTML=o.p?'<span class="pre">'+L(o.p)+'</span><small>por '+o.u+' + ISV · '+L(o.p*1.15)+' con ISV</small>':'<span class="pre" style="font-size:24px">Precio en tienda</span><small>Pídelo por WhatsApp y te respondemos con el precio y la existencia.</small>';
+ $('[data-fpr]').innerHTML=o.p?'<span class="pre">'+(o.ap?'≈ ':'')+L(o.p)+'</span><small>por '+o.u+' + ISV · '+L(o.p*1.15)+' con ISV'+(o.ap?'<br>Precio aproximado: Sun Cerámicas te confirma el exacto.':'')+'</small>':'<span class="pre" style="font-size:24px">Precio en tienda</span><small>Pídelo por WhatsApp y te respondemos con el precio y la existencia.</small>';
  var es=[['Tipo',TN[o.t]]];if(o.fmt)es.push(['Medida de la pieza',o.fmt]);if(o.e&&o.e!=='Liso')es.push(['Estilo','Tipo '+o.e.toLowerCase()]);if(o.c)es.push(['Color',o.c]);if(o.car)es.push(['Acabado',o.car]);es.push(['Existencia',o.st?(o.mil?'Más de 1.000 m²':'Disponible'):'Agotado por ahora']);
  $('[data-fes]').innerHTML=es.map(function(x){return '<dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd>'}).join('');
  $('[data-fqv]').value=o.u==='m²'?10:1;$('[data-fqv]').step=o.u==='m²'?'0.5':'1';$('[data-fun]').textContent=o.u==='m²'?'metros cuadrados':'unidades';sub();
  $('[data-fwa]').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hola Sun Cerámicas, me interesa '+o.n+'. ¿Tienen existencia y cuál es el precio?');
  $('[data-fvz]').hidden=!(o.a&&(o.t==='ceramica'||o.t==='porcelanato'||o.pared));
  if(!fi.open)abre(fi);fi.scrollTop=0;$('.fic').scrollTop=0}
-function sub(){var q=+$('[data-fqv]').value||0;$('[data-fsu]').textContent=fo.p?('Subtotal: '+L(fo.p*q)+' + ISV = '+L(fo.p*q*1.15)):'';}
+function sub(){var q=+$('[data-fqv]').value||0;$('[data-fsu]').textContent=fo.p?((fo.ap?'Subtotal aprox.: ':'Subtotal: ')+L(fo.p*q)+' + ISV = '+L(fo.p*q*1.15)):'';}
 fi.addEventListener('click',function(e){var m=e.target.closest('[data-fm]');if(m){$('[data-fgp]').src=img(fo.f[+m.dataset.fm],900,1);$$('[data-fm]').forEach(function(b){b.setAttribute('aria-current',b===m)});return}
  var q=e.target.closest('[data-fq]');if(q){var i=$('[data-fqv]'),st=fo.u==='m²'?1:1;i.value=Math.max(1,Math.round(((+i.value||0)+ +q.dataset.fq*st)*10)/10);sub();return}
  if(e.target.closest('[data-fadd]')){agrega(fo,Math.max(.5,+$('[data-fqv]').value||1));fi.close();return}
@@ -572,7 +578,7 @@ function capa(){var w=esc3.clientWidth,k=w/520;
  var f=sel.piso,ancho=Math.max(f.a,f.b),alto=Math.min(f.a,f.b);var jw=(ancho*k*1.9)+'px '+(f.a===f.b?ancho*k*1.9:alto*k*1.9)+'px',ju='linear-gradient(90deg,rgba(40,30,20,.35) 2px,transparent 2px),linear-gradient(0deg,rgba(40,30,20,.35) 2px,transparent 2px),';pi3.style.backgroundImage=ju+'url('+img(f.f[0],400)+')';pi3.style.backgroundSize=jw+','+jw+','+jw;
  var p=sel.pared;if(p){var pw=(Math.max(p.a,p.b)*k*1.2)+'px '+(Math.min(p.a,p.b)*k*1.2)+'px';pa.style.backgroundImage='linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px),linear-gradient(0deg,rgba(255,255,255,.5) 1px,transparent 1px),url('+img(p.f[0],300)+')';pa.style.backgroundSize=pw+','+pw+','+pw}else pa.style.backgroundImage='none';
  $('[data-rot]').textContent='Piso: '+f.n+(p?' · Pared: '+p.n:'');
- var o=sel[sup];$('[data-vzi]').innerHTML=o?'<h3>'+esc(o.n)+'</h3><p class="me">'+(o.fmt||'')+' · '+(o.p?L(o.p)+'/m² + ISV':'Precio en tienda')+'</p>':'<p class="me">Pared lisa, sin cerámica.</p>'}
+ var o=sel[sup];$('[data-vzi]').innerHTML=o?'<h3>'+esc(o.n)+'</h3><p class="me">'+(o.fmt||'')+' · '+(o.p?(o.ap?'≈ ':'')+L(o.p)+'/m² + ISV'+(o.ap?' aprox.':''):'Precio en tienda')+'</p>':'<p class="me">Pared lisa, sin cerámica.</p>'}
 function mues(){var l=sup==='piso'?VP:VW;$('[data-mue]').innerHTML=(sup==='pared'?'<button type="button" aria-pressed="'+(!sel.pared)+'" data-mv="" aria-label="Pared lisa" style="background:#e9e4dc"></button>':'')+l.map(function(o){return '<button type="button" aria-pressed="'+(sel[sup]===o)+'" data-mv="'+o.s+'" aria-label="'+esc(o.n)+'"><img src="'+img(o.f[0],140)+'" alt="" width="68" height="68" loading="lazy"></button>'}).join('');capa()}
 $('[data-mue]').addEventListener('click',function(e){var b=e.target.closest('[data-mv]');if(!b)return;sel[sup]=b.dataset.mv?PS[b.dataset.mv]:null;$$('[data-mv]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});capa()});
 $$('[data-sup]').forEach(function(b){b.addEventListener('click',function(){sup=b.dataset.sup;$$('[data-sup]').forEach(function(x){x.setAttribute('aria-selected',x===b)});mues()})});
@@ -581,12 +587,12 @@ $('[data-vzver]').addEventListener('click',function(){var o=sel[sup]||sel.piso;f
 mues();var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(capa,150)});
 /* ---------- calculadora ---------- */
 var cp=$('[data-cp]'),pct=10,CP=P.filter(function(o){return o.u==='m²'&&o.t!=='herramienta'});
-cp.innerHTML='<optgroup label="Con precio en rebaja">'+CP.filter(function(o){return o.p}).map(function(o){return '<option value="'+o.s+'">'+esc(o.n)+' · '+L(o.p)+'/m²</option>'}).join('')+'</optgroup><optgroup label="Otros modelos (precio en tienda)">'+CP.filter(function(o){return !o.p}).sort(function(a,b){return a.n.localeCompare(b.n,'es')}).map(function(o){return '<option value="'+o.s+'">'+esc(o.n)+'</option>'}).join('')+'</optgroup>';
+cp.innerHTML='<optgroup label="Con precio en rebaja">'+CP.filter(function(o){return o.p&&!o.ap}).map(function(o){return '<option value="'+o.s+'">'+esc(o.n)+' · '+L(o.p)+'/m²</option>'}).join('')+'</optgroup><optgroup label="Otros modelos (precio aproximado)">'+CP.filter(function(o){return !o.p||o.ap}).sort(function(a,b){return a.n.localeCompare(b.n,'es')}).map(function(o){return '<option value="'+o.s+'">'+esc(o.n)+(o.p?' · ≈ '+L(o.p)+'/m²':'')+'</option>'}).join('')+'</optgroup>';
 VM.chips('[data-cc]',function(v){pct=+v;calc()});
 function cm2(){var l=Math.max(0,+$('[data-cl]').value||0),a=Math.max(0,+$('[data-ca]').value||0),b=l*a;return{b:b,t:Math.ceil(b*(1+pct/100)*10)/10}}
 function calc(){var m=cm2(),o=PS[cp.value];$('[data-cm]').innerHTML=N1(m.t)+'<small>m²</small>';
  var d='<dt>Área del espacio</dt><dd>'+N1(m.b)+' m²</dd><dt>Extra por cortes ('+pct+'%)</dt><dd>'+N1(m.t-m.b)+' m²</dd>';
- if(o&&o.p)d+='<dt>'+esc(o.n)+'</dt><dd>'+L(o.p)+'/m²</dd><dt>Subtotal</dt><dd>'+L(o.p*m.t)+'</dd><dt>ISV 15%</dt><dd>'+L(o.p*m.t*.15)+'</dd><dt>Total estimado</dt><dd class="to">'+L(o.p*m.t*1.15)+'</dd>';
+ if(o&&o.p)d+='<dt>'+esc(o.n)+'</dt><dd>'+L(o.p)+'/m²</dd><dt>Subtotal</dt><dd>'+L(o.p*m.t)+'</dd><dt>ISV 15%</dt><dd>'+L(o.p*m.t*.15)+'</dd><dt>Total estimado'+(o.ap?' (precio aprox.)':'')+'</dt><dd class="to">'+L(o.p*m.t*1.15)+'</dd>';
  else if(o)d+='<dt>'+esc(o.n)+'</dt><dd>Precio en tienda</dd>';
  $('[data-cd]').innerHTML=d}
 ['input','change'].forEach(function(t){$('.calc').addEventListener(t,function(e){if(e.target.matches('input,select'))calc()})});
