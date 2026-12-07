@@ -63,7 +63,7 @@ for carpeta, t in T.items():
     cuerpo = re.sub(r'\{\{img:(.+?)\}\}', lambda m: im(*m.group(1).split('|')), cuerpo)
     libs = '\n'.join(f'<script src="../lib/{x}"></script>' for x in ['gsap.min.js', 'ScrollTrigger.min.js', 'SplitText.min.js', *meta.get('libs', []), 'lenis.min.js', 'base.js'])
     pie = (f'<div class="vm"><span>{meta.get("pie_en", "Demo website: the business, prices and details are fictional.")}</span>'
-           '<span><a href="creditos.html">Photo credits</a> &nbsp; <a href="https://vmprojects.site/en#demos">See all demos</a> &nbsp; '
+           '<span><a href="creditos.html">Photo credits</a> &nbsp; <a href="../en.html">See all demos</a> &nbsp; '
            '<a href="https://vmprojects.site/en" target="_blank" rel="noopener">Design: V&amp;M Projects</a> &nbsp; <a href="./">Español</a></span></div>')
     out = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -82,3 +82,45 @@ for carpeta, t in T.items():
 </body></html>'''
     open(R + carpeta + '/en.html', 'w', encoding='utf8').write(out)
     print(carpeta, f'{len(out) / 1024:.0f}KB')
+
+# ---------- galería en inglés: en.html en la raíz, solo con los demos que tienen versión en inglés ----------
+s = open(R + 'fuente/index.html', encoding='utf8').read()
+meta = json.loads(re.search(r'<!--meta(.*?)-->', s, re.S).group(1)); s = re.sub(r'<!--meta.*?-->\s*', '', s, flags=re.S)
+css, resto = s.split('<!--cuerpo-->'); cuerpo, js = resto.split('<!--js-->')
+NOMBRES = {'tienda': 'Online store', 'abogados': 'Law firm', 'restaurante': 'Restaurant', 'airbnb': 'Vacation rental', 'barberia': 'Barbershop',
+           'viajes': 'Travel agency', 'clinica': 'Medical clinic', 'construccion': 'Construction', 'boutique': 'Boutique', 'taller': 'Auto repair'}
+def tarjeta(m):
+    c = m.group(1)
+    if c not in T: return ''
+    a = m.group(0).replace(f'href="{c}/index.html"', f'href="{c}/en.html"')
+    a = re.sub(r'<h2>.*?</h2>', f'<h2>{NOMBRES[c]}</h2>', a)
+    a = a.replace('{{img:tienda/portada|', '{{img:tienda/portada-en|')
+    return a.replace('Clínica Serena', 'Serena Clinic')
+cuerpo = re.sub(r'<a href="([a-z]+)/index\.html">.*?</a>\n?', tarjeta, cuerpo)
+cuerpo = cuerpo.replace('<h1>Trece negocios,<br>trece sitios distintos</h1><p>Elija un demo y recórralo como lo haría un cliente.</p>',
+                        '<h1>Ten businesses,<br>ten different websites</h1><p>Pick a demo and explore it the way a customer would.</p>')
+cuerpo = re.sub(r'<footer>.*?</footer>', '<footer><span>Fictional businesses, built as demos. <a href="index.html">Ver en español</a></span><a href="https://vmprojects.site/en" target="_blank" rel="noopener">V&amp;M Projects. Bring your business goals to the web</a></footer>', cuerpo, flags=re.S)
+cuerpo = cuerpo.replace('aria-label="Demos"', 'aria-label="Demos"')
+def im2(nom, alt='', sizes='100vw', attrs='loading="lazy"'):
+    c, b = nom.split('/'); k = f'{c}/img/{b}.webp'; w, h = dim[k]; wm = dim[f'{c}/img/{b}-m.webp'][0]
+    return f'<img src="{c}/img/{b}.webp" srcset="{c}/img/{b}-m.webp {wm}w, {c}/img/{b}.webp {w}w" sizes="{sizes}" width="{w}" height="{h}" alt="{alt}" decoding="async" {attrs}>'
+cuerpo = re.sub(r'\{\{img:(.+?)\}\}', lambda m: im2(*m.group(1).split('|')), cuerpo)
+libs = '\n'.join(f'<script src="lib/{x}"></script>' for x in ['gsap.min.js', 'ScrollTrigger.min.js', 'SplitText.min.js', 'lenis.min.js', 'base.js'])
+t = 'Website demos, V&amp;M Projects'; d = 'Ten website demos built by V&amp;M Projects for different businesses.'
+out = f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{t}</title><meta name="description" content="{d}"><meta name="robots" content="noindex"><meta name="theme-color" content="{meta["color"]}">
+<meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233b6cff'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');setTimeout(function(){{if(!window.VM||!VM.ok)document.documentElement.classList.remove('js')}},4000)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?{meta["fuentes"]}&display=swap">
+<link rel="stylesheet" href="lib/base.css">
+{css.strip()}
+</head><body><a class="skip" href="#contenido">Skip to content</a>
+{cuerpo.strip()}
+{libs}
+{js.strip()}
+</body></html>'''
+open(R + 'en.html', 'w', encoding='utf8').write(out)
+print('galería en.html', f'{len(out) / 1024:.0f}KB')
