@@ -1,0 +1,520 @@
+<!--meta{"titulo":"ZM Zay & May Beauty Studio | Salón de belleza en Tegucigalpa","desc":"Uñas de manos y pies, cabello, pestañas, cejas, depilación con cera e hilo, maquillaje y productos para el cabello en Colonia Miraflores, Tegucigalpa. Escoge tus servicios y agenda tu cita por WhatsApp.","color":"#fbf5f8","icono":"#7a3592","fuentes":"family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600","pie":"Propuesta de sitio web hecha por V&amp;M Projects para ZM Zay &amp; May Beauty Studio. Las fotos de trabajos y del salón son de su Instagram y Facebook; algunas fotos de servicios son de referencia."}-->
+<meta property="og:image" content="https://vmprojectsof-maker.github.io/demos-web/zaymay/img/portada.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--cr:#fbf5f8;--ro:#f4dfe6;--ro2:#ebc6d3;--li:#efe3f4;--vi:#7a3592;--vi2:#9b4fb5;--uv:#2f1038;--uv2:#46184f;--or:#c39a4c;--or2:#e2c27f;--t:#2f1038;--mu:#76607b;--wa:#1fae55;--m:clamp(20px,4vw,64px);--e:cubic-bezier(.22,1,.36,1)}
+body{background:var(--cr);color:var(--t);font:400 17px/1.6 Jost,system-ui,sans-serif}
+h1,h2,h3,.d{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:.98;letter-spacing:-.01em}
+h2{font-size:clamp(46px,6.4vw,104px)}h3{font-size:clamp(34px,3.4vw,54px)}
+h1 em,h2 em,h3 em{font-style:italic;font-weight:500;color:var(--vi)}
+.ey{font:500 12.5px/1 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--vi);display:flex;gap:12px;align-items:center;margin-bottom:24px}.ey::before{content:"";width:26px;height:1px;background:var(--or)}
+.sec{padding:clamp(96px,11vw,170px) var(--m)}
+.lead{font-size:clamp(18px,1.45vw,21px);color:var(--mu);max-width:46ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border-radius:999px;background:var(--vi);color:#fff;font-weight:500;letter-spacing:.02em;position:relative;overflow:hidden;isolation:isolate;transition:color .35s,transform .16s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--uv);border-radius:inherit;transform:translateY(101%);transition:transform .5s var(--e);z-index:-1}@media(hover:hover){.btn:hover::before{transform:none}}
+.btn.lin{background:none;color:var(--t);box-shadow:inset 0 0 0 1px rgba(47,16,56,.28)}.btn.lin::before{background:var(--t)}@media(hover:hover){.btn.lin:hover{color:#fff}}
+.btn.wa{background:var(--wa)}.btn.wa::before{background:#178a43}
+.btn.oro{background:var(--or2);color:var(--uv)}.btn.oro::before{background:#fff}
+.btn svg,.ico{width:20px;height:20px;flex:none}
+/* entrada */
+.intro{position:fixed;inset:0;z-index:100;background:radial-gradient(120% 90% at 50% 40%,#4b1957 0%,var(--uv) 62%);color:#fff;place-items:center;animation:sale 0s 5s forwards}@keyframes sale{to{visibility:hidden;opacity:0}}
+.cortina{position:fixed;inset:0;z-index:99;background:var(--ro);pointer-events:none;display:none}.js .cortina{display:block;animation:sale 0s 5s forwards}
+.ic{text-align:center}.mono{width:clamp(110px,16vw,150px);height:auto;overflow:visible}.mono path{fill:none;stroke:var(--or2);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.iw{font:italic 600 clamp(48px,8vw,92px)/1 "Cormorant Garamond",serif;margin-top:14px;display:flex;justify-content:center;gap:.22em}.iw span{display:inline-block}.iw em{color:var(--or2);font-weight:500}
+.is{font:500 12px/1 Jost,sans-serif;letter-spacing:.5em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-top:18px;padding-left:.5em}
+/* barra */
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px var(--m);transition:transform .45s var(--e),background-color .4s,box-shadow .4s}.nav.solida{background:rgba(251,245,248,.97);box-shadow:0 1px 0 rgba(47,16,56,.08)}.nav.fuera{transform:translateY(-101%)}
+.marca{display:flex;flex-direction:column;line-height:1;padding:8px 0}.marca b{font:italic 600 30px/1 "Cormorant Garamond",serif;color:var(--uv)}.marca b em{color:var(--or);font-weight:500}.marca small{font:500 9.5px/1 Jost,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:var(--mu);margin-top:5px}
+.nav ul{display:flex;gap:32px;align-items:center;font-size:15px}.nav ul a:not(.btn){padding:12px 0;display:block;position:relative}.nav ul a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:var(--or);transform:scaleX(0);transform-origin:100% 50%;transition:transform .4s var(--e)}
+@media(hover:hover){.nav ul a:not(.btn):hover::after{transform:scaleX(1);transform-origin:0 50%}}.nav .btn{min-height:46px;padding:0 22px}
+.burger{display:none;width:48px;height:48px;position:relative}.burger::before,.burger::after{content:"";position:absolute;left:12px;right:12px;height:1.5px;background:currentColor;top:20px;transition:transform .35s var(--e)}.burger::after{top:27px}.menu .burger::before{transform:translateY(3.5px) rotate(45deg)}.menu .burger::after{transform:translateY(-3.5px) rotate(-45deg)}
+.menu .nav{background:none;box-shadow:none;color:#fff}.menu .marca b,.menu .marca small{color:#fff}
+.panel{position:fixed;inset:0;z-index:45;background:var(--uv);color:#fff;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:96px var(--m) 40px;clip-path:inset(0 0 100% 0);transition:clip-path .7s var(--e);visibility:hidden}
+.menu .panel{clip-path:inset(0);visibility:visible}.panel a{font:italic 500 44px/1.25 "Cormorant Garamond",serif;padding:6px 0}.panel p{margin-top:28px;color:rgba(255,255,255,.65);font-size:15px}
+/* portada */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:clamp(24px,4vw,72px);padding:120px var(--m) 72px;overflow:hidden;background:radial-gradient(60% 55% at 88% 22%,var(--li) 0%,transparent 70%),radial-gradient(55% 60% at 6% 92%,var(--ro) 0%,transparent 72%),var(--cr)}
+.vetas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.vetas path{fill:none;stroke:var(--or2);stroke-width:1.2;opacity:.7}
+.htx{position:relative;z-index:2}
+.hero h1{font-size:clamp(56px,8vw,128px);line-height:.94}.hero h1 .l{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}.hero h1 .l>span{display:block}
+.sub{font-size:clamp(18px,1.4vw,21px);color:var(--mu);max-width:34ch;margin-top:28px}
+.bts{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.hdat{display:flex;gap:10px;align-items:center;margin-top:30px;font-size:14px;color:var(--mu)}.hdat i{width:8px;height:8px;border-radius:50%;background:var(--or);flex:none}
+.hc{position:relative;height:min(80vh,780px);z-index:1}
+.hf{position:absolute;overflow:hidden}.hf img{width:100%;height:100%;object-fit:cover}
+.hf1{right:6%;top:0;width:60%;height:86%;border-radius:999px 999px 28px 28px}
+.hf2{left:0;bottom:4%;width:38%;height:46%;border-radius:28px}
+.hf3{right:0;bottom:0;width:28%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 8px var(--cr)}
+.giro{position:absolute;left:24%;top:4%;width:clamp(110px,10vw,150px);z-index:3}.giro svg{width:100%;height:auto;display:block}.giro text{font:500 10.6px Jost,sans-serif;letter-spacing:.32em;text-transform:uppercase;fill:var(--uv)}
+.giro .cen{position:absolute;inset:34%;border-radius:50%;background:var(--uv);display:grid;place-items:center}.giro .cen svg{width:56%}.giro .cen path{fill:none;stroke:var(--or2);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.hbaja{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:10px;z-index:2}.hbaja i{width:1px;height:38px;background:linear-gradient(var(--or),transparent)}
+/* cinta */
+.cinta{background:var(--uv);color:var(--or2);overflow:hidden;padding:22px 0;white-space:nowrap}
+.ctr{display:inline-flex;will-change:transform}.ctr span{font:italic 500 clamp(30px,3.4vw,50px)/1 "Cormorant Garamond",serif;padding:0 26px;display:inline-flex;align-items:center;gap:52px}.ctr span::after{content:"";width:10px;height:10px;transform:rotate(45deg);background:var(--or)}
+/* servicios */
+.serv{background:linear-gradient(180deg,var(--ro) 0%,#f8e9ee 100%);position:relative}
+.shead{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;margin-bottom:clamp(48px,6vw,88px)}
+.pasos{display:flex;gap:28px;margin-top:22px;font-size:14px;color:var(--mu);flex-wrap:wrap}.pasos b{font:600 13px/1 Jost;width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;background:var(--uv);color:#fff;margin-right:10px}
+.sgrid{display:grid;grid-template-columns:250px 1fr;gap:clamp(28px,4vw,64px);align-items:start}
+.tabs{display:flex;flex-direction:column;gap:4px;position:sticky;top:110px}
+.tab{display:flex;align-items:center;gap:14px;text-align:left;padding:16px 18px;border-radius:18px;transition:background-color .35s,color .35s;font-size:17px;position:relative}
+.tab .tn{font:italic 500 15px/1 "Cormorant Garamond",serif;color:var(--or);width:22px}.tab[aria-selected=true]{background:var(--uv);color:#fff}.tab[aria-selected=true] .tn{color:var(--or2)}
+@media(hover:hover){.tab:not([aria-selected=true]):hover{background:rgba(255,255,255,.6)}}
+.tc{margin-left:auto;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--or2);color:var(--uv);font:600 12px/24px Jost;text-align:center}
+.sp{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,3.4vw,56px);align-items:start}.sp[hidden]{display:none}
+.sf{position:relative;aspect-ratio:4/5;border-radius:999px 999px 24px 24px;overflow:hidden;background:var(--ro2)}.sf>img{width:100%;height:100%;object-fit:cover}
+.sf2{position:absolute;right:14px;bottom:14px;width:36%;aspect-ratio:3/4;border-radius:18px;overflow:hidden;box-shadow:0 0 0 5px #fff}.sf2 img{width:100%;height:100%;object-fit:cover}
+.sx h3{margin-bottom:12px}.sx>p{color:var(--mu);max-width:40ch;margin-bottom:26px}
+.sl{border-top:1px solid rgba(47,16,56,.12)}
+.sv{width:100%;display:flex;align-items:center;gap:18px;text-align:left;padding:17px 4px;border-bottom:1px solid rgba(47,16,56,.12);transition:background-color .3s}
+.sv>span{flex:1;display:flex;flex-direction:column}.sv b{font-weight:500;font-size:18px;line-height:1.3}.sv small{color:var(--mu);font-size:14.5px;line-height:1.4;margin-top:2px}
+.sv i{width:40px;height:40px;border-radius:50%;flex:none;position:relative;box-shadow:inset 0 0 0 1px rgba(47,16,56,.3);transition:background-color .35s,box-shadow .35s}
+.sv i::before,.sv i::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.5px;margin:-.75px 0 0 -7px;background:var(--uv);transition:transform .4s var(--e),width .4s var(--e)}.sv i::after{transform:rotate(90deg)}
+.sv[aria-pressed=true] i{background:var(--vi);box-shadow:none}.sv[aria-pressed=true] i::before,.sv[aria-pressed=true] i::after{background:#fff}
+.sv[aria-pressed=true] i::before{width:7px;transform:translate(-3px,2px) rotate(45deg)}.sv[aria-pressed=true] i::after{width:13px;transform:translate(2px,-1px) rotate(-50deg)}
+@media(hover:hover){.sv:hover{background:rgba(255,255,255,.5)}}
+.sv[aria-pressed=true] b{color:var(--vi)}
+.smas{margin-top:22px;font-size:15px;color:var(--mu)}.smas a{color:var(--vi);text-decoration:underline;text-underline-offset:4px;font-weight:500}
+/* mi cita */
+.tray{position:fixed;left:50%;bottom:22px;z-index:40;transform:translate(-50%,160%);transition:transform .55s var(--e);pointer-events:none}
+.con .tray{transform:translate(-50%,0);pointer-events:auto}
+.tbtn{display:flex;align-items:center;gap:14px;padding:9px 9px 9px 22px;border-radius:999px;background:var(--uv);color:#fff;box-shadow:0 16px 40px -12px rgba(47,16,56,.55);font-size:15.5px;white-space:nowrap}
+.tbtn .tnum{font:600 15px/1 Jost;width:30px;height:30px;border-radius:50%;background:var(--or2);color:var(--uv);display:grid;place-items:center}.tbtn b{font-weight:500;background:#fff;color:var(--uv);border-radius:999px;padding:11px 18px}
+.vuela{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--vi);z-index:60;pointer-events:none}
+dialog{border:0;padding:0;color:var(--t);max-width:none;max-height:none}
+dialog::backdrop{background:rgba(47,16,56,.55)}
+.cita{width:min(520px,100%);height:100dvh;margin:0 0 0 auto;background:var(--cr)}
+.cita[open]{animation:entra .55s var(--e)}@keyframes entra{from{transform:translateX(100%)}}
+.cbox{height:100%;overflow:auto;overscroll-behavior:contain;padding:28px clamp(20px,4vw,40px) 36px;display:flex;flex-direction:column;gap:24px}
+.chd{display:flex;justify-content:space-between;align-items:center}.chd h2{font-size:46px}.x{width:48px;height:48px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(47,16,56,.25);position:relative}.x::before,.x::after{content:"";position:absolute;left:15px;right:15px;top:50%;height:1.5px;background:var(--t);transform:rotate(45deg)}.x::after{transform:rotate(-45deg)}
+.clist li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(47,16,56,.1)}.clist li span small{display:block;color:var(--mu);font-size:13px}.clist li button{font-size:14px;color:var(--vi);text-decoration:underline;text-underline-offset:3px;padding:8px 0}
+.cvac{color:var(--mu)}
+.cbox legend,.cbox label{font-weight:500;font-size:15px;margin-bottom:12px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(47,16,56,.22);font-size:15px;transition:background-color .3s,color .3s,box-shadow .3s}.chips button[aria-pressed=true]{background:var(--uv);color:#fff;box-shadow:none}
+.cbox input{width:100%;min-height:52px;border-radius:14px;border:1px solid rgba(47,16,56,.25);background:#fff;padding:0 16px;font-size:16px;margin-top:10px}
+.cbox input:focus-visible{outline:2px solid var(--vi);outline-offset:1px}
+.enviar[aria-disabled=true]{opacity:.45;pointer-events:none}
+.nota{font-size:14px;color:var(--mu)}
+/* trabajos */
+.trab .shead{margin-bottom:40px}
+.filt{display:flex;gap:8px;flex-wrap:wrap}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.4vw,20px)}
+.gi{position:relative;aspect-ratio:3/4;border-radius:22px;overflow:hidden;background:var(--ro);display:block;width:100%}.gi img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--e)}
+.gi:nth-child(4n+2),.gi:nth-child(4n+4){translate:0 clamp(20px,4vw,56px)}
+.gi .lupa{position:absolute;right:14px;bottom:14px;width:46px;height:46px;border-radius:50%;background:rgba(251,245,248,.94);display:grid;place-items:center;opacity:0;transform:scale(.7);transition:opacity .35s,transform .45s var(--e)}.gi .lupa svg{width:18px;height:18px}
+@media(hover:hover){.gi:hover img{transform:scale(1.06)}.gi:hover .lupa{opacity:1;transform:none}}
+.gi[hidden]{display:none}
+.gnota{margin-top:clamp(60px,7vw,96px);text-align:center;color:var(--mu);font-size:15px}.gnota a{color:var(--vi);font-weight:500;text-decoration:underline;text-underline-offset:4px}
+.lb{width:100vw;height:100dvh;background:rgba(24,7,29,.96);color:#fff;place-items:center}.lb[open]{display:grid}
+.lb img{max-width:min(92vw,720px);max-height:82dvh;width:auto;height:auto;border-radius:18px;object-fit:contain}
+.lbx,.lbp,.lbn{position:absolute;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;transition:background-color .3s}.lbx{top:18px;right:18px}.lbp{left:18px;top:50%;margin-top:-28px}.lbn{right:18px;top:50%;margin-top:-28px}
+.lbx svg,.lbp svg,.lbn svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.6}
+@media(hover:hover){.lbx:hover,.lbp:hover,.lbn:hover{background:rgba(255,255,255,.24)}}
+.lbc{position:absolute;bottom:22px;left:0;right:0;pointer-events:none;text-align:center;font-size:14px;letter-spacing:.14em;color:rgba(255,255,255,.75)}
+/* antes y despues */
+.lumi{background:var(--uv);color:#fff;display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(40px,6vw,110px);align-items:center;overflow:hidden}
+.lumi .ey{color:var(--or2)}.lumi h2 em{color:var(--or2)}.lumi .lead{color:rgba(255,255,255,.74)}
+.ben{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;margin:32px 0 38px;font-size:15.5px;color:rgba(255,255,255,.86)}.ben li{display:flex;gap:12px;align-items:center}.ben li::before{content:"";width:8px;height:8px;transform:rotate(45deg);background:var(--or2);flex:none}
+.ba{position:relative;aspect-ratio:628/860;width:min(100%,calc(80vh*628/860));margin-inline:auto;border-radius:999px 999px 28px 28px;overflow:hidden;--p:50%;touch-action:pan-y;user-select:none}
+.ba .bi{position:absolute;inset:0}.ba .bi img{width:100%;height:100%;object-fit:cover}.ba .bd{clip-path:inset(0 0 0 var(--p))}
+.bah{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;pointer-events:none}.bah i{position:absolute;top:58%;left:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.bah i svg{width:24px;height:24px;fill:none;stroke:var(--uv);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba:has(input:focus-visible){outline:2px solid var(--or2);outline-offset:6px}
+.bl{position:absolute;top:22%;font-size:12px;letter-spacing:.22em;text-transform:uppercase;background:rgba(47,16,56,.75);padding:8px 14px;border-radius:999px;pointer-events:none}.bl.a{left:16px}.bl.dd{right:16px}
+/* salon */
+.salon{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(40px,6vw,110px);align-items:center}
+.sfot{position:relative}.sfot .frame{aspect-ratio:16/10;border-radius:28px}
+.sfot .sello{position:absolute;right:-18px;bottom:-26px;width:clamp(120px,12vw,170px);aspect-ratio:1;border-radius:50%;background:var(--uv);color:#fff;display:grid;place-items:center;text-align:center;padding:18px;font:italic 500 clamp(19px,1.6vw,24px)/1.1 "Cormorant Garamond",serif;box-shadow:0 0 0 8px var(--cr)}.sello b{display:block;font:500 10px/1 Jost;letter-spacing:.3em;text-transform:uppercase;color:var(--or2);margin-bottom:8px;font-style:normal}
+.duenas{display:flex;gap:14px;flex-wrap:wrap;margin:28px 0 34px}.duenas a{display:flex;flex-direction:column;padding:16px 20px;border-radius:18px;background:#fff;box-shadow:0 1px 0 rgba(47,16,56,.06);min-width:170px;transition:transform .45s var(--e)}.duenas a b{font:italic 600 26px/1 "Cormorant Garamond",serif}.duenas a small{color:var(--mu);font-size:13.5px;margin-top:6px}
+@media(hover:hover){.duenas a:hover{transform:translateY(-4px)}}
+.curso{display:flex;gap:18px;align-items:center;padding:20px 22px;border-radius:20px;background:var(--li)}.curso p{flex:1;font-size:15.5px}.curso p b{display:block;font-weight:500;font-size:17px}
+.curso a{color:var(--vi);font-weight:500;white-space:nowrap;text-decoration:underline;text-underline-offset:4px;padding:10px 0}
+/* productos */
+.prod{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(24px,4vw,64px);align-items:center;margin:0 var(--m);padding:clamp(28px,3.4vw,48px);border-radius:32px;background:var(--li)}
+.prod .frame{width:clamp(120px,14vw,200px);aspect-ratio:1;border-radius:50%}.prod h2{font-size:clamp(36px,4vw,62px)}.prod p{color:var(--mu);margin-top:10px;max-width:44ch}
+/* visitanos */
+.visita{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,100px);align-items:center}
+.dl{margin:30px 0 34px;display:grid;gap:22px}.dl div{display:grid;grid-template-columns:150px 1fr;gap:18px;padding-bottom:20px;border-bottom:1px solid rgba(47,16,56,.12)}.dl dt{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--vi);padding-top:4px}.dl dd{font-size:18px}.dl dd a{text-decoration:underline;text-underline-offset:4px}
+.mapa{position:relative;aspect-ratio:1;border-radius:999px 999px 32px 32px;overflow:hidden;background:var(--ro)}
+.mapa .mfondo{position:absolute;inset:0;background:var(--ro) url(img/mapa.webp) center/cover}
+.pin{position:absolute;left:50%;top:32%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center}.pin i{width:46px;height:46px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--vi);display:grid;place-items:center;box-shadow:0 12px 24px -8px rgba(47,16,56,.5)}.pin i::after{content:"";width:14px;height:14px;border-radius:50%;background:#fff}
+.pin span{margin-top:16px;background:#fff;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:500;white-space:nowrap}
+.mver{position:absolute;left:50%;bottom:9%;transform:translateX(-50%)}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.redes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:clamp(60px,7vw,100px)}
+.red{display:flex;align-items:center;gap:16px;padding:22px;border-radius:22px;background:#fff;transition:transform .45s var(--e),box-shadow .45s}.red .ico{width:26px;height:26px;color:var(--vi)}.red span{display:flex;flex-direction:column;line-height:1.3}.red small{color:var(--mu);font-size:13.5px}.red b{font-weight:500}
+@media(hover:hover){.red:hover{transform:translateY(-5px);box-shadow:0 18px 36px -20px rgba(47,16,56,.4)}}
+/* final */
+.final{background:var(--uv);color:#fff;text-align:center;position:relative;overflow:hidden}
+.final h2{font-size:clamp(52px,8.4vw,140px)}.final h2 em{color:var(--or2)}.final p{color:rgba(255,255,255,.72);margin:24px auto 40px;max-width:40ch}
+.final .mono2{width:90px;margin:0 auto 30px;display:block}.final .mono2 path{fill:none;stroke:var(--or2);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.pie{background:var(--uv);color:rgba(255,255,255,.8);border-top:1px solid rgba(255,255,255,.1);padding:40px var(--m) 20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;align-items:center}
+.pie .marca b{color:#fff}.pie .marca small{color:rgba(255,255,255,.55)}.pie nav{display:flex;gap:10px}.pie nav a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);transition:background-color .3s}.pie nav a .ico{width:20px;height:20px}
+@media(hover:hover){.pie nav a:hover{background:rgba(255,255,255,.12)}}
+.vm{background:var(--uv);color:rgba(255,255,255,.6)}.con .vm{padding-bottom:100px}
+/* whatsapp flotante */
+.fwa{position:fixed;right:clamp(16px,2vw,28px);bottom:clamp(16px,2vw,28px);z-index:41;width:64px;height:64px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(16,120,60,.6);transition:transform .4s var(--e)}
+.fwa svg{width:32px;height:32px}.fwa::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--wa);z-index:-1;animation:onda 2.4s var(--e) 6s 4}@keyframes onda{from{transform:scale(1);opacity:.55}to{transform:scale(1.7);opacity:0}}
+.fwb{position:absolute;right:76px;top:50%;margin-top:-22px;height:44px;display:flex;align-items:center;padding:0 18px;border-radius:999px;background:#fff;color:var(--t);font-size:15px;font-weight:500;white-space:nowrap;box-shadow:0 10px 30px -10px rgba(47,16,56,.35);opacity:0;transform:translateX(10px);transition:opacity .35s,transform .45s var(--e);pointer-events:none}
+@media(hover:hover){.fwa:hover{transform:scale(1.06)}.fwa:hover .fwb,.fwa.dice .fwb{opacity:1;transform:none}}
+/* celular */
+@media(max-width:899px){
+ .nav ul{display:none}.burger{display:block}
+ .hero{grid-template-columns:1fr;padding-top:108px;padding-bottom:40px;align-content:start;gap:36px;min-height:auto}
+ .hero h1{font-size:clamp(52px,14.5vw,84px)}
+ .hc{height:auto;aspect-ratio:1/1.08}.giro{left:2%;top:2%;width:96px}.hbaja{display:none}
+ .bts .btn{flex:1 1 220px}
+ .shead,.sgrid,.sp,.lumi,.salon,.visita{grid-template-columns:1fr}
+ .tabs{flex-direction:row;overflow-x:auto;position:static;margin:0 calc(-1*var(--m));padding:0 var(--m) 6px;scrollbar-width:none;gap:8px}.tabs::-webkit-scrollbar{display:none}
+ .tab{flex:none;padding:12px 18px;background:rgba(255,255,255,.55)}.tab .tn{display:none}
+ .sf{aspect-ratio:4/3.4;border-radius:200px 200px 22px 22px}
+ .gal{grid-template-columns:1fr 1fr}.gi:nth-child(4n+2),.gi:nth-child(4n+4){translate:none}.gi:nth-child(even){translate:0 28px}
+ .ben{grid-template-columns:1fr}
+ .ba{width:min(100%,460px)}
+ .sfot .sello{right:10px;bottom:-30px}
+ .prod{grid-template-columns:1fr;text-align:left}
+ .dl div{grid-template-columns:1fr;gap:6px}
+ .redes{grid-template-columns:1fr}
+ .tray{left:14px;right:90px;bottom:18px;transform:translateY(160%)}.con .tray{transform:none}.tbtn{width:100%;padding-left:12px;font-size:14.5px;gap:10px}.tbtn b{margin-left:auto}.tbtn b{padding:11px 14px}
+ .fwa{width:60px;height:60px}.fwb{display:none}
+ .cita{width:100%}
+ .lbp,.lbn{top:auto;bottom:16px;margin:0}.lbp{left:18px}.lbn{right:18px}
+}
+@media(max-width:380px){.tbtn .tl{display:none}}
+</style>
+<!--cuerpo-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.28-.2-.57-.34M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></symbol>
+<symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/></g><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor"/></symbol>
+<symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M9.1 23.7v-8H6.63v-3.66H9.1v-1.58c0-4.09 1.85-5.98 5.86-5.98.4 0 .96.04 1.47.1.38.04.77.1 1.14.2v3.32l-.65-.03-.74-.01c-.7 0-1.26.1-1.67.31-.3.15-.52.37-.68.62-.26.42-.37 1-.37 1.75v1.3h3.92l-.39 2.1-.29 1.56H14.4v8.25C19.4 23.24 24 18.18 24 12.04 24 5.42 18.63.04 12 .04S0 5.42 0 12.04c0 5.63 3.87 10.35 9.1 11.66"/></symbol>
+<symbol id="i-bolsa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4.5 8h15l-1.2 12.5H5.7z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></g></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21.5s-7-6.2-7-11.5a7 7 0 0 1 14 0c0 5.3-7 11.5-7 11.5z"/><circle cx="12" cy="10" r="2.6"/></g></symbol>
+<symbol id="i-zm" viewBox="0 0 120 100"><path d="M38 24 L45 9 L52 19 L60 5 L68 19 L75 9 L82 24"/><path d="M40 29 H80"/><path d="M20 40 H58 L20 90 H60"/><path d="M58 90 V40 L79 72 L100 40 V90"/></symbol>
+</defs></svg>
+<div class="intro" aria-hidden="true"><div class="ic">
+ <svg class="mono" viewBox="0 0 120 100"><path class="t1" d="M38 24 L45 9 L52 19 L60 5 L68 19 L75 9 L82 24"/><path class="t1" d="M40 29 H80"/><path class="t2" d="M20 40 H58 L20 90 H60"/><path class="t2" d="M58 90 V40 L79 72 L100 40 V90"/></svg>
+ <p class="iw"><span>Zay</span><em>&amp;</em><span>May</span></p><p class="is">Beauty Studio</p>
+</div></div>
+<div class="cortina" aria-hidden="true"></div>
+<header class="nav" data-nav>
+ <a href="#inicio" class="marca" aria-label="Zay &amp; May Beauty Studio, inicio"><b>Zay <em>&amp;</em> May</b><small>Beauty Studio</small></a>
+ <ul><li><a href="#servicios">Servicios</a></li><li><a href="#trabajos">Trabajos</a></li><li><a href="#salon">El salón</a></li><li><a href="#visitanos">Visítanos</a></li><li><a class="btn wa" data-wa href="https://wa.me/50488198916"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar cita</a></li></ul>
+ <button class="burger" type="button" data-burger aria-label="Abrir menú" aria-expanded="false" aria-controls="panel"></button>
+</header>
+<nav class="panel" id="panel" data-menu aria-label="Menú principal"><a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="#salon">El salón</a><a href="#visitanos">Visítanos</a><a data-wa href="https://wa.me/50488198916">Agendar por WhatsApp</a><p>Colonia Miraflores, Tegucigalpa · Atención con cita</p></nav>
+
+<main id="contenido">
+<section class="hero" id="inicio" aria-label="Portada">
+ <svg class="vetas" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 760 C 220 690 300 820 520 740 S 860 560 1010 610 S 1300 700 1460 560"/><path d="M880 -20 C 930 120 860 220 960 330 S 1180 420 1200 560"/><path d="M-20 160 C 120 220 180 120 300 180"/></svg>
+ <div class="htx">
+  <p class="ey">Salón de belleza · Tegucigalpa</p>
+  <h1><span class="l"><span>Tu belleza,</span></span><span class="l"><span>en <em>buenas</em></span></span><span class="l"><span><em>manos.</em></span></span></h1>
+  <p class="sub">Uñas, cabello, pestañas, cejas, depilación y maquillaje en un solo lugar. Escoge lo que quieres y agenda por WhatsApp.</p>
+  <div class="bts"><a class="btn" href="#servicios" data-iman>Escoger mis servicios</a><a class="btn lin" data-wa href="https://wa.me/50488198916" data-iman><svg aria-hidden="true"><use href="#i-wa"/></svg>Escribir por WhatsApp</a></div>
+  <p class="hdat"><i></i>Atención con cita · Colonia Miraflores</p>
+ </div>
+ <div class="hc">
+  <div class="hf hf1">{{img:pelo2|Cabello lacio y brillante después de un tratamiento en Zay y May|(min-width:900px) 30vw, 64vw|fetchpriority="high"}}</div>
+  <div class="hf hf2">{{img:u-perlas|Uñas con diseño de flores y perlas hechas en el salón|(min-width:900px) 19vw, 40vw|fetchpriority="high"}}</div>
+  <div class="hf hf3">{{img:u-vino|Uñas en gel color vino|(min-width:900px) 14vw, 30vw}}</div>
+  <div class="giro" aria-hidden="true"><svg viewBox="0 0 160 160"><defs><path id="circ" d="M80 80 m-62 0 a62 62 0 1 1 124 0 a62 62 0 1 1 -124 0"/></defs><text><textPath href="#circ">Zay &amp; May · Beauty Studio · Tegucigalpa ·</textPath></text></svg><span class="cen"><svg viewBox="0 0 120 100"><use href="#i-zm"/></svg></span></div>
+ </div>
+ <a class="hbaja" href="#servicios" aria-label="Bajar a servicios">Conoce más<i></i></a>
+</section>
+
+<div class="cinta" aria-hidden="true"><div class="ctr"><span>Uñas</span><span>Cabello</span><span>Pestañas</span><span>Cejas</span><span>Maquillaje</span><span>Depilación</span><span>Faciales</span><span>Productos</span><span>Uñas</span><span>Cabello</span><span>Pestañas</span><span>Cejas</span><span>Maquillaje</span><span>Depilación</span><span>Faciales</span><span>Productos</span></div></div>
+
+<section class="sec serv" id="servicios" aria-labelledby="sh">
+ <div class="shead">
+  <div><p class="ey">Servicios</p><h2 id="sh" data-l>Escoge tu <em>servicio</em></h2></div>
+  <div><p class="lead" data-r>Toca una categoría, marca lo que te interesa y mándanos tu lista por WhatsApp. Te respondemos con el horario disponible.</p>
+  <p class="pasos" data-r><span><b>1</b>Escoge</span><span><b>2</b>Marca</span><span><b>3</b>Envía</span></p></div>
+ </div>
+ <div class="sgrid">
+  <div class="tabs" role="tablist" aria-label="Categorías de servicios">
+   <button class="tab" role="tab" id="t-unas" aria-controls="p-unas" aria-selected="true"><span class="tn">01</span>Uñas<span class="tc" hidden>0</span></button>
+   <button class="tab" role="tab" id="t-cabello" aria-controls="p-cabello" aria-selected="false" tabindex="-1"><span class="tn">02</span>Cabello<span class="tc" hidden>0</span></button>
+   <button class="tab" role="tab" id="t-pestanas" aria-controls="p-pestanas" aria-selected="false" tabindex="-1"><span class="tn">03</span>Pestañas y cejas<span class="tc" hidden>0</span></button>
+   <button class="tab" role="tab" id="t-depilacion" aria-controls="p-depilacion" aria-selected="false" tabindex="-1"><span class="tn">04</span>Depilación y faciales<span class="tc" hidden>0</span></button>
+   <button class="tab" role="tab" id="t-maquillaje" aria-controls="p-maquillaje" aria-selected="false" tabindex="-1"><span class="tn">05</span>Maquillaje<span class="tc" hidden>0</span></button>
+   <button class="tab" role="tab" id="t-productos" aria-controls="p-productos" aria-selected="false" tabindex="-1"><span class="tn">06</span>Productos<span class="tc" hidden>0</span></button>
+  </div>
+  <div class="spw">
+   <div class="sp" id="p-unas" role="tabpanel" aria-labelledby="t-unas" tabindex="0">
+    <div class="sf">{{img:u-flores|Uñas con diseño de flores y puntos hechas en el salón|(min-width:900px) 28vw, 92vw}}<div class="sf2">{{img:pedicure|Pies con uñas pintadas de rosado|(min-width:900px) 10vw, 32vw}}</div></div>
+    <div class="sx"><h3>Uñas de manos y pies</h3><p>Manos y pies impecables, con el largo, la forma y el diseño que imaginas.</p>
+     <ul class="sl"><li><button class="sv" type="button" aria-pressed="false" data-c="unas"><span><b>Uñas acrílicas</b><small>Largo y forma a tu gusto</small></span><i aria-hidden="true"></i></button></li>
+     <li><button class="sv" type="button" aria-pressed="false" data-c="unas"><span><b>Esmaltado en gel</b><small>Brillo que dura semanas</small></span><i aria-hidden="true"></i></button></li>
+     <li><button class="sv" type="button" aria-pressed="false" data-c="unas"><span><b>Calcio + esmaltado en gel</b><small>Fortalece tu uña natural</small></span><i aria-hidden="true"></i></button></li>
+     <li><button class="sv" type="button" aria-pressed="false" data-c="unas"><span><b>Uñas de pies (pedicure)</b><small>Limpieza, forma y esmalte</small></span><i aria-hidden="true"></i></button></li>
+     <li><button class="sv" type="button" aria-pressed="false" data-c="unas"><span><b>Diseños y decoración</b><small>Francés, flores, perlas y lo que imagines</small></span><i aria-hidden="true"></i></button></li></ul></div>
+   </div>
+   <div class="sp" id="p-cabello" role="tabpanel" aria-labelledby="t-cabello" tabindex="0" hidden>
+    <div class="sf">{{img:pelo1|Cabello lacio color miel con brillo, hecho en el salón|(min-width:900px) 28vw, 92vw}}</div>
+    <div class="sx"><h3>Salón de <em>cabello</em></h3><p>Color, corte y tratamientos para un cabello sano y con brillo.</p>
+     <ul class="sl"><li><button class="sv" type="button" aria-pressed="false" data-c="cabello"><span><b>Corte</b><small>Para damas y caballeros</small></span><i aria-hidden="true"></i></button></li>
+     <li><button class="sv" type="button" aria-pressed="false" data-c="cabello"><span><b>Secado, planchado u ondas</b><small>Listo para tu día o tu evento</small></span><i aria-hidden="true"></i></button></li>
+     <li><button class="sv" type="button" aria-pressed="false" data-c="cabello"><span><b>Tinte</b><small>Color parejo y duradero</small></span><i aria-hidden="true"></i></button></li>
+     <li><button class="sv" type="button" aria-pressed="false" data-c="cabello"><span><b>Balayage y mechas</b><small>Luz natural en tu cabello</small></span><i aria-hidden="true"></i></button></li>
+     <li><button class="sv" type="button" aria-pressed="false" data-c="cabello"><span><b>Keratina y botox capilar</b><small>Suave, sin frizz y fácil de peinar</small></span><i aria-hidden="true"></i></button></li>
+     <li><button class="sv" type="button" aria-pressed="false" data-c="cabello" data-lumi><span><b>Luminoplastia y nanoplastia</b><small>Adiós frizz, hola brillo</small></span><i aria-hidden="true"></i></button></li>
+     <li><button class="sv" type="button" aria-pressed="false" data-c="cabello"><span><b>Extensiones 100 % humanas</b><small>De tape y de clip</small></span><i aria-hidden="true"></i></button></li></ul></div>
+   </div>
+   <div class="sp" id="p-pestanas" role="tabpanel" aria-labelledby="t-pestanas" tabindex="0" hidden>
+    <div class="sf">{{img:pestanas|Aplicación de extensiones de pestañas|(min-width:900px) 28vw, 92vw}}<div class="sf2">{{img:hilo|Diseño de cejas con hilo|(min-width:900px) 10vw, 32vw}}</div></div>
+    <div class="sx"><h3>Pestañas <em>y cejas</em></h3><p>Una mirada definida desde que te levantas.</p>
+     <ul class="sl"><li><button class="sv" type="button" aria-pressed="false" data-c="pestanas"><span><b>Extensión de pestañas pelo a pelo</b><small>Clásicas o volumen</small></span><i aria-hidden="true"></i></button></li>
+     <li><button class="sv" type="button" aria-pressed="false" data-c="pestanas"><span><b>Encrespado de pestañas</b><small>Curva natural sin rizador</small></span><i aria-hidden="true"></i></button></li>
+     <li><button class="sv" type="button" aria-pressed="false" data-c="pestanas"><span><b>Planchado de cejas</b><small>Cejas ordenadas y con forma</small></span><i aria-hidden="true"></i></button></li>
+     <li><button class="sv" type="button" aria-pressed="false" data-c="pestanas"><span><b>Diseño de cejas con hilo</b><small>Forma precisa y limpia</small></span><i aria-hidden="true"></i></button></li></ul></div>
+   </div>
+   <div class="sp" id="p-depilacion" role="tabpanel" aria-labelledby="t-depilacion" tabindex="0" hidden>
+    <div class="sf">{{img:cera|Depilación de piernas con cera|(min-width:900px) 28vw, 92vw}}<div class="sf2">{{img:facial|Mujer con mascarilla facial relajándose|(min-width:900px) 10vw, 32vw}}</div></div>
+    <div class="sx"><h3>Depilación <em>y faciales</em></h3><p>Piel suave y cuidada, con cera o con hilo.</p>
+     <ul class="sl"><li><button class="sv" type="button" aria-pressed="false" data-c="depilacion"><span><b>Depilación con cera</b><small>Rostro y cuerpo</small></span><i aria-hidden="true"></i></button></li>
+     <li><button class="sv" type="button" aria-pressed="false" data-c="depilacion"><span><b>Depilación con hilo</b><small>Cejas, bozo y rostro</small></span><i aria-hidden="true"></i></button></li>
+     <li><button class="sv" type="button" aria-pressed="false" data-c="depilacion"><span><b>Faciales</b><small>Limpieza y cuidado de la piel</small></span><i aria-hidden="true"></i></button></li></ul></div>
+   </div>
+   <div class="sp" id="p-maquillaje" role="tabpanel" aria-labelledby="t-maquillaje" tabindex="0" hidden>
+    <div class="sf">{{img:noche|Maquillaje de noche con brillo y joyería|(min-width:900px) 28vw, 92vw}}<div class="sf2">{{img:maquillaje|Maquillista aplicando labial a una clienta|(min-width:900px) 10vw, 32vw}}</div></div>
+    <div class="sx"><h3><em>Maquillaje</em></h3><p>Para tu día, tu noche o ese evento que no se olvida.</p>
+     <ul class="sl"><li><button class="sv" type="button" aria-pressed="false" data-c="maquillaje"><span><b>Maquillaje de día</b><small>Natural, fresco y luminoso</small></span><i aria-hidden="true"></i></button></li>
+     <li><button class="sv" type="button" aria-pressed="false" data-c="maquillaje"><span><b>Maquillaje de noche</b><small>Más intenso, con brillo</small></span><i aria-hidden="true"></i></button></li>
+     <li><button class="sv" type="button" aria-pressed="false" data-c="maquillaje"><span><b>Maquillaje para eventos</b><small>Bodas, quinceaños, graduaciones</small></span><i aria-hidden="true"></i></button></li></ul></div>
+   </div>
+   <div class="sp" id="p-productos" role="tabpanel" aria-labelledby="t-productos" tabindex="0" hidden>
+    <div class="sf">{{img:productos|Productos para el cuidado del cabello y peine de madera|(min-width:900px) 28vw, 92vw}}</div>
+    <div class="sx"><h3>Productos <em>para tu cabello</em></h3><p>Productos profesionales para mantener en casa el resultado del salón.</p>
+     <ul class="sl"><li><button class="sv" type="button" aria-pressed="false" data-c="productos"><span><b>Quiero información de productos</b><small>Te decimos qué tenemos disponible</small></span><i aria-hidden="true"></i></button></li></ul>
+     <p class="smas">También puedes ver todo en nuestro <a href="https://wa.me/c/50488198916" target="_blank" rel="noopener">catálogo de WhatsApp</a>.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec trab" id="trabajos" aria-labelledby="th">
+ <div class="shead">
+  <div><p class="ey">Trabajos reales</p><h2 id="th" data-l>Hechos <em>en el salón</em></h2></div>
+  <div><p class="lead" data-r>Todas estas fotos son de clientas de Zay &amp; May. Toca una para verla en grande.</p>
+  <div class="filt chips" role="group" aria-label="Filtrar trabajos" data-r><button type="button" aria-pressed="true" data-v="*">Todo</button><button type="button" aria-pressed="false" data-v="unas">Uñas</button><button type="button" aria-pressed="false" data-v="cabello">Cabello</button></div></div>
+ </div>
+ <div class="gal">
+  <button class="gi" type="button" data-cat="unas" data-full="u-rojo">{{img:u-rojo|Uñas cortas en gel color rojo|(min-width:900px) 23vw, 46vw}}<span class="lupa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></span></button>
+  <button class="gi" type="button" data-cat="unas" data-full="u-french">{{img:u-french|Uñas estilo francés en tono rosado|(min-width:900px) 23vw, 46vw}}<span class="lupa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></span></button>
+  <button class="gi" type="button" data-cat="cabello" data-full="pelo1">{{img:pelo1|Cabello lacio color miel|(min-width:900px) 23vw, 46vw}}<span class="lupa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></span></button>
+  <button class="gi" type="button" data-cat="unas" data-full="u-dots">{{img:u-dots|Uñas con puntos negros y flores, con anillos dorados|(min-width:900px) 23vw, 46vw}}<span class="lupa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></span></button>
+  <button class="gi" type="button" data-cat="unas" data-full="u-natural">{{img:u-natural|Uñas en tono natural lechoso|(min-width:900px) 23vw, 46vw}}<span class="lupa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></span></button>
+  <button class="gi" type="button" data-cat="unas" data-full="u-azul">{{img:u-azul|Uñas en gel azul con diseño|(min-width:900px) 23vw, 46vw}}<span class="lupa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></span></button>
+  <button class="gi" type="button" data-cat="unas" data-full="u-estrellas">{{img:u-estrellas|Uñas francés con estrellas rosadas|(min-width:900px) 23vw, 46vw}}<span class="lupa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></span></button>
+  <button class="gi" type="button" data-cat="cabello" data-full="pelo2">{{img:pelo2|Cabello lacio y brillante después del tratamiento|(min-width:900px) 23vw, 46vw}}<span class="lupa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></span></button>
+ </div>
+ <p class="gnota" data-r>Más trabajos en nuestro <a href="https://www.instagram.com/zmzaymaybeautystudio.hn/" target="_blank" rel="noopener">Instagram</a>.</p>
+</section>
+
+<section class="sec lumi" aria-labelledby="lh">
+ <div>
+  <p class="ey">Antes y después</p>
+  <h2 id="lh" data-l>Adiós frizz, <em>hola brillo</em></h2>
+  <p class="lead" data-r>Luminoplastia: el tratamiento que tu cabello necesita. Desliza la foto para ver el cambio de una clienta.</p>
+  <ul class="ben" data-r><li>Controla el frizz</li><li>Hidrata y nutre</li><li>Cabello suave y manejable</li><li>Brillo intenso y duradero</li></ul>
+  <button class="btn oro" type="button" data-quiero data-iman>Lo quiero en mi cita</button>
+ </div>
+ <div class="ba" data-r>
+  <div class="bi">{{img:antes|Cabello con frizz y ondas antes de la luminoplastia|(min-width:900px) 38vw, 92vw}}</div>
+  <div class="bi bd">{{img:despues|El mismo cabello lacio y brillante después de la luminoplastia|(min-width:900px) 38vw, 92vw}}</div>
+  <span class="bl a">Antes</span><span class="bl dd">Después</span>
+  <span class="bah" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></i></span>
+  <input type="range" min="0" max="100" value="50" aria-label="Comparar antes y después: mueve a la izquierda para ver el después">
+ </div>
+</section>
+
+<section class="sec salon" id="salon" aria-labelledby="slh">
+ <div class="sfot"><div class="frame" data-par>{{img:salon|Interior del salón Zay y May, con sillas rosadas, espejos con luces y pared de mármol rosado|(min-width:900px) 54vw, 100vw}}</div><p class="sello" aria-hidden="true"><span><b>Desde</b>Miraflores con amor</span></p></div>
+ <div>
+  <p class="ey">El salón</p>
+  <h2 id="slh" data-l>Un espacio <em>pensado para ti</em></h2>
+  <p class="lead" data-r>Sillas cómodas, buena luz y tiempo para ti. Atendemos con cita para que nadie te apure.</p>
+  <div class="duenas" data-r><a href="https://www.instagram.com/zulaygarcia31/" target="_blank" rel="noopener"><b>Zulay</b><small>Propietaria · @zulaygarcia31</small></a><a href="https://www.instagram.com/maitezelaya15/" target="_blank" rel="noopener"><b>Maite</b><small>Propietaria · @maitezelaya15</small></a></div>
+  <div class="curso" data-r><p><b>¿Quieres aprender?</b>También damos cursos de belleza.</p><a data-wa="Hola Zay & May, quiero información sobre sus cursos de belleza." href="https://wa.me/50488198916">Preguntar</a></div>
+ </div>
+</section>
+
+<section class="prod" aria-labelledby="ph" data-r>
+ <div class="frame fija">{{img:productos|Productos para el cuidado del cabello|200px}}</div>
+ <div><h2 id="ph">Productos <em>para tu cabello</em></h2><p>Vendemos productos profesionales para que el resultado te dure en casa.</p></div>
+ <a class="btn" href="https://wa.me/c/50488198916" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-bolsa"/></svg>Ver catálogo</a>
+</section>
+
+<section class="sec" id="visitanos" aria-labelledby="vh">
+ <div class="visita">
+  <div>
+   <p class="ey">Visítanos</p>
+   <h2 id="vh" data-l>Te esperamos <em>en Miraflores</em></h2>
+   <dl class="dl" data-r>
+    <div><dt>Dirección</dt><dd>Colonia Miraflores, calle principal, por el semáforo, frente al restaurante chino color verde. Tegucigalpa.</dd></div>
+    <div><dt>Atención</dt><dd>Con cita previa. Los sábados, solo con cita.</dd></div>
+    <div><dt>WhatsApp</dt><dd><a data-wa href="https://wa.me/50488198916">+504 8819-8916</a></dd></div>
+   </dl>
+   <div class="bts" data-r><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Colonia%20Miraflores%2C%20Tegucigalpa" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Cómo llegar</a><a class="btn lin" href="tel:+50488198916">Llamar</a></div>
+  </div>
+  <div class="mapa" data-r><div class="mfondo"></div><div class="pin"><i></i><span>Zay &amp; May · Col. Miraflores</span></div><button class="btn lin mver" type="button" style="background:#fff">Ver mapa aquí</button></div>
+ </div>
+ <div class="redes">
+  <a class="red" href="https://www.instagram.com/zmzaymaybeautystudio.hn/" target="_blank" rel="noopener" data-r><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg><span><small>Instagram</small><b>@zmzaymaybeautystudio.hn</b></span></a>
+  <a class="red" href="https://www.facebook.com/share/1Fu1vFPwxm/" target="_blank" rel="noopener" data-r><svg class="ico" aria-hidden="true"><use href="#i-fb"/></svg><span><small>Facebook</small><b>ZM Zay&amp;May Beauty Studio</b></span></a>
+  <a class="red" href="https://wa.me/c/50488198916" target="_blank" rel="noopener" data-r><svg class="ico" aria-hidden="true"><use href="#i-bolsa"/></svg><span><small>WhatsApp</small><b>Catálogo de productos</b></span></a>
+ </div>
+</section>
+
+<section class="sec final" aria-labelledby="fh">
+ <svg class="mono2" viewBox="0 0 120 100" aria-hidden="true"><use href="#i-zm"/></svg>
+ <h2 id="fh" data-l>¿Lista para <em>consentirte?</em></h2>
+ <p data-r>Escríbenos, cuéntanos qué te quieres hacer y te damos tu cita.</p>
+ <a class="btn wa" data-wa href="https://wa.me/50488198916" data-iman><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar por WhatsApp</a>
+</section>
+</main>
+<footer>
+ <div class="pie"><a href="#inicio" class="marca"><b>Zay <em>&amp;</em> May</b><small>Beauty Studio</small></a>
+  <nav aria-label="Redes sociales"><a href="https://www.instagram.com/zmzaymaybeautystudio.hn/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg></a><a href="https://www.facebook.com/share/1Fu1vFPwxm/" target="_blank" rel="noopener" aria-label="Facebook"><svg class="ico" aria-hidden="true"><use href="#i-fb"/></svg></a><a data-wa href="https://wa.me/50488198916" aria-label="WhatsApp"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg></a><a href="https://wa.me/c/50488198916" target="_blank" rel="noopener" aria-label="Catálogo de WhatsApp"><svg class="ico" aria-hidden="true"><use href="#i-bolsa"/></svg></a></nav>
+ </div>
+ {{vm}}
+</footer>
+
+<div class="tray"><button class="tbtn" type="button" aria-haspopup="dialog" aria-controls="cita"><span class="tnum">0</span><span class="tt">en tu cita</span><b>Ver mi cita</b></button></div>
+<a class="fwa" data-wa href="https://wa.me/50488198916" aria-label="Escribir por WhatsApp a Zay &amp; May"><svg aria-hidden="true"><use href="#i-wa"/></svg><span class="fwb">¿Agendamos tu cita?</span></a>
+<p class="sr" aria-live="polite" id="aviso"></p>
+
+<dialog class="cita" id="cita" aria-labelledby="ct">
+ <div class="cbox" data-lenis-prevent>
+  <div class="chd"><h2 id="ct">Tu <em>cita</em></h2><button class="x" type="button" aria-label="Cerrar"></button></div>
+  <div><ul class="clist"></ul><p class="cvac" hidden>Todavía no has escogido servicios. Ciérrame y marca los que quieras.</p></div>
+  <fieldset><legend>¿Qué día te queda mejor?</legend><div class="chips cdia"></div></fieldset>
+  <fieldset><legend>¿En qué horario?</legend><div class="chips chor"><button type="button" aria-pressed="false" data-v="en la mañana">Mañana</button><button type="button" aria-pressed="false" data-v="en la tarde">Tarde</button><button type="button" aria-pressed="true" data-v="">Me da igual</button></div></fieldset>
+  <label for="cnom">Tu nombre<input id="cnom" autocomplete="given-name" maxlength="40" placeholder="Opcional"></label>
+  <a class="btn wa enviar" href="https://wa.me/50488198916" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Enviar por WhatsApp</a>
+  <p class="nota">Te confirmamos el horario por WhatsApp. Los sábados atendemos solo con cita.</p>
+ </div>
+</dialog>
+<dialog class="lb" id="lb" aria-label="Foto de un trabajo">
+ <img alt="">
+ <button class="lbx" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+ <button class="lbp" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+ <button class="lbn" type="button" aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+ <p class="lbc"></p>
+</dialog>
+<!--js-->
+<script>
+VM.inicia(function(){var $=VM.$,$$=VM.$$,D=document,H=D.documentElement,pc=matchMedia('(min-width:900px)').matches,anim=!VM.rm;
+var TEL='50488198916';function wa(t){return'https://wa.me/'+TEL+'?text='+encodeURIComponent(t)}
+$$('[data-wa]').forEach(function(a){a.href=wa(a.dataset.wa||'Hola Zay & May, quiero agendar una cita.');a.target='_blank';a.rel='noopener'});
+function avisa(t){$('#aviso').textContent=t}
+function lenisPara(s){if(VM.lenis)s?VM.lenis.stop():VM.lenis.start()}
+
+/* ---------- servicios: pestañas ---------- */
+var tabs=$$('.tab'),cur=0;
+function muestra(i,foco){if(i===cur)return;var prev=$('#'+tabs[cur].getAttribute('aria-controls'));cur=i;tabs.forEach(function(t,j){t.setAttribute('aria-selected',j===i);t.tabIndex=j===i?0:-1});
+ var p=$('#'+tabs[i].getAttribute('aria-controls'));prev.hidden=true;p.hidden=false;if(foco)tabs[i].focus();
+ if(!pc)tabs[i].scrollIntoView({block:'nearest',inline:'center',behavior:anim?'smooth':'auto'});
+ if(anim){gsap.fromTo($('.sf',p),{clipPath:'inset(0% 0% 0% 100% round 0px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',duration:.9,ease:'power4.inOut',clearProps:'clipPath'});
+  gsap.fromTo($('.sf>img',p),{scale:1.18},{scale:1,duration:1.2,ease:'power3.out'});
+  var s2=$('.sf2',p);if(s2)gsap.fromTo(s2,{y:40,opacity:0},{y:0,opacity:1,duration:.8,delay:.35});
+  gsap.fromTo($$('.sx h3,.sx>p,.sl li,.smas',p),{y:26,opacity:0},{y:0,opacity:1,duration:.7,stagger:.05,ease:'power3.out',delay:.1})}}
+tabs.forEach(function(t,i){t.addEventListener('click',function(){muestra(i)});t.addEventListener('keydown',function(e){var k=e.key,n=k==='ArrowDown'||k==='ArrowRight'?1:k==='ArrowUp'||k==='ArrowLeft'?-1:0;if(k==='Home'){e.preventDefault();muestra(0,1)}else if(k==='End'){e.preventDefault();muestra(tabs.length-1,1)}else if(n){e.preventDefault();muestra((cur+n+tabs.length)%tabs.length,1)}})});
+/* fotos de las pestañas: se cargan antes de llegar */
+ScrollTrigger.create({trigger:'#servicios',start:'top 220%',once:true,onEnter:function(){$$('.sp img').forEach(function(i){i.loading='eager'})}});
+
+/* ---------- mi cita ---------- */
+var sel=[],svs=$$('.sv');
+function nombre(b){return $('b',b).textContent}
+function cuenta(){var n=sel.length;$('.tnum').textContent=n;H.classList.toggle('con',n>0);
+ tabs.forEach(function(t){var c=t.id.slice(2),k=sel.filter(function(b){return b.dataset.c===c}).length,e=$('.tc',t);e.hidden=!k;e.textContent=k});pinta()}
+function vuela(b){if(!anim)return;var r=b.querySelector('i').getBoundingClientRect(),t=$('.tnum').getBoundingClientRect(),d=D.createElement('span');d.className='vuela';D.body.appendChild(d);
+ gsap.timeline({onComplete:function(){d.remove();gsap.fromTo('.tbtn',{scale:1.08},{scale:1,duration:.5,ease:'back.out(3)'})}})
+  .fromTo(d,{x:r.left+r.width/2,y:r.top+r.height/2,scale:1},{x:t.left+t.width/2,duration:.7,ease:'power2.inOut'},0)
+  .to(d,{y:t.top+t.height/2,duration:.7,ease:'back.in(1.6)'},0).to(d,{scale:.4,duration:.2},.5)}
+function alterna(b){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);if(on){sel.push(b);cuenta();vuela(b);avisa(nombre(b)+' agregado a tu cita. Llevas '+sel.length)}else{sel=sel.filter(function(x){return x!==b});cuenta();avisa(nombre(b)+' quitado de tu cita')}}
+svs.forEach(function(b){b.addEventListener('click',function(){alterna(b)})});
+var dlg=$('#cita'),dia='',hor='';
+var dias=VM.dias(9).filter(function(d){return d.getDay()!==0}).slice(0,6),cd=$('.cdia');
+dias.forEach(function(d,i){var b=D.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.dataset.v=VM.fecha(d);b.textContent=VM.fecha(d,{weekday:'short',day:'numeric'}).replace('.','');cd.appendChild(b)});
+var ot=D.createElement('button');ot.type='button';ot.setAttribute('aria-pressed','true');ot.dataset.v='';ot.textContent='Otro día';cd.appendChild(ot);
+VM.chips(cd,function(v,b){dia=b.dataset.v;pinta()});VM.chips('.chor',function(v,b){hor=b.dataset.v;pinta()});
+$('#cnom').addEventListener('input',pinta);
+function pinta(){var l=$('.clist');l.textContent='';sel.forEach(function(b){var li=D.createElement('li'),s=D.createElement('span'),q=D.createElement('button');s.textContent=nombre(b);var sm=D.createElement('small');sm.textContent=$('#t-'+b.dataset.c).childNodes[1].textContent;s.appendChild(sm);q.type='button';q.textContent='Quitar';q.setAttribute('aria-label','Quitar '+nombre(b));q.addEventListener('click',function(){alterna(b);var f=$('.clist button')||$('.x');f.focus()});li.appendChild(s);li.appendChild(q);l.appendChild(li)});
+ $('.cvac').hidden=sel.length>0;var en=$('.enviar');en.setAttribute('aria-disabled',sel.length?'false':'true');
+ var n=$('#cnom').value.trim(),m=['Hola Zay & May'+(n?', soy '+n:'')+'. Quiero agendar una cita para:'];sel.forEach(function(b){m.push('• '+nombre(b))});
+ m.push(dia||hor?'Me queda mejor '+[dia?'el '+dia:'',hor].filter(Boolean).join(' ')+'.':'¿Qué horarios tienen disponibles?');en.href=wa(m.join('\n'))}
+function abre(){dlg.showModal();lenisPara(1);pinta();if(anim)gsap.fromTo($$('.cbox>*'),{x:40,opacity:0},{x:0,opacity:1,stagger:.05,duration:.6,delay:.12})}
+function cierra(){dlg.close()}
+$('.tbtn').addEventListener('click',abre);$('.x',dlg).addEventListener('click',cierra);dlg.addEventListener('close',function(){lenisPara(0);$('.tbtn').focus()});
+dlg.addEventListener('click',function(e){if(e.target===dlg)cierra()});
+$('[data-quiero]').addEventListener('click',function(){var b=$('[data-lumi]');if(b.getAttribute('aria-pressed')!=='true'){alterna(b)}else{gsap.fromTo('.tbtn',{scale:1.08},{scale:1,duration:.5,ease:'back.out(3)'})}var q=this;q.textContent='Agregado a tu cita ✓';setTimeout(function(){q.textContent='Lo quiero en mi cita'},2600)});
+pinta();
+
+/* ---------- trabajos: filtro y visor ---------- */
+var gis=$$('.gi'),lb=$('#lb'),li=0,vis=gis;
+VM.chips('.filt',function(v){vis=[];gis.forEach(function(g){var ok=v==='*'||g.dataset.cat===v;g.hidden=!ok;if(ok)vis.push(g)});
+ if(anim)gsap.fromTo(vis,{opacity:0,y:30},{opacity:1,y:0,duration:.6,stagger:.05,clearProps:'opacity'})});
+function foto(i){li=(i+vis.length)%vis.length;var g=vis[li],im=$('img',lb);im.src='img/'+g.dataset.full+'.webp';im.alt=$('img',g).alt;$('.lbc',lb).textContent=(li+1)+' / '+vis.length;
+ if(anim)gsap.fromTo(im,{opacity:0,scale:.96},{opacity:1,scale:1,duration:.45,ease:'power2.out'})}
+gis.forEach(function(g){g.addEventListener('click',function(){lb.showModal();lenisPara(1);foto(vis.indexOf(g))})});
+$('.lbx').addEventListener('click',function(){lb.close()});$('.lbp').addEventListener('click',function(){foto(li-1)});$('.lbn').addEventListener('click',function(){foto(li+1)});
+lb.addEventListener('close',function(){lenisPara(0);var g=vis[li];g&&g.focus()});
+lb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')foto(li-1);if(e.key==='ArrowRight')foto(li+1)});
+lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
+var tx=null;lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)foto(li+(dx<0?1:-1));tx=null});
+
+/* ---------- antes y despues ---------- */
+var ba=$('.ba'),rg=$('input',ba);function pone(v){ba.style.setProperty('--p',v+'%')}
+rg.addEventListener('input',function(){pone(100-rg.value)});rg.value=50;
+if(anim)ScrollTrigger.create({trigger:ba,start:'top 60%',once:true,onEnter:function(){var o={v:50};gsap.timeline({delay:.9}).to(o,{v:82,duration:.9,ease:'power2.inOut',onUpdate:function(){pone(o.v)}}).to(o,{v:24,duration:1.1,ease:'power2.inOut',onUpdate:function(){pone(o.v)}}).to(o,{v:50,duration:.8,ease:'power2.inOut',onUpdate:function(){pone(o.v);rg.value=100-Math.round(o.v)}})}});
+
+/* ---------- mapa: solo se carga si lo piden ---------- */
+$('.mver').addEventListener('click',function(){var f=D.createElement('iframe');f.src='https://www.google.com/maps?q=Colonia+Miraflores,+Tegucigalpa,+Honduras&z=15&output=embed';f.title='Mapa de Colonia Miraflores, Tegucigalpa';f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';$('.mapa').appendChild(f);this.remove();$('.pin').remove()});
+
+/* la altura cambia (pestañas, filtros): recalcular */
+var rt,hh=D.body.offsetHeight;new ResizeObserver(function(){if(D.body.offsetHeight===hh)return;hh=D.body.offsetHeight;clearTimeout(rt);rt=setTimeout(function(){ScrollTrigger.refresh()},200)}).observe(D.body);
+
+/* burbuja del boton de WhatsApp */
+if(pc)setTimeout(function(){var f=$('.fwa');f.classList.add('dice');setTimeout(function(){f.classList.remove('dice')},4200)},9000);
+VM.iman('[data-iman]');
+if(!anim){$$('.intro,.cortina').forEach(function(e){e.style.display='none'});return}
+
+/* ---------- entrada: el monograma se dibuja en oro ---------- */
+$$('.mono path').forEach(function(p){var L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L});
+var vl=$$('.vetas path');vl.forEach(function(p){var L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L});
+gsap.set('.hero h1 .l>span',{yPercent:112});gsap.set('.htx .ey,.sub,.bts,.hdat',{y:24,opacity:0});gsap.set('.hf',{clipPath:'inset(100% 0% 0% 0%)'});gsap.set('.giro',{scale:0,rotate:-90});
+var it=gsap.timeline({onComplete:function(){$('.intro').style.display='none';$('.cortina').style.display='none'}});
+it.to('.mono .t2',{strokeDashoffset:0,duration:.9,ease:'power2.inOut',stagger:.18},.15)
+ .to('.mono .t1',{strokeDashoffset:0,duration:.55,ease:'power2.out',stagger:.1},.75)
+ .fromTo('.iw span,.iw em',{yPercent:60,opacity:0},{yPercent:0,opacity:1,duration:.7,stagger:.08,ease:'power3.out'},.7)
+ .fromTo('.is',{opacity:0,letterSpacing:'.9em'},{opacity:1,letterSpacing:'.5em',duration:.8,ease:'power2.out'},.95)
+ .to('.ic',{y:-24,opacity:0,duration:.35,ease:'power2.in'},1.85)
+ .fromTo('.intro',{clipPath:'inset(0% 0% 0% 0%)'},{clipPath:'inset(0% 0% 100% 0%)',duration:.85,ease:'expo.inOut'},2.0)
+ .fromTo('.cortina',{clipPath:'inset(0% 0% 0% 0%)'},{clipPath:'inset(0% 0% 100% 0%)',duration:.85,ease:'expo.inOut'},2.12)
+ .to('.hero h1 .l>span',{yPercent:0,duration:1.1,ease:'expo.out',stagger:.09},2.4)
+ .to('.htx .ey,.sub,.bts,.hdat',{y:0,opacity:1,duration:.8,stagger:.07},2.6)
+ .to('.hf',{clipPath:'inset(0% 0% 0% 0%)',duration:1.2,ease:'power4.inOut',stagger:.12},2.25)
+ .fromTo('.hf img',{scale:1.25},{scale:1,duration:1.6,ease:'power3.out',stagger:.12},2.25)
+ .to('.giro',{scale:1,rotate:0,duration:1,ease:'back.out(1.6)'},2.9)
+ .to(vl,{strokeDashoffset:0,duration:2.2,ease:'power2.inOut',stagger:.2},2.5);
+gsap.to('.giro>svg',{rotate:360,duration:24,ease:'none',repeat:-1});
+
+/* ---------- portada: profundidad al bajar ---------- */
+gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.4}})
+ .to('.hf1',{yPercent:-10,ease:'none'},0).to('.hf2',{yPercent:-26,ease:'none'},0).to('.hf3',{yPercent:-46,ease:'none'},0).to('.htx',{yPercent:pc?14:6,ease:'none'},0).to('.giro',{yPercent:-60,ease:'none'},0);
+
+/* ---------- cinta: se acelera con el scroll ---------- */
+var ct=gsap.to('.ctr',{xPercent:-50,duration:30,ease:'none',repeat:-1}),ts=1;
+ScrollTrigger.create({trigger:'.cinta',start:'top bottom',end:'bottom top',onToggle:function(s){s.isActive?ct.play():ct.pause()},onUpdate:function(s){var v=Math.min(4,1+Math.abs(s.getVelocity())/600);if(v>ts){ts=v;ct.timeScale(v*(s.direction<0?-1:1))}}});
+gsap.ticker.add(function(){if(ts>1.01){ts+=(1-ts)*.06;ct.timeScale(ts*(ct.timeScale()<0?-1:1))}});
+
+/* ---------- revelados propios ---------- */
+gsap.fromTo('.sgrid .tab',{x:-30,opacity:0},{x:0,opacity:1,stagger:.06,duration:.7,scrollTrigger:{trigger:'.sgrid',start:'top 85%',once:true}});
+gsap.fromTo('#p-unas .sf',{y:70,opacity:0},{y:0,opacity:1,duration:1.1,ease:'power3.out',clearProps:'transform',scrollTrigger:{trigger:'.sgrid',start:'top 85%',once:true}});
+gsap.fromTo('#p-unas .sl li',{y:30,opacity:0},{y:0,opacity:1,stagger:.06,duration:.7,scrollTrigger:{trigger:'.sgrid',start:'top 80%',once:true}});
+ScrollTrigger.batch('.gi',{start:'top 94%',once:true,onEnter:function(e){gsap.fromTo(e,{y:60,opacity:0},{y:0,opacity:1,duration:.9,stagger:.08,ease:'power3.out',clearProps:'opacity'})}});
+gsap.fromTo('.sello',{scale:0,rotate:-40},{scale:1,rotate:0,duration:1,ease:'back.out(1.5)',scrollTrigger:{trigger:'.sfot',start:'top 70%',once:true}});
+gsap.fromTo('.pin',{y:-60,opacity:0},{y:0,opacity:1,duration:.9,ease:'bounce.out',scrollTrigger:{trigger:'.mapa',start:'top 70%',once:true}});
+gsap.fromTo('.final .mono2',{scale:.6,opacity:0},{scale:1,opacity:1,duration:1,ease:'back.out(1.6)',scrollTrigger:{trigger:'.final',start:'top 75%',once:true}});
+});
+</script>
