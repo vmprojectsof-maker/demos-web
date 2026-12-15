@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Corte — Carnicería en Tegucigalpa</title>
+<meta name="claude:search" content="Propuesta de sitio web para una carnicería de barrio con fotos reales del local: intro animada de un cuchillo que parte el logo, mapa interactivo de cortes de res, galería, catálogo por libra con carrito, guía de término de la carne, calculadora de parrillada y pedido armado para WhatsApp. Estilo vino tinto y grafito con tipografía condensada de rótulo. Parecido a una tienda en línea o página de pedidos de carnicería.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141213);--ink:light-dark(#1d1a1b,#f2ecea);--mute:light-dark(#6d6264,#ada2a2);--line:light-dark(#ece3e2,#2f2a2b);--card:light-dark(#faf7f6,#1c191a);--wine:#9c2f42;--deep:#6e1a2a;--gr:#1f1d1e;--acc:#f3c35a;--paper:#f7f1ec;--e:cubic-bezier(.2,.8,.2,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body.lock{overflow:hidden}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+h1,h2,h3,h4{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.04;margin:0;letter-spacing:.01em}
+h2{font-size:clamp(34px,5vw,54px)}
+img{display:block;max-width:100%}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:0;font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none;transition:transform .25s var(--e),box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}
+.b1{background:var(--acc);color:#2a1a00;box-shadow:0 8px 24px rgba(243,195,90,.25)}.b2{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.note{font-size:13px;color:var(--mute)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--e),transform .8s var(--e);transition-delay:var(--d,0s)}
+.rv.v{opacity:1;transform:none}
+.off *,.off{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}#intro{display:none}}
+</style>
+</head>
+<body class="lock">
+
+<!-- INTRO -->
+<style>
+#intro{position:fixed;inset:0;z-index:200;pointer-events:auto;cursor:pointer}
+#intro .half{position:absolute;inset:0;background:var(--gr);display:grid;place-items:center;will-change:transform}
+#intro .l{clip-path:polygon(0 0,51.5% 0,48.5% 100%,0 100%);animation:hl 1s var(--e) 1.35s forwards}
+#intro .r{clip-path:polygon(51.5% 0,100% 0,100% 100%,48.5% 100%);animation:hr 1s var(--e) 1.35s forwards}
+#intro .mark{text-align:center;color:#f7f1ec;animation:shake .32s linear 1.05s}
+#intro .mark svg{width:clamp(70px,10vw,110px);height:auto;margin:0 auto 10px;opacity:0;animation:fin .6s var(--e) .15s forwards}
+#intro .mark b{display:block;font:400 clamp(64px,15vw,190px)/.9 Anton,sans-serif;letter-spacing:.02em;opacity:0;transform:translateY(30px);animation:fup .7s var(--e) .25s forwards}
+#intro .mark small{display:block;font:600 clamp(12px,1.4vw,16px) Inter;letter-spacing:.32em;color:#d9a3ad;margin-top:12px;opacity:0;animation:fin .6s ease .55s forwards}
+#cleaver{position:absolute;left:50%;top:0;width:clamp(120px,16vw,200px);margin-left:calc(clamp(120px,16vw,200px)/-2);transform:translateY(-110%) rotate(-28deg);animation:chop 1.25s cubic-bezier(.6,0,.9,.5) .55s forwards;z-index:3;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
+#slash{position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:linear-gradient(#fff0,#fff,#fff0);transform:scaleY(0) rotate(1.7deg);animation:slash .5s ease-out 1.02s forwards;z-index:2;box-shadow:0 0 22px 4px rgba(243,195,90,.6)}
+#intro .skip{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#8f8486;font-size:13px;z-index:4;opacity:0;animation:fin .5s 0.8s forwards}
+@keyframes chop{0%{transform:translateY(-110%) rotate(-28deg)}55%{transform:translateY(34vh) rotate(0)}62%{transform:translateY(36vh) rotate(1deg)}100%{transform:translateY(130vh) rotate(4deg)}}
+@keyframes slash{0%{transform:scaleY(0) rotate(1.7deg);opacity:1}60%{transform:scaleY(1) rotate(1.7deg);opacity:1}100%{transform:scaleY(1) rotate(1.7deg);opacity:0}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translate(-6px,3px)}50%{transform:translate(5px,-3px)}75%{transform:translate(-3px,2px)}}
+@keyframes hl{to{transform:translateX(-105%) rotate(-4deg)}}@keyframes hr{to{transform:translateX(105%) rotate(4deg)}}
+@keyframes fin{to{opacity:1}}@keyframes fup{to{opacity:1;transform:none}}
+#intro.done{display:none}
+</style>
+<div id="intro" aria-hidden="true">
+  <div class="half l"><div class="mark"><svg viewBox="0 0 120 80"><use href="#cow"/></svg><b>EL CORTE</b><small>CARNICERÍA · TEGUCIGALPA</small></div></div>
+  <div class="half r"><div class="mark"><svg viewBox="0 0 120 80"><use href="#cow"/></svg><b>EL CORTE</b><small>CARNICERÍA · TEGUCIGALPA</small></div></div>
+  <div id="slash"></div>
+  <svg id="cleaver" viewBox="0 0 200 300" aria-hidden="true"><defs><linearGradient id="st" x1="0" x2="1"><stop offset="0" stop-color="#cfd3d6"/><stop offset=".55" stop-color="#f4f6f7"/><stop offset="1" stop-color="#9aa1a6"/></linearGradient></defs><rect x="82" y="0" width="36" height="110" rx="12" fill="#3a2a22"/><rect x="82" y="20" width="36" height="6" fill="#5a4334"/><rect x="82" y="60" width="36" height="6" fill="#5a4334"/><circle cx="100" cy="42" r="4" fill="#c9b9a8"/><circle cx="100" cy="82" r="4" fill="#c9b9a8"/><path d="M30 110 H170 a10 10 0 0 1 10 10 V286 a6 6 0 0 1-6 6 H26 a6 6 0 0 1-6-6 V120 a10 10 0 0 1 10-10Z" fill="url(#st)"/><circle cx="150" cy="140" r="11" fill="#1f1d1e"/><path d="M22 280 H178" stroke="#fff" stroke-width="5" opacity=".9"/></svg>
+  <div class="skip">Toca para entrar</div>
+</div>
+
+<svg width="0" height="0" style="position:absolute"><symbol id="cow" viewBox="0 0 120 80"><path d="M27 21c-5-3-7-8-5-13M39 18c3-4 8-6 12-5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path fill="currentColor" d="M10 30c4-8 12-12 20-11l6-7 3 6c6-1 10 0 13 2 10-3 30-4 42-1 10 2 16 8 16 16 0 4 3 7 6 9l-3 2c-3-2-5-4-6-6l-1 10-2 18h-7l-1-14c-6 2-15 2-24 1l-2 13h-7l-1-14c-6-2-9-6-10-10-4 2-9 3-14 2l-3 9-6-1 1-11c-6-3-10-8-12-13z"/></symbol></svg>
+
+<div class="demo" style="background:var(--acc);color:#2a1a00;font-size:13.5px;text-align:center;padding:8px 16px;font-weight:600">Propuesta de diseño de V&amp;M Projects para Carnicería El Corte · demo, no es el sitio oficial de la tienda</div>
+
+<style>
+nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--gr) 92%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);color:#fff;transition:box-shadow .3s}
+nav.sc{box-shadow:0 10px 30px rgba(0,0,0,.25)}
+nav .w{display:flex;align-items:center;gap:22px;height:66px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 25px Anton,sans-serif}
+.logo .c{width:40px;height:40px;border-radius:50%;background:var(--wine);display:grid;place-items:center;color:#fff}
+.logo .c svg{width:28px;height:20px}
+nav ul{display:flex;gap:24px;list-style:none;margin:0 0 0 auto;padding:0;font-weight:500;font-size:15px}
+nav ul a{text-decoration:none;opacity:.85;position:relative;padding:6px 0}
+nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--acc);transform:scaleX(0);transition:transform .3s var(--e)}
+nav ul a:hover{opacity:1}nav ul a:hover::after{transform:scaleX(1)}
+#cartBtn{background:#fff;color:var(--gr);min-height:44px;padding:0 16px}
+#cartBtn b{background:var(--wine);color:#fff;border-radius:999px;padding:1px 8px;font-size:13px;display:inline-block}
+#cartBtn b.pop{animation:pop .5s var(--e)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.6)}100%{transform:scale(1)}}
+@media(max-width:860px){nav ul{display:none}#cartBtn{margin-left:auto}}
+</style>
+<nav id="nav" aria-label="Principal"><div class="w">
+  <a class="logo" href="#inicio"><span class="c"><svg viewBox="0 0 120 80" aria-hidden="true"><use href="#cow"/></svg></span>EL CORTE</a>
+  <ul><li><a href="#cortes">Cortes</a></li><li><a href="#catalogo">Catálogo</a></li><li><a href="#termino">Término</a></li><li><a href="#parrillada">Parrillada</a></li><li><a href="#visitanos">Visítanos</a></li></ul>
+  <button class="btn" id="cartBtn" aria-label="Abrir mi pedido">Mi pedido <b id="cartCount">0</b></button>
+</div></nav>
+
+<!-- HERO -->
+<style>
+.hero{background:var(--wine);color:#fff;position:relative;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:44px;align-items:center;min-height:min(86vh,760px);padding-top:40px;padding-bottom:48px}
+.hero h1{font-size:clamp(52px,7.6vw,104px)}
+.hero h1 .hl{display:block;overflow:hidden}
+.hero h1 .hl span{display:inline-block;transform:translateY(105%);transition:transform 1s var(--e)}
+.go .hero h1 .hl span{transform:none}
+.hero h1 .hl:nth-child(2) span{transition-delay:.12s;color:var(--acc)}.hero h1 .hl:nth-child(3) span{transition-delay:.24s}
+.hero .lead{font-size:18px;max-width:31em;opacity:.92;margin:20px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hfade{opacity:0;transform:translateY(20px);transition:opacity .9s var(--e) .45s,transform .9s var(--e) .45s}
+.go .hfade{opacity:1;transform:none}
+.trio{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.trio span{border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
+.pics{position:relative;height:min(640px,72vh)}
+.pics .main{position:absolute;inset:0 0 0 12%;border-radius:28px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.35);clip-path:inset(100% 0 0 0 round 28px);transition:clip-path 1.2s var(--e) .1s}
+.go .pics .main{clip-path:inset(0 0 0 0 round 28px)}
+.pics .main img{width:100%;height:100%;object-fit:cover;animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1.18) translate(-2%,2%)}}
+.pics .float{position:absolute;left:0;bottom:8%;width:44%;aspect-ratio:3/4;border-radius:20px;overflow:hidden;border:6px solid #fff;box-shadow:0 30px 60px rgba(0,0,0,.4);transform:translateY(40px) rotate(-6deg);opacity:0;transition:all 1s var(--e) .55s}
+.go .pics .float{transform:rotate(-6deg);opacity:1}
+.pics .float img{width:100%;height:100%;object-fit:cover}
+.stamp{position:absolute;right:-8px;top:6%;width:120px;height:120px;border-radius:50%;background:var(--acc);color:#2a1a00;display:grid;place-items:center;text-align:center;font:400 20px/1 Anton,sans-serif;box-shadow:0 14px 30px rgba(0,0,0,.3);animation:spin 18s linear infinite;opacity:0;transition:opacity .6s .9s}
+.go .stamp{opacity:1}
+.stamp svg{position:absolute;inset:0}
+.stamp span{animation:spin 18s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.embers i{position:absolute;bottom:-10px;width:6px;height:6px;border-radius:50%;background:var(--acc);opacity:0;animation:ember 7s linear infinite}
+@keyframes ember{0%{transform:translateY(0) scale(1);opacity:0}10%{opacity:.8}100%{transform:translateY(-90vh) translateX(30px) scale(.3);opacity:0}}
+@media(max-width:900px){.hero .w{grid-template-columns:minmax(0,1fr);min-height:0}.pics{height:440px}.stamp{width:96px;height:96px;font-size:16px}}
+</style>
+<header class="hero" id="inicio">
+  <div class="embers" aria-hidden="true"></div>
+  <div class="w">
+    <div>
+      <h1><span class="hl"><span>Carne fresca,</span></span><span class="hl"><span>cortada a tu</span></span><span class="hl"><span>gusto.</span></span></h1>
+      <p class="lead hfade">Res, cerdo y embutidos de la casa en NovaPlaza Kennedy. Nos dices el grosor y el corte, y te lo preparamos al momento, empacado al vacío con nuestro sello.</p>
+      <div class="cta hfade"><a class="btn b1" href="#catalogo">Armar mi pedido</a><a class="btn b2" href="#cortes">Conocer los cortes</a></div>
+      <div class="trio hfade"><span>Calidad</span><span>Frescura</span><span>Confianza</span></div>
+    </div>
+    <div class="pics">
+      <div class="main"><img src="img/f07.jpg" alt="Mostrador y vitrina de Carnicería El Corte con el personal atendiendo" fetchpriority="high"></div>
+      <div class="float"><img src="img/f22.jpg" alt="Corte de res empacado al vacío con el sello de El Corte"></div>
+      <div class="stamp"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="cp" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs><text font-family="Inter" font-weight="700" font-size="11" letter-spacing="3" fill="#2a1a00"><textPath href="#cp">CORTADO AL MOMENTO · EMPACADO AL VACÍO ·</textPath></text></svg><span>EL<br>CORTE</span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.mq{background:var(--gr);color:#f7f1ec;overflow:hidden;padding:16px 0;white-space:nowrap}
+.mq .t{display:inline-flex;gap:34px;animation:mq 36s linear infinite;font:400 24px Anton,sans-serif;padding-right:34px}
+.mq .t span::after{content:"✦";color:var(--wine);margin-left:34px}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="mq anim" aria-hidden="true"><div class="t" id="mqt"></div></div>
+
+<!-- CORTES -->
+<style>
+.cuts{padding:84px 0;background:var(--paper);color:#2b1d1f}
+.cuts .w{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px;align-items:center}
+.cuts p.sub{color:#6d5a5c;margin:12px 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #e1cfcb;background:#fff;color:#2b1d1f;font:600 14px Inter;cursor:pointer;transition:all .25s}
+.chips button.on{background:var(--wine);border-color:var(--wine);color:#fff}
+.board{background:#fff;border-radius:28px;padding:22px;box-shadow:0 30px 60px rgba(110,26,42,.12)}
+#cowmap{width:100%;height:auto;display:block}
+#cowmap .cut{fill:#efdcd7;stroke:var(--wine);stroke-width:2.4;cursor:pointer;transition:fill .3s,transform .35s var(--e);transform-box:fill-box;transform-origin:center;stroke-dasharray:900;stroke-dashoffset:900}
+.cuts.v #cowmap .cut{animation:draw 1.4s var(--e) forwards;animation-delay:calc(var(--i)*.08s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+#cowmap .cut:hover{fill:#f5bfb3}#cowmap .cut.on{fill:var(--wine);transform:scale(1.04)}
+#cowmap text{font:600 12.5px Inter,sans-serif;fill:var(--deep);pointer-events:none;transition:fill .3s}
+#cowmap text.on{fill:#fff}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:end;border-top:2px dashed #e7d4cf;padding-top:16px;margin-top:8px}
+.pick>*{animation:pin .45s var(--e) both}
+@keyframes pin{from{opacity:0;transform:translateY(10px)}}
+.pick h4{font-size:32px;color:var(--deep)}
+.pick p{margin:2px 0 0;font-size:14.5px;color:#5c4b4d}
+.pick .pr{font:700 22px Inter;color:var(--deep);text-align:right}.pick .pr small{display:block;font:500 12px Inter;color:#8a7476}
+.pick .tg{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.pick .tg i{font-style:normal;font-size:12.5px;background:var(--paper);border-radius:999px;padding:4px 11px}
+.pick .add1{grid-column:1/-1;justify-self:start;background:var(--wine);color:#fff}
+@media(max-width:900px){.cuts .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="cuts anim" id="cortes"><div class="w">
+  <div class="rv">
+    <h2>¿Qué corte necesitas hoy?</h2>
+    <p class="sub">Toca una parte de la res y te decimos para qué sirve, cómo cocinarla y cuánto cuesta. O elige por lo que vas a cocinar:</p>
+    <div class="chips" id="uses"></div>
+  </div>
+  <div class="board rv" style="--d:.1s">
+    <svg id="cowmap" viewBox="60 40 540 300" role="group" aria-label="Mapa de cortes de res">
+      <path d="M548 110 C585 130 580 175 572 205" fill="none" stroke="#9c2f42" stroke-width="5" stroke-linecap="round"/><circle cx="572" cy="210" r="7" fill="#9c2f42"/>
+      <g fill="#6e1a2a"><rect x="178" y="250" width="24" height="70" rx="6"/><rect x="214" y="250" width="24" height="66" rx="6"/><rect x="478" y="240" width="26" height="80" rx="6"/><rect x="514" y="236" width="24" height="76" rx="6"/></g>
+      <path d="M112 118 L160 110 L160 200 L150 240 L118 214 Z" fill="#e3cbc5" stroke="#9c2f42" stroke-width="2.4"/>
+      <ellipse cx="88" cy="150" rx="34" ry="42" fill="#e3cbc5" stroke="#9c2f42" stroke-width="2.4"/>
+      <path d="M70 116 Q58 92 74 80 M104 114 Q118 92 106 78" stroke="#9c2f42" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <ellipse cx="116" cy="124" rx="16" ry="8" fill="#e3cbc5" stroke="#9c2f42" stroke-width="2" transform="rotate(-20 116 124)"/>
+      <circle cx="80" cy="140" r="4" fill="#2b1d1f"/><ellipse cx="78" cy="180" rx="20" ry="13" fill="#efd3cc" stroke="#9c2f42" stroke-width="2"/>
+      <g id="cutsG"></g>
+    </svg>
+    <div class="pick" id="pick" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<!-- GALERÍA -->
+<style>
+.gal{padding:84px 0 70px;background:var(--gr);color:#f7f1ec}
+.gal .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:26px}
+.gal .top p{color:#b9adad;margin:10px 0 0;max-width:34em}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1.5px solid #4a4244;background:none;color:#fff;font-size:20px;cursor:pointer;transition:background .25s}
+.arrows button:hover{background:var(--wine);border-color:var(--wine)}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 18px;scrollbar-width:none;max-width:1280px;margin:0 auto}
+.track::-webkit-scrollbar{display:none}
+.track figure{flex:0 0 clamp(230px,26vw,320px);margin:0;scroll-snap-align:start;border-radius:22px;overflow:hidden;position:relative;aspect-ratio:3/4;cursor:zoom-in;background:#2a2627}
+.track figure.wide{flex-basis:clamp(320px,44vw,560px);aspect-ratio:auto}
+.track img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--e)}
+.track figure:hover img{transform:scale(1.06)}
+.track figcaption{position:absolute;left:12px;bottom:12px;background:rgba(20,18,19,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
+#lb{position:fixed;inset:0;z-index:120;background:rgba(10,8,9,.92);display:none;place-items:center;padding:20px}
+#lb.open{display:grid;animation:fadein .3s}
+#lb img{max-height:86vh;max-width:min(92vw,900px);border-radius:16px;animation:zin .45s var(--e)}
+#lb button{position:absolute;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px;cursor:pointer}
+#lb .x{top:18px;right:18px}#lb .p{left:14px;top:50%}#lb .n{right:14px;top:50%}
+@keyframes fadein{from{opacity:0}}@keyframes zin{from{transform:scale(.92);opacity:0}}
+</style>
+<section class="gal" aria-label="Fotos de la tienda">
+  <div class="w top rv"><div><h2>Así se ve El Corte</h2><p>Vitrina llena, cortes empacados al vacío y el equipo que te atiende. Fotos del local.</p></div><div class="arrows"><button id="gp" aria-label="Fotos anteriores">←</button><button id="gn" aria-label="Fotos siguientes">→</button></div></div>
+  <div class="track" id="track"></div>
+</section>
+<div id="lb" role="dialog" aria-label="Foto ampliada"><img id="lbi" alt=""><button class="x" aria-label="Cerrar">×</button><button class="p" aria-label="Anterior">←</button><button class="n" aria-label="Siguiente">→</button></div>
+
+<!-- CATÁLOGO -->
+<style>
+.cat{padding:84px 0}
+.cat .top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:24px}
+.cat .top p{margin:10px 0 0;color:var(--mute);max-width:36em}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px}
+.tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Inter;cursor:pointer;transition:all .25s}
+.tabs button[aria-selected=true]{background:var(--wine);border-color:var(--wine);color:#fff}
+#q{min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 18px;font:16px Inter;width:220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s var(--e),box-shadow .35s;animation:cin .55s var(--e) both;animation-delay:calc(var(--i)*.05s)}
+@keyframes cin{from{opacity:0;transform:translateY(18px) scale(.98)}}
+.item:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(110,26,42,.14)}
+.item .ph{aspect-ratio:4/3;overflow:hidden;position:relative;background:#e9dedb}
+.item .ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--e)}
+.item:hover .ph img{transform:scale(1.07)}
+.item .badge{position:absolute;top:12px;left:12px;background:var(--acc);color:#2a1a00;font:700 12px Inter;padding:5px 10px;border-radius:999px}
+.item .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.item h3{font-size:26px}
+.item p{margin:0;font-size:14.5px;color:var(--mute);flex:1}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{font-weight:700;font-size:19px}.price small{font-weight:500;font-size:13px;color:var(--mute)}
+.step{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:999px}
+.step button{width:40px;height:40px;border:0;background:none;color:var(--ink);font-size:20px;cursor:pointer;border-radius:50%}
+.step output{min-width:58px;text-align:center;font-weight:600;font-size:14px}
+.add{width:100%;background:var(--wine);color:#fff}
+.add.ok{background:#2d2a2b}
+.empty2{grid-column:1/-1;text-align:center;color:var(--mute);padding:40px}
+.fly{position:fixed;z-index:150;width:64px;height:64px;border-radius:50%;overflow:hidden;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.35);border:3px solid #fff}
+.fly img{width:100%;height:100%;object-fit:cover}
+</style>
+<section class="cat" id="catalogo"><div class="w">
+  <div class="top rv">
+    <div><h2>Catálogo de la semana</h2><p>Precio por libra. Elige la cantidad, agrégalo y nos mandas el pedido por WhatsApp. <span class="note">Precios de ejemplo para esta propuesta.</span></p></div>
+    <div class="tools"><div class="tabs" role="tablist" id="tabs"></div><input id="q" type="search" placeholder="Buscar: chorizo, lomito…" aria-label="Buscar producto"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<!-- TÉRMINO -->
+<style>
+.don{padding:84px 0;background:var(--paper);color:#2b1d1f}
+.don .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.don p{color:#6d5a5c}
+.don label{font-weight:700;display:block;margin:18px 0 8px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #e1cfcb;background:#fff;color:#2b1d1f;font:600 14px Inter;cursor:pointer;transition:all .25s}
+.seg button[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:#fff}
+#dn{width:100%;accent-color:#9c2f42;height:34px}
+.dl{display:flex;justify-content:space-between;font-size:12.5px;color:#8a7476}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.stats div{background:#fff;border-radius:18px;padding:14px}
+.stats b{display:block;font:400 34px Anton,sans-serif;color:var(--deep)}
+.stats span{font-size:13px;color:#8a7476}
+.steak{position:relative}
+.steak svg{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 40px rgba(110,26,42,.18))}
+#core,#mid{transition:fill .6s ease}
+#crust{transition:stroke-width .6s ease}
+.smoke i{position:absolute;bottom:58%;width:40px;height:90px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,.2) 50%,rgba(255,255,255,0));opacity:0;animation:smoke 4.5s ease-in infinite}
+@keyframes smoke{0%{transform:translateY(0) scale(.6);opacity:0}25%{opacity:.7}100%{transform:translateY(-140px) translateX(20px) scale(1.6);opacity:0}}
+.dname{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);background:var(--gr);color:#fff;font:400 22px Anton,sans-serif;padding:8px 18px;border-radius:999px;white-space:nowrap}
+@media(max-width:900px){.don .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="don anim" id="termino"><div class="w">
+  <div class="rv">
+    <h2>Encuentra tu término</h2>
+    <p>Mueve la barra y mira cómo queda por dentro. Te decimos la temperatura y cuánto dejarlo por lado según el grosor que te cortemos.</p>
+    <label>Grosor del corte</label>
+    <div class="seg" id="thick"><button data-t=".6" aria-pressed="false">½ pulgada</button><button data-t="1" aria-pressed="true">1 pulgada</button><button data-t="1.5" aria-pressed="false">1½ pulgadas</button></div>
+    <label for="dn">Término</label>
+    <input type="range" id="dn" min="0" max="4" step="1" value="2">
+    <div class="dl"><span>Rojo</span><span>Medio rojo</span><span>Medio</span><span>¾</span><span>Bien cocido</span></div>
+    <div class="stats"><div><b id="sT">60°C</b><span>Temperatura por dentro</span></div><div><b id="sM">5 min</b><span>Por cada lado</span></div><div><b id="sR">5 min</b><span>Reposo antes de cortar</span></div></div>
+    <p class="note" style="color:#8a7476">Guía aproximada para parrilla o plancha bien caliente.</p>
+  </div>
+  <div class="steak rv" style="--d:.1s">
+    <div class="smoke" aria-hidden="true"><i style="left:30%"></i><i style="left:46%;animation-delay:1.4s"></i><i style="left:62%;animation-delay:2.8s"></i></div>
+    <svg viewBox="0 0 400 300" aria-label="Corte transversal del filete">
+      <ellipse cx="200" cy="232" rx="170" ry="26" fill="#2b2526" opacity=".25"/>
+      <path d="M40 150 C40 80 120 60 210 62 C300 64 365 92 362 150 C360 205 300 228 200 226 C110 224 40 214 40 150Z" fill="#5a3123"/>
+      <path id="crust" d="M52 150 C52 90 124 74 210 76 C292 78 350 102 348 150 C346 198 292 214 200 212 C116 210 52 200 52 150Z" fill="#8a5a46" stroke="#8a5a46" stroke-width="6"/>
+      <path id="mid" d="M70 150 C70 100 132 88 210 90 C284 92 332 112 330 150 C328 190 282 200 200 198 C124 196 70 188 70 150Z" fill="#c76c63"/>
+      <path id="core" d="M100 150 C100 116 146 106 208 108 C268 110 302 124 300 150 C298 178 264 184 202 182 C142 180 100 176 100 150Z" fill="#c9364a"/>
+      <path d="M120 128 C170 120 240 122 280 134" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M256 92 C280 70 330 74 352 112" stroke="#f3e3c8" stroke-width="10" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div class="dname" id="dName">Término medio</div>
+  </div>
+</div></section>
+
+<!-- PARRILLADA -->
+<style>
+.bbq{background:var(--gr);color:#f7f1ec;padding:84px 0}
+.bbq .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.bbq p{color:#c4b8b8}
+.grill{position:relative;margin-top:26px;border-radius:26px;background:#141213;height:280px;overflow:hidden;border:1px solid #2e2a2b}
+.flames{position:absolute;left:0;right:0;bottom:0;height:120px;display:flex;justify-content:space-around;align-items:flex-end}
+.flames i{width:16%;height:100%;border-radius:50% 50% 40% 40%;background:radial-gradient(ellipse at 50% 100%,rgba(255,211,107,.95) 0%,rgba(255,122,47,.7) 35%,rgba(200,40,30,0) 70%);transform-origin:50% 100%;animation:fl 1.3s ease-in-out infinite alternate}
+.flames i:nth-child(2n){animation-duration:1.7s;animation-delay:-.4s}.flames i:nth-child(3n){animation-duration:1.1s;animation-delay:-.8s}
+@keyframes fl{from{transform:scaleY(.72) scaleX(.95);opacity:.75}to{transform:scaleY(1.06) scaleX(1.05);opacity:1}}
+.bars{position:absolute;inset:26px 18px 46px;background:repeating-linear-gradient(90deg,#3c3638 0 6px,transparent 6px 34px);border-radius:12px}
+.pieces{position:absolute;inset:34px 26px 54px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:8px}
+.pieces span{display:block;border-radius:40% 50% 45% 50%;animation:drop .5s var(--e) both;box-shadow:inset 0 -6px 0 rgba(0,0,0,.25)}
+.pieces .s{width:46px;height:30px;background:#8e3a2a}
+.pieces .c{width:58px;height:14px;border-radius:10px;background:#b34a2a}
+.pieces .f{width:40px;height:20px;background:#7a3b2c;border-radius:8px}
+.pieces .r{width:44px;height:24px;background:#9c5a3c;border-radius:10px}
+@keyframes drop{from{transform:translateY(-30px) scale(.6);opacity:0}}
+.calc{background:#2a2627;border-radius:26px;padding:26px}
+.calc .lab{display:flex;justify-content:space-between;font-weight:700;margin-bottom:8px}
+.calc input[type=range]{width:100%;accent-color:#f3c35a;height:34px}
+.calc .seg button{background:none;color:#f7f1ec;border-color:#4a4244}
+.calc .seg button[aria-pressed=true]{background:var(--acc);color:#2a1a00;border-color:var(--acc)}
+.mix{display:grid;gap:12px;margin:20px 0}
+.mix div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:15px}
+.mix i{grid-column:1/-1;height:8px;border-radius:8px;background:#3a3436;display:block;overflow:hidden}
+.mix i b{display:block;height:100%;background:var(--acc);border-radius:8px;transition:width .6s var(--e)}
+.tot{display:flex;justify-content:space-between;align-items:end;gap:10px;border-top:1px solid #4a4244;padding-top:14px;margin-bottom:16px}
+.tot b{font:400 clamp(26px,6vw,40px) Anton,sans-serif;color:var(--acc);white-space:nowrap}
+@media(max-width:900px){.bbq .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="bbq anim" id="parrillada"><div class="w">
+  <div class="rv">
+    <h2>¿Cuánta carne compro para la parrillada?</h2>
+    <p>Dinos cuántos son y qué tanto comen. Te calculamos las libras y una mezcla que siempre queda bien: puyazo, chorizo uruguayo, chorizo barbacoa y costilla de cerdo. Si quieres, te lo dejamos marinado.</p>
+    <div class="grill" aria-hidden="true"><div class="flames"><i></i><i></i><i></i><i></i><i></i></div><div class="bars"></div><div class="pieces" id="pieces"></div></div>
+  </div>
+  <div class="calc rv" style="--d:.1s">
+    <div class="lab"><label for="ppl">Personas</label><span id="pplv">10</span></div>
+    <input type="range" id="ppl" min="2" max="60" value="10">
+    <div class="lab" style="margin-top:14px"><span>¿Cómo comen?</span></div>
+    <div class="seg" id="appetite"><button aria-pressed="false" data-k=".4">Ligero</button><button aria-pressed="true" data-k=".5">Normal</button><button aria-pressed="false" data-k=".75">Bastante</button></div>
+    <div class="mix" id="mix"></div>
+    <div class="tot"><span>Total aproximado</span><b id="bbqTot"></b></div>
+    <button class="btn b1" id="bbqAdd" style="width:100%">Agregar la parrillada a mi pedido</button>
+    <p class="note" style="color:#9d9192;margin-bottom:0">Calculado con ½ libra por persona (¾ si comen bastante), en crudo.</p>
+  </div>
+</div></section>
+
+<!-- CÓMO PEDIR -->
+<style>
+.how{padding:84px 0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:30px}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
+.steps .n{width:48px;height:48px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center;font:400 22px Anton;margin-bottom:14px}
+.steps b{font:400 26px Anton,sans-serif;display:block;margin-bottom:6px}
+.steps p{margin:0;color:var(--mute)}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="how"><div class="w">
+  <h2 class="rv">Pedir es así de fácil</h2>
+  <div class="steps">
+    <div class="rv"><span class="n">1</span><b>Arma tu pedido</b><p>Elige cortes y libras aquí mismo. Anota cómo lo quieres: grosor, molido dos veces, marinado.</p></div>
+    <div class="rv" style="--d:.1s"><span class="n">2</span><b>Envíalo por WhatsApp</b><p>El pedido sale escrito y ordenado. Te confirmamos el total y la hora en que estará listo.</p></div>
+    <div class="rv" style="--d:.2s"><span class="n">3</span><b>Recoge o recibe</b><p>Pasas a NovaPlaza Kennedy y lo tienes empacado al vacío, o coordinamos la entrega en tu colonia.</p></div>
+  </div>
+</div></section>
+
+<!-- VISÍTANOS -->
+<style>
+.visit{background:var(--wine);color:#fff;padding:84px 0}
+.visit .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
+.hours{width:100%;border-collapse:collapse;margin:22px 0}
+.hours td{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.22)}
+.hours td:last-child{text-align:right;font-weight:600}
+.hours tr.today td{color:var(--acc)}
+.open{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.2);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px;margin-top:14px}
+.open i{width:9px;height:9px;border-radius:50%;background:#7be08f;box-shadow:0 0 0 0 rgba(123,224,143,.7);animation:pulse 1.8s infinite}
+.open.cl i{background:#ff8f8f;animation:none}
+@keyframes pulse{to{box-shadow:0 0 0 10px rgba(123,224,143,0)}}
+.fac{border-radius:28px;overflow:hidden;aspect-ratio:4/5;position:relative;box-shadow:0 40px 80px rgba(0,0,0,.3)}
+.fac img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.fac span{position:absolute;left:16px;bottom:16px;background:#fff;color:var(--deep);font-weight:700;padding:8px 14px;border-radius:999px;font-size:14px}
+@media(max-width:900px){.visit .w{grid-template-columns:minmax(0,1fr)}.fac{aspect-ratio:4/3}}
+</style>
+<section class="visit" id="visitanos"><div class="w">
+  <div class="rv">
+    <h2>Visítanos en la Kennedy</h2>
+    <p style="font-size:18px;margin:12px 0 0">Carnicería El Corte · NovaPlaza Kennedy, Tegucigalpa</p>
+    <div class="open" id="openNow"><i></i><span></span></div>
+    <table class="hours" id="hours"></table>
+    <div class="cta"><a class="btn b1" href="https://www.google.com/maps/search/?api=1&query=Carniceria%20El%20Corte%20NovaPlaza%20Kennedy%20Tegucigalpa">Cómo llegar</a><button class="btn b2" id="visitOrder">Pedir antes de llegar</button></div>
+  </div>
+  <div class="fac rv" style="--d:.1s"><img src="img/f04.jpg" alt="Fachada de Carnicería El Corte en NovaPlaza Kennedy" loading="lazy"><span>NovaPlaza Kennedy</span></div>
+</div></section>
+
+<style>
+footer{background:#121011;color:#b9adad;padding:42px 0;font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;gap:18px 30px;justify-content:space-between;align-items:center}
+footer .logo{color:#fff}
+footer a{color:#f7f1ec}
+</style>
+<footer><div class="w">
+  <a class="logo" href="#inicio"><span class="c"><svg viewBox="0 0 120 80" aria-hidden="true"><use href="#cow"/></svg></span>EL CORTE</a>
+  <span>Propuesta de demostración: los precios son de ejemplo. Fotos del local tomadas de su perfil público.</span>
+  <span><a href="../index.html">Ver todos los demos</a> · Diseño: <a href="https://vmprojects.site">V&amp;M Projects</a></span>
+</div></footer>
+
+<!-- CARRITO -->
+<style>
+.drawer{position:fixed;inset:0;z-index:100;visibility:hidden;transition:visibility 0s .4s}
+.drawer.open{visibility:visible;transition:none}
+.drawer .sh{position:absolute;inset:0;background:rgba(10,8,9,.55);opacity:0;transition:opacity .4s}
+.drawer.open .sh{opacity:1}
+.panel{position:absolute;right:0;top:0;bottom:0;width:min(440px,100%);background:var(--bg);color:var(--ink);display:flex;flex-direction:column;box-shadow:-20px 0 50px rgba(0,0,0,.3);transform:translateX(100%);transition:transform .45s var(--e)}
+.drawer.open .panel{transform:none}
+.panel header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;background:var(--gr);color:#fff}
+.panel header h3{font-size:28px}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:22px;cursor:pointer}
+.lines{flex:1;overflow:auto;padding:6px 20px}
+.ln{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);animation:pin .35s var(--e) both}
+.ln img{width:52px;height:52px;border-radius:12px;object-fit:cover;grid-row:span 2}
+.ln b{font-size:15.5px}.ln .sub{font-size:13px;color:var(--mute)}
+.ln .rm{background:none;border:0;color:var(--wine);font:600 13px Inter;cursor:pointer;padding:6px 0;justify-self:end}
+.empty{color:var(--mute);padding:34px 0;text-align:center}
+.form{padding:16px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
+.form textarea,.form input{width:100%;font:16px Inter;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.seg2{display:flex;gap:8px}
+.seg2 button{flex:1;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Inter;cursor:pointer}
+.seg2 button[aria-pressed=true]{border-color:var(--wine);background:var(--wine);color:#fff}
+.sum{display:flex;justify-content:space-between;font-weight:700;font-size:18px}
+.wa{background:#1f8f4e;color:#fff}
+.copy{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);opacity:0;background:var(--gr);color:#fff;padding:12px 20px;border-radius:999px;z-index:160;transition:transform .4s var(--e),opacity .4s;font-weight:600;font-size:14px;pointer-events:none}
+#toast.on{transform:translate(-50%,0);opacity:1}
+</style>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="sh" data-close></div>
+  <aside class="panel" role="dialog" aria-label="Mi pedido">
+    <header><h3>Mi pedido</h3><button class="x" data-close aria-label="Cerrar">×</button></header>
+    <div class="lines" id="lines"></div>
+    <div class="form">
+      <div class="seg2" id="mode"><button aria-pressed="true" data-m="Recoger en tienda">Recoger en tienda</button><button aria-pressed="false" data-m="Entrega a domicilio">Entrega</button></div>
+      <input id="cname" placeholder="Tu nombre" autocomplete="name">
+      <textarea id="cnote" rows="2" placeholder="Indicaciones: grosor, molido dos veces, marinado…"></textarea>
+      <div class="sum"><span>Total estimado</span><span id="sum">L 0</span></div>
+      <a class="btn wa" id="waBtn" href="#">Enviar pedido por WhatsApp</a>
+      <button class="btn copy" id="copyBtn">Copiar el pedido</button>
+      <div class="note">El peso final puede variar unas onzas al cortar; te confirmamos el total exacto.</div>
+    </div>
+  </aside>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const L=n=>'L '+Math.round(n).toLocaleString('es-HN');
+const fmtLb=q=>(Number.isInteger(q)?q:q.toFixed(q*4%2?2:1))+' lb';
+
+// ---------- intro ----------
+const intro=$('#intro');
+function endIntro(){if(intro.classList.contains('done'))return;intro.classList.add('done');document.body.classList.remove('lock');document.body.classList.add('go')}
+intro.addEventListener('click',endIntro);
+if(RM)endIntro();else{setTimeout(()=>document.body.classList.add('go'),1350);setTimeout(endIntro,2400)}
+
+// ---------- datos ----------
+const CUTS=[
+ {id:'paleta',name:'Paleta',pts:'160,110 250,85 250,190 160,200',lx:205,ly:150,p:135,d:'Sabrosa y económica. Para guisos, carne desmenuzada y salpicón.',t:['Olla','Guiso'],u:['olla']},
+ {id:'pecho',name:'Pecho',pts:'160,200 250,190 250,255 170,262 150,240',lx:202,ly:230,p:120,d:'Con grasa que da sabor. Sopa de res o al horno por horas.',t:['Sopa','Horno lento'],u:['sopa','olla']},
+ {id:'ribeye',name:'Ribeye',pts:'250,85 320,80 320,155 250,190',lx:285,ly:128,p:250,d:'El más jugoso por su marmoleo. Parrilla o plancha, término medio.',t:['Parrilla','Premium'],u:['parrilla']},
+ {id:'costilla',name:'Costilla',pts:'250,190 320,155 325,182 340,255 250,255',lx:290,ly:222,p:120,d:'Para asar despacio o para sopa. En tiras o en trozos.',t:['Sopa','Asado lento'],u:['sopa','parrilla']},
+ {id:'newyork',name:'New York',pts:'320,80 400,82 400,140 320,155',lx:360,ly:116,p:240,d:'Firme, con su borde de grasa. Sella fuerte y deja reposar.',t:['Parrilla','Premium'],u:['parrilla']},
+ {id:'lomito',name:'Lomito',pts:'320,155 400,140 408,168 325,182',lx:363,ly:166,p:260,d:'El más suave de la res. Medallones a la plancha o en salsa.',t:['Plancha','Muy suave'],u:['plancha']},
+ {id:'puyazo',name:'Puyazo',pts:'400,82 470,85 470,165 408,168 400,140',lx:436,ly:126,p:220,d:'El favorito de la parrillada, con su capa de grasa. Se asa entero y se corta en tiras.',t:['Parrilla','Favorito'],u:['parrilla']},
+ {id:'fajita',name:'Fajita',pts:'325,182 408,168 470,165 470,255 340,255',lx:402,ly:220,p:180,d:'Fibra larga y mucho sabor. Para tacos y carne asada; córtala contra la fibra.',t:['Tacos','Carne asada'],u:['parrilla','plancha']},
+ {id:'posta',name:'Posta',pts:'470,85 540,98 560,150 548,235 470,255',lx:512,ly:170,p:140,d:'Magra y versátil: bistec encebollado, milanesa o molida especial.',t:['Bistec','Milanesa'],u:['plancha','olla']}
+];
+const USES=[['parrilla','Parrilla'],['plancha','Plancha'],['sopa','Sopa'],['olla','Olla y guiso']];
+const CAT={
+ 'Res':[['Lomito','El corte más suave, entero o en medallones.',260,'f25','Más pedido'],['Puyazo','La estrella de la parrillada, con su capa de grasa.',220,'f22'],['Filete para bistec','Cortado al grosor que pidas, listo para encebollar.',165,'f26'],['Carne en trozo','Para sopa de res o tapado, sin desperdicio.',125,'f17'],['Carne molida especial','Magra, molida al momento frente a ti.',115,'f11'],['Hamburguesas de la casa','Tortitas de res formadas a mano, 4 por paquete.',150,'f06','Nuevo']],
+ 'Cerdo':[['Chuleta de cerdo','Gruesa con hueso, empacada al vacío.',95,'f23'],['Chuleta en rodajas','Delgada para la plancha o la sartén.',90,'f21'],['Costilla de cerdo','Para BBQ, al horno o adobada.',105,'f19']],
+ 'Embutidos':[['Chorizo uruguayo','Receta uruguaya, perfecto para la parrilla.',120,'f13','Favorito'],['Chorizo barbacoa','Nuevo chorizo con sabor a barbacoa.',115,'f16','Nuevo'],['Chorizo de la casa','Fresco, empacado al vacío.',110,'f05']],
+ 'Listos para cocinar':[['Carnes marinadas','Res y cerdo adobados, listos para el sartén.',140,'f14'],['Paquete familiar','Surtido de cortes empacados al vacío.',130,'f00'],['Tortitas delgadas','Para hamburguesa smash, en paquete.',145,'f12']]
+};
+const ALL=Object.entries(CAT).flatMap(([c,a])=>a.map(x=>({c,n:x[0],d:x[1],p:x[2],img:x[3],b:x[4]})));
+const IMG=n=>(ALL.find(x=>x.n===n)||{}).img;
+const GAL=[['f07','El equipo de El Corte'],['f09','La vitrina','wide'],['f01','Mostrador'],['f16','Nuevo chorizo barbacoa'],['f13','Chorizo uruguayo'],['f21','Chuletas en rodajas'],['f00','Empacado al vacío'],['f03','Atención al momento'],['f15','Nuestra entrada'],['f19','Costilla fresca'],['f23','Con nuestro sello']];
+
+// ---------- carrito ----------
+let cart=[];try{cart=JSON.parse(localStorage.getItem('elcorte-cart2')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('elcorte-cart2',JSON.stringify(cart))}catch(e){}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)};
+function bump(){const b=$('#cartCount');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
+function fly(fromEl,img){
+  if(RM||!fromEl||!img){bump();return}
+  const r=fromEl.getBoundingClientRect(),t=$('#cartBtn').getBoundingClientRect();
+  const d=document.createElement('div');d.className='fly';d.innerHTML=`<img src="img/${img}.jpg" alt="">`;
+  d.style.left=(r.left+r.width/2-32)+'px';d.style.top=(r.top+r.height/2-32)+'px';document.body.appendChild(d);
+  const dx=t.left+t.width/2-(r.left+r.width/2),dy=t.top+t.height/2-(r.top+r.height/2);
+  d.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${dx*.5}px,${dy-120}px) scale(.8)`,opacity:1,offset:.55},{transform:`translate(${dx}px,${dy}px) scale(.25)`,opacity:.3}],{duration:750,easing:'cubic-bezier(.5,0,.3,1)'}).onfinish=()=>{d.remove();bump()};
+}
+function addLine(name,lb,price,img,el,silent){const f=cart.find(c=>c.n===name);if(f)f.q=+(f.q+lb).toFixed(2);else cart.push({n:name,q:lb,p:price,img:img||''});save();renderCart();if(!silent){fly(el,img);toast(`${fmtLb(lb)} de ${name} agregado`)}}
+
+// ---------- marquee ----------
+const MQ=['Lomito','Puyazo','Chorizo uruguayo','Chorizo barbacoa','Costilla de cerdo','Hamburguesas de la casa','Ribeye','Carne molida especial','Empacado al vacío'];
+$('#mqt').innerHTML=[...MQ,...MQ].map(x=>`<span>${x}</span>`).join('');
+
+// ---------- embers ----------
+if(!RM){$('.embers').innerHTML=Array.from({length:14},(_,i)=>`<i style="left:${(i*7.3+3)%100}%;animation-delay:${(i*.53)%7}s;animation-duration:${6+i%4}s"></i>`).join('')}
+
+// ---------- mapa de cortes ----------
+const g=$('#cutsG');
+g.innerHTML=CUTS.map((c,i)=>`<polygon class="cut" style="--i:${i}" data-id="${c.id}" points="${c.pts}" tabindex="0" role="button" aria-label="${c.name}"/><text x="${c.lx}" y="${c.ly}" text-anchor="middle" data-t="${c.id}">${c.name}</text>`).join('');
+let cur='puyazo';
+function pick(id){cur=id;const c=CUTS.find(x=>x.id===id);
+ $$('#cutsG .cut').forEach(p=>p.classList.toggle('on',p.dataset.id===id));$$('#cutsG text').forEach(t=>t.classList.toggle('on',t.dataset.t===id));
+ $('#pick').innerHTML=`<div><h4>${c.name}</h4><p>${c.d}</p></div><div class="pr">${L(c.p)}<small>por libra</small></div><div class="tg">${c.t.map(x=>`<i>${x}</i>`).join('')}</div><button class="btn add1" id="addCut">Agregar 1 lb a mi pedido</button>`}
+g.addEventListener('click',e=>{const p=e.target.closest('.cut');if(p){pick(p.dataset.id);$$('#uses button').forEach(b=>b.classList.remove('on'))}});
+g.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('cut')){e.preventDefault();pick(e.target.dataset.id)}});
+$('#pick').addEventListener('click',e=>{if(e.target.id==='addCut'){const c=CUTS.find(x=>x.id===cur);addLine(c.name,1,c.p,IMG(c.name)||'f22',e.target)}});
+$('#uses').innerHTML=USES.map(([k,n])=>`<button data-u="${k}">${n}</button>`).join('');
+$('#uses').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=!b.classList.contains('on');$$('#uses button').forEach(x=>x.classList.toggle('on',x===b&&on));
+ const ids=on?CUTS.filter(c=>c.u.includes(b.dataset.u)).map(c=>c.id):[];
+ $$('#cutsG .cut').forEach(p=>{p.style.opacity=!on||ids.includes(p.dataset.id)?1:.35});if(ids.length)pick(ids[0])});
+pick('puyazo');
+
+// ---------- galería ----------
+const track=$('#track');
+track.innerHTML=GAL.map(([f,c,w],i)=>`<figure class="${w||''}" data-i="${i}"><img src="img/${f}.jpg" alt="${c}" loading="lazy" decoding="async"><figcaption>${c}</figcaption></figure>`).join('');
+const step=()=>track.querySelector('figure').getBoundingClientRect().width+16;
+$('#gn').onclick=()=>track.scrollBy({left:step(),behavior:'smooth'});$('#gp').onclick=()=>track.scrollBy({left:-step(),behavior:'smooth'});
+let li=0;const lb=$('#lb');
+function lbShow(i){li=(i+GAL.length)%GAL.length;const im=$('#lbi');im.style.animation='none';void im.offsetWidth;im.style.animation='';im.src='img/'+GAL[li][0]+'.jpg';im.alt=GAL[li][1]}
+track.addEventListener('click',e=>{const f=e.target.closest('figure');if(f){lbShow(+f.dataset.i);lb.classList.add('open')}});
+lb.addEventListener('click',e=>{if(e.target.classList.contains('n'))lbShow(li+1);else if(e.target.classList.contains('p'))lbShow(li-1);else if(e.target===lb||e.target.classList.contains('x'))lb.classList.remove('open')});
+
+// ---------- catálogo ----------
+let tab='Res';const qty={};let q='';
+function renderTabs(){$('#tabs').innerHTML=['Todo',...Object.keys(CAT)].map(k=>`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${k}</button>`).join('')}
+function list(){const s=q.trim().toLowerCase();return ALL.filter(x=>(tab==='Todo'||x.c===tab)&&(!s||(x.n+' '+x.d).toLowerCase().includes(s)))}
+function card(x,i){const v=qty[x.n]||1;return `<article class="item" style="--i:${i}"><div class="ph"><img src="img/${x.img}.jpg" alt="${x.n}" loading="lazy" decoding="async">${x.b?`<span class="badge">${x.b}</span>`:''}</div><div class="bd"><h3>${x.n}</h3><p>${x.d}</p><div class="row"><span class="price">${L(x.p)} <small>/ lb</small></span><div class="step"><button data-dec="${x.n}" aria-label="Menos">−</button><output>${fmtLb(v)}</output><button data-inc="${x.n}" aria-label="Más">+</button></div></div><button class="btn add" data-add="${x.n}">Agregar · ${L(x.p*v)}</button></div></article>`}
+function renderGrid(){const a=list();$('#grid').innerHTML=a.length?a.map(card).join(''):'<div class="empty2">No encontramos ese producto. Escríbenos y te lo conseguimos.</div>'}
+function upd(n,art){const x=ALL.find(y=>y.n===n);const v=qty[n]||1;art.querySelector('output').textContent=fmtLb(v);art.querySelector('.add').textContent='Agregar · '+L(x.p*v)}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;renderTabs();renderGrid()}});
+$('#q').addEventListener('input',e=>{q=e.target.value;if(q&&tab!=='Todo'){tab='Todo';renderTabs()}renderGrid()});
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const art=b.closest('.item');
+ if(b.dataset.inc){qty[b.dataset.inc]=Math.min(30,(qty[b.dataset.inc]||1)+.5);upd(b.dataset.inc,art)}
+ else if(b.dataset.dec){qty[b.dataset.dec]=Math.max(.5,(qty[b.dataset.dec]||1)-.5);upd(b.dataset.dec,art)}
+ else if(b.dataset.add){const x=ALL.find(y=>y.n===b.dataset.add);addLine(x.n,qty[x.n]||1,x.p,x.img,art.querySelector('.ph'));b.classList.add('ok');b.textContent='✓ En tu pedido';setTimeout(()=>{b.classList.remove('ok');upd(x.n,art)},1300)}});
+renderTabs();renderGrid();
+
+// ---------- término ----------
+const DN=[['Rojo',50,'#b3122d','#c4505a',3],['Medio rojo',55,'#c9364a','#c76c63',4],['Término medio',60,'#d9707a','#c98a80',5],['Tres cuartos',65,'#c9a094','#b2877a',6.5],['Bien cocido',71,'#9e7f70','#937262',8.5]];
+let th=1;
+function don(){const v=+$('#dn').value,[n,t,c1,c2,m]=DN[v];$('#core').setAttribute('fill',c1);$('#mid').setAttribute('fill',c2);$('#crust').setAttribute('stroke-width',6+v*5);
+ $('#dName').textContent=n;$('#sT').textContent=t+'°C';const mm=Math.round(m*th*2)/2;$('#sM').textContent=(Number.isInteger(mm)?mm:mm.toFixed(1))+' min';$('#sR').textContent=Math.round(3+th*2)+' min'}
+$('#dn').addEventListener('input',don);
+$('#thick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;th=+b.dataset.t;$$('#thick button').forEach(x=>x.setAttribute('aria-pressed',x===b));don()});
+don();
+
+// ---------- parrillada ----------
+let k=.5;const MIX=[['Puyazo',.4,220,'s'],['Chorizo uruguayo',.25,120,'c'],['Chorizo barbacoa',.15,115,'c'],['Costilla de cerdo',.2,105,'r']];
+let bl=[];let shown=0;
+function bbq(){const n=+$('#ppl').value;$('#pplv').textContent=n;const tot=n*k;let money=0;
+ bl=MIX.map(([nm,f,p,cl])=>{const lb=Math.max(.5,Math.round(tot*f*2)/2);money+=lb*p;return [nm,lb,p,f,cl]});
+ const mx=Math.max(...bl.map(x=>x[1]));
+ if(!$('#mix').children.length)$('#mix').innerHTML=bl.map(([nm])=>`<div><span>${nm}</span><b></b><i><b></b></i></div>`).join('');
+ [...$('#mix').children].forEach((d,i)=>{d.children[1].textContent=fmtLb(bl[i][1]);d.querySelector('i b').style.width=(bl[i][1]/mx*100)+'%'});
+ $('#bbqTot').textContent=fmtLb(bl.reduce((a,b)=>a+b[1],0))+' · '+L(money);
+ const want=Math.min(26,Math.max(3,Math.round(tot*1.6)));const P=$('#pieces');
+ while(shown<want){const x=bl[shown%bl.length];const s=document.createElement('span');s.className=x[4]==='s'?(shown%3?'s':'f'):x[4];s.style.animationDelay=(Math.random()*.15)+'s';P.appendChild(s);shown++}
+ while(shown>want){P.lastChild.remove();shown--}}
+$('#ppl').addEventListener('input',bbq);
+$('#appetite').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;k=+b.dataset.k;$$('#appetite button').forEach(x=>x.setAttribute('aria-pressed',x===b));bbq()});
+$('#bbqAdd').addEventListener('click',e=>{bl.forEach(([nm,lb,p])=>addLine(nm,lb,p,IMG(nm),null,true));fly(e.currentTarget,'f13');toast('Parrillada agregada a tu pedido');setTimeout(openCart,700)});
+bbq();
+
+// ---------- horario ----------
+const H=[['Lunes',9,18],['Martes',9,18],['Miércoles',9,18],['Jueves',9,18],['Viernes',9,18],['Sábado',9,15],['Domingo']];
+const hh=h=>h<12?h+':00 a. m.':(h===12?12:h-12)+':00 p. m.';
+const now=new Date(),today=(now.getDay()+6)%7;
+$('#hours').innerHTML=H.map(([d,a,b],i)=>`<tr class="${i===today?'today':''}"><td>${d}${i===today?' · hoy':''}</td><td>${a?hh(a)+' – '+hh(b):'Cerrado'}</td></tr>`).join('');
+const [,oa,ob]=H[today],hr=now.getHours()+now.getMinutes()/60,isOpen=oa&&hr>=oa&&hr<ob;
+$('#openNow').classList.toggle('cl',!isOpen);$('#openNow span').textContent=isOpen?`Abierto ahora · cierra a las ${hh(ob)}`:'Cerrado ahora · '+(today===6||(today===5&&hr>=ob)?'abrimos el lunes a las 9:00 a. m.':'abrimos a las 9:00 a. m.');
+
+// ---------- carrito UI ----------
+let mode='Recoger en tienda';
+function msg(){const tot=cart.reduce((a,c)=>a+c.q*c.p,0),nm=$('#cname').value.trim(),nt=$('#cnote').value.trim();
+ return `Hola, El Corte 👋 Quiero hacer este pedido:\n\n${cart.map(c=>`• ${fmtLb(c.q)} de ${c.n} (${L(c.p)}/lb)`).join('\n')}\n\nTotal estimado: ${L(tot)}\nModalidad: ${mode}${nm?`\nNombre: ${nm}`:''}${nt?`\nIndicaciones: ${nt}`:''}`}
+function renderCart(){$('#cartCount').textContent=cart.length;$('#sum').textContent=L(cart.reduce((a,c)=>a+c.q*c.p,0));
+ $('#lines').innerHTML=cart.length?cart.map((c,i)=>`<div class="ln">${c.img?`<img src="img/${c.img}.jpg" alt="">`:'<span></span>'}<b>${c.n}</b><b>${L(c.q*c.p)}</b><span class="sub">${fmtLb(c.q)} × ${L(c.p)}</span><button class="rm" data-rm="${i}">Quitar</button></div>`).join(''):'<div class="empty">Tu pedido está vacío.<br>Agrega cortes del catálogo o calcula tu parrillada.</div>';
+ $('#waBtn').href='https://wa.me/?text='+encodeURIComponent(msg())}
+function openCart(){$('#drawer').classList.add('open');$('#drawer').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(()=>$('#drawer .x').focus(),50)}
+function closeCart(){$('#drawer').classList.remove('open');$('#drawer').setAttribute('aria-hidden','true');document.body.style.overflow=''}
+$('#cartBtn').addEventListener('click',openCart);$('#visitOrder').addEventListener('click',openCart);
+$('#drawer').addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeCart();const r=e.target.closest('[data-rm]');if(r){cart.splice(+r.dataset.rm,1);save();renderCart()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCart();lb.classList.remove('open')}if(lb.classList.contains('open')){if(e.key==='ArrowRight')lbShow(li+1);if(e.key==='ArrowLeft')lbShow(li-1)}});
+$('#mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;$$('#mode button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderCart()});
+$('#cname').addEventListener('input',renderCart);$('#cnote').addEventListener('input',renderCart);
+$('#waBtn').addEventListener('click',e=>{if(!cart.length){e.preventDefault();toast('Agrega al menos un producto')}});
+$('#copyBtn').addEventListener('click',async()=>{if(!cart.length)return toast('Agrega al menos un producto');try{await navigator.clipboard.writeText(msg());toast('Pedido copiado')}catch(err){toast('No se pudo copiar')}});
+renderCart();
+
+// ---------- scroll: reveals, pausa de animaciones, nav ----------
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('v');io.unobserve(en.target)}}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+$$('.rv,.cuts').forEach(el=>io.observe(el));
+const po=new IntersectionObserver(es=>es.forEach(en=>en.target.classList.toggle('off',!en.isIntersecting)),{rootMargin:'100px'});
+$$('.anim,.hero').forEach(el=>po.observe(el));
+let tk=false;addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{$('#nav').classList.toggle('sc',scrollY>10);tk=false})},{passive:true});
+}
+</script>
+</body>
+</html>
