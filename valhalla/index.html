@@ -140,14 +140,14 @@ footer{background:#08080a;padding:30px var(--m) 34px;display:flex;flex-wrap:wrap
 const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)],RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* ---- entrada: siempre, en cada visita ---- */
 const IN=$('#in');let tl,chRaf,hecho=false;
-const cierra=()=>{if(hecho)return;hecho=true;IN.classList.add('fin');document.body.classList.remove('quieto');cancelAnimationFrame(chRaf);if(window.gsap)gsap.set('.hero .tx>*,.pared .esp',{clearProps:'all'})};
+IN.style.animation='none';const cierra=()=>{if(hecho)return;hecho=true;tl?.kill();IN.classList.add('fin');document.body.classList.remove('quieto');cancelAnimationFrame(chRaf);if(window.gsap)gsap.set('.hero .tx>*,.pared .esp',{clearProps:'all'})};
 const salta=()=>{if(hecho)return;tl?.kill();if(!window.gsap||RM)return cierra();gsap.to(IN,{opacity:0,duration:.35,onComplete:cierra})};
 IN.addEventListener('click',salta);addEventListener('keydown',e=>{if(!hecho&&['Escape','Enter',' '].includes(e.key)){e.preventDefault();salta()}});
 function chispas(){const c=$('#chis'),x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight,P=[];let on=false,u=0;
  const f=t=>{const d=Math.min(40,t-u)/16;u=t;x.clearRect(0,0,W,H);if(on&&P.length<90)for(let i=0;i<3;i++)P.push({x:W/2+(Math.random()-.5)*W*.12,y:H*(.2+Math.random()*.8),a:(Math.random()-.5)*5,b:-1-Math.random()*4,v:1,r:.8+Math.random()*2});
   x.globalCompositeOperation='lighter';for(let i=P.length;i--;){const p=P[i];p.x+=p.a*d;p.y+=p.b*d;p.b-=.03*d;p.v-=.013*d;if(p.v<=0){P.splice(i,1);continue}x.fillStyle=`rgba(255,${150+p.v*90|0},70,${p.v})`;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}chRaf=requestAnimationFrame(f)};
  chRaf=requestAnimationFrame(f);return v=>on=v}
-function entra(){if(hecho)return;if(!window.gsap)return cierra();
+function entra(){if(hecho)return;/* si la pestaña está de fondo, las puertas esperan a que la vean */if(document.hidden)return document.addEventListener('visibilitychange',entra,{once:true});setTimeout(cierra,8000);if(!window.gsap)return cierra();
  if(RM){gsap.set('.hoja i',{opacity:.2});gsap.set('.ru',{clipPath:'inset(0 0% 0 0)'});gsap.to(IN,{opacity:0,delay:1.2,duration:.5,onComplete:cierra});return}
  const ch=chispas();
  tl=gsap.timeline({onComplete:cierra}).to('.hoja i',{opacity:.3,duration:1.2,ease:'power1.inOut'},.1)
