@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Valhalla Barbershop, demo de sitio web</title>
+<meta property="og:title" content="Valhalla Barbershop, demo de sitio web"><meta property="og:description" content="Entrá al Valhalla y reservá tu silla. Propuesta de diseño de V&amp;M Projects."><meta property="og:type" content="website"><meta property="og:url" content="https://vmprojectsof-maker.github.io/demos-web/valhalla/"><meta property="og:image" content="https://vmprojectsof-maker.github.io/demos-web/valhalla/img/portada.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Demo de sitio web con reserva de citas para Valhalla Barbershop, Plaza Valencia, Colonia América."><meta name="robots" content="noindex"><meta name="theme-color" content="#0f0f11">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f0f11'/%3E%3Cpath d='M5 6h6l5 14 5-14h6L18 27h-4z' fill='%23d3a64a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Cinzel:wght@900&family=Grenze+Gotisch:wght@400..800&display=swap">
+<style>
+/* Mármol y espejos: los del local. Piedra clara: la franja del rótulo. Dorado: el volante. */
+:root{color-scheme:dark;--ng:#0f0f11;--pi:#d8d5ce;--pi2:#c6c2b9;--hu:#f0ece3;--mu:#b3aea4;--or:#d3a64a;--or2:#7a5712;--m:clamp(18px,4.4vw,72px);--e:cubic-bezier(.22,1,.36,1)}
+*,*::before,*::after{box-sizing:border-box;min-width:0}html{scroll-padding-top:65px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ng) url(img/marmol.webp) 50% 0/1200px;color:var(--hu);font:400 18px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body.quieto{overflow:hidden}
+h1,h2,h3,p,dl,dd,ol,ul,figure,fieldset{margin:0;padding:0;border:0}ol,ul{list-style:none}
+h1,h2,h3{font-family:"Grenze Gotisch",Georgia,serif;font-weight:600;line-height:.92;letter-spacing:-.005em;text-wrap:balance}
+h2{font-size:clamp(50px,6.6vw,104px)}img{display:block;max-width:100%}a{color:inherit}
+button,input{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}.claro :focus-visible{outline-color:var(--ng)}
+section{padding:clamp(76px,9vw,140px) var(--m)}section>div{max-width:1280px;margin-inline:auto}
+.claro{background:var(--pi);color:var(--ng)}.claro .mu{color:#55514a}.mu{color:var(--mu)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;background:var(--or);color:#17110a;font-weight:700;font-size:18px;text-decoration:none;text-align:center;transition:background-color .25s,transform .15s}.btn:hover{background:#e6c072}.btn:active{transform:scale(.97)}
+.btn.neg{background:var(--ng);color:var(--hu)}.btn.neg:hover{background:#34302a}.btn.lin{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.btn.lin:hover{background:#8883}
+.esp{position:relative;overflow:hidden;border:clamp(18px,2.4vw,34px) solid #55534c;border-image:url(img/marco.webp) 72 round;box-shadow:0 30px 50px #000b;background:#1a1a1c}
+.esp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.esp::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,#fff0 38%,#ffffff26 46%,#ffffff0d 50%,#fff0 58%);transform:translateX(var(--g,-12%));box-shadow:inset 0 0 26px #0009}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body class="quieto">
+<!-- ENTRADA: las puertas -->
+<style>
+#in{position:fixed;inset:0;z-index:100;perspective:1500px;overflow:hidden;cursor:pointer;animation:fuera 0s 9s forwards}@keyframes fuera{to{visibility:hidden}}
+#in.fin{display:none}
+#in .luz{position:absolute;inset:0;background:radial-gradient(60% 90% at 50% 45%,#ffe9b8 0%,#e9b04d 26%,#7a4a12 58%,#140d06 100%)}
+.hoja{position:absolute;top:0;bottom:0;width:50%;transform-style:preserve-3d;backface-visibility:hidden;background:#0b0908}.hoja.i{left:0;transform-origin:0 50%}.hoja.d{right:0;transform-origin:100% 50%}
+.hoja img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%;max-width:none}.hoja .ru{clip-path:inset(0 100% 0 0)}
+.hoja i{position:absolute;inset:0;background:#000;opacity:.72}
+#in .raya{position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;background:#ffe2a0;box-shadow:0 0 30px 8px #f0b24a,0 0 90px 24px #d98a2388;transform:scaleY(0)}
+#in button{position:absolute;left:50%;bottom:max(22px,3vh);transform:translateX(-50%);min-height:44px;padding:0 22px;color:var(--hu);background:#000a;font-size:16px;white-space:nowrap}
+#chis{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+</style>
+<div id="in"><div class="luz"></div>
+<div class="hoja i"><picture><source media="(max-aspect-ratio:3/4)" srcset="img/puerta-v-i.webp"><img src="img/puerta-h-i.webp" alt=""></picture><i></i><picture><source media="(max-aspect-ratio:3/4)" srcset="img/runas-v-i.webp"><img class="ru" src="img/runas-h-i.webp" alt=""></picture></div>
+<div class="hoja d"><picture><source media="(max-aspect-ratio:3/4)" srcset="img/puerta-v-d.webp"><img src="img/puerta-h-d.webp" alt=""></picture><i></i><picture><source media="(max-aspect-ratio:3/4)" srcset="img/runas-v-d.webp"><img class="ru" src="img/runas-h-d.webp" alt=""></picture></div>
+<div class="raya"></div><canvas id="chis"></canvas><button type="button">Entrar ya</button></div>
+
+<style>
+.demo{background:#2a2620;color:#efe6d3;font-size:15px;line-height:1.35;text-align:center;padding:9px 16px}
+nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:30px;padding:10px var(--m);background:#0f0f11f2}
+.marca{font:900 27px/1 Cinzel,serif;text-decoration:none;margin-right:auto;padding:10px 0;color:#e9e6df}nav a:not(.marca,.btn){text-decoration:none;font-weight:500;padding:12px 0}nav a:not(.marca,.btn):hover{color:var(--or)}nav .btn{min-height:46px;padding:0 20px}
+@media(max-width:820px){nav a:not(.marca,.btn){display:none}.marca{font-size:23px}}
+</style>
+<p class="demo">Propuesta de diseño de V&amp;M Projects para Valhalla Barbershop. Es un demo, no el sitio oficial.</p>
+<nav aria-label="Principal"><a class="marca" href="#inicio">VALHALLA</a><a href="#servicios">Servicios</a><a href="#ritual">El ritual</a><a href="#visita">Visitanos</a><a class="btn" href="#reserva">Reservar</a></nav>
+
+<style>
+.hero{padding-block:clamp(34px,5vw,70px) clamp(60px,7vw,100px);overflow:hidden}
+.hero>div{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;min-height:min(72vh,680px)}
+.hero h1{font-size:clamp(66px,9.4vw,148px);line-height:.84}.hero .tx>p{font-size:clamp(19px,1.6vw,22px);max-width:30em;margin:26px 0 32px}
+.bts{display:flex;flex-wrap:wrap;gap:12px}
+.pared{position:relative;height:min(74vh,680px)}.pared .a{position:absolute;right:0;top:0;width:72%;height:86%}.pared .b{position:absolute;left:0;bottom:0;width:50%;height:44%}
+.pared .a img{object-position:50% 20%}.pared .b img{object-position:62% 40%}
+.abre{display:flex;align-items:center;gap:10px;margin-top:26px;font-weight:500}.abre i{width:11px;height:11px;border-radius:50%;background:#e0644c}.abre.si i{background:#74c476}
+@media(max-width:820px){.hero>div{grid-template-columns:minmax(0,1fr)}.pared{height:min(118vw,560px)}.hero h1{font-size:clamp(62px,19.5vw,110px)}}
+</style>
+<main>
+<section class="hero" id="inicio"><div><div class="tx"><h1>Más que un corte, es tu ritual</h1><p>Cortes, barba y cuidado personal en Plaza Valencia, Colonia América. Escogé tu silla y tu hora, y llegás directo a sentarte.</p><div class="bts"><a class="btn" href="#reserva">Reservar mi cita</a><a class="btn lin" href="#servicios">Ver servicios</a></div><p class="abre" data-abre><i></i><span></span></p></div>
+<div class="pared"><figure class="esp a"><img src="img/cliente.webp" alt="Cliente en la silla de Valhalla con su bebida y la tarjeta de la barbería" width="1148" height="1580"></figure><figure class="esp b"><img src="img/barberos.webp" alt="Dos barberos de Valhalla cortando cabello" width="1148" height="1130"></figure></div></div></section>
+
+<style>
+.ser>div{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(30px,6vw,96px);align-items:start}
+.ser .esp{aspect-ratio:3/4;position:sticky;top:96px}.ser .esp img{opacity:0;transition:opacity .5s}.ser .esp img.on{opacity:1}
+.ser li{border-top:2px solid var(--ng)}.ser li:last-child{border-bottom:2px solid var(--ng)}
+.ser li button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;width:100%;text-align:left;padding:18px 0;transition:padding .35s var(--e),background-color .3s}
+.ser li b{font:600 clamp(32px,3.5vw,50px)/1 "Grenze Gotisch",serif}.ser li .p{font:600 clamp(28px,3vw,42px)/1 "Grenze Gotisch",serif;text-align:right;white-space:nowrap}
+.ser li .r{font-weight:700;color:var(--or2);text-align:right;text-decoration:underline;text-underline-offset:4px}
+.ser li button:hover,.ser li button.on{background:var(--pi2);padding-inline:18px}
+.ser .nota{margin-top:18px;font-size:16px}
+@media(max-width:820px){.ser>div{grid-template-columns:minmax(0,1fr)}.ser .esp{display:none}.ser li button:hover,.ser li button.on{background:none;padding-inline:0}}
+</style>
+<section class="ser claro" id="servicios"><div><div><h2 style="margin-bottom:clamp(26px,3vw,44px)">Escogé tu servicio</h2><ul id="ls"></ul><p class="nota mu">Precios y duraciones de ejemplo. Las fotos de esta lista son de referencia; las demás son del local.</p></div><figure class="esp" id="fs" aria-hidden="true"></figure></div></section>
+
+<style>
+.rit .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3.4vw,52px);margin-top:clamp(34px,4.4vw,64px)}
+.rit .esp{aspect-ratio:4/5}.rit li:nth-child(2){margin-top:clamp(0px,5vw,76px)}.rit li:nth-child(3){margin-top:clamp(0px,2vw,30px)}
+.rit h3{font-size:clamp(34px,3.2vw,46px);margin:24px 0 10px}.rit li p{max-width:28em}
+@media(max-width:820px){.rit .g{grid-template-columns:minmax(0,1fr);gap:44px}.rit .g li{margin-top:0!important}.rit .esp{aspect-ratio:1}}
+</style>
+<section class="rit" id="ritual"><div><h2>Así se vive el ritual</h2><ol class="g">
+<li><figure class="esp"><img loading="lazy" src="img/silla.webp" alt="Barbero de Valhalla atendiendo en su estación" style="object-position:70% 50%"></figure><h3>Llegás y te sentás</h3><p class="mu">Tu silla ya está apartada. Nada de esperar turno en el sillón de la entrada.</p></li>
+<li><figure class="esp"><img loading="lazy" src="img/barberos.webp" alt="Barbero cortando con peine y tijera" style="object-position:30% 50%"></figure><h3>Hablamos del corte</h3><p class="mu">Contás cómo lo querés, tu barbero te dice qué te queda mejor y empieza la tijera.</p></li>
+<li><figure class="esp"><img loading="lazy" src="img/tarjeta.webp" alt="Cliente en la silla con la tarjeta de Valhalla y su bebida"></figure><h3>Salís como nuevo</h3><p class="mu">Barba perfilada, último vistazo al espejo y directo a lo que sigue.</p></li></ol></div></section>
+
+<style>
+.res h2{margin-bottom:26px}
+.poste{height:22px;background:#0f0f1126;overflow:hidden;margin-bottom:34px}.poste i{display:block;height:100%;width:25%;transition:width .7s var(--e);background:repeating-linear-gradient(62deg,#0f0f11 0 16px,#d3a64a 16px 32px,#f4f0e6 32px 48px,#d3a64a 48px 64px) 0 0/72.5px 100%;box-shadow:inset 0 7px 6px -4px #fff8,inset 0 -8px 7px -3px #0008;animation:gira 2.2s linear infinite}@keyframes gira{to{background-position:72.5px 0}}
+.res .c{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,4.6vw,72px);align-items:start}
+.paso{display:none}.paso.on{display:block;animation:entra .5s var(--e)}@keyframes entra{from{opacity:0;transform:translateX(24px)}}
+.paso legend,.paso h3{font:600 clamp(34px,3.6vw,50px)/1 "Grenze Gotisch",serif;padding:0;margin-bottom:20px}
+.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ops button,.dias button,.hrs button{border:2px solid var(--ng);transition:background-color .2s,color .2s}
+.ops button{min-height:76px;padding:12px 16px;text-align:left;line-height:1.25}.ops b{display:block;font-size:20px}.ops span{font-size:16px}
+.res [aria-pressed=true]{background:var(--ng);color:var(--hu)}.res button[aria-pressed=false]:hover:not(:disabled){background:var(--pi2)}
+.dias{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 4px 14px;margin:0 -4px}.dias button{flex:0 0 74px;padding:10px 0;scroll-snap-align:start;line-height:1.15;font-size:16px}.dias b{display:block;font:600 34px/1 "Grenze Gotisch",serif}
+.sub{font-weight:700;margin:18px 0 10px}.hrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}.hrs button{min-height:48px;font-weight:500}.hrs button:disabled{border-color:#0f0f1133;color:#6b665c;text-decoration:line-through;cursor:not-allowed}
+.campo{display:block;margin-bottom:16px;font-weight:700}.campo input{display:block;width:100%;min-height:54px;margin-top:6px;padding:0 16px;font-weight:400;background:#f3f0e9;border:2px solid var(--ng);border-radius:0;color:var(--ng)}.campo input[aria-invalid=true]{border-color:#a3271b}
+.err{color:#8f1d12;font-weight:700;min-height:1.5em;margin-top:12px}.pie{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+.bol{position:sticky;top:96px;background:var(--ng) url(img/marmol.webp) 30% 10%/900px;color:var(--hu);padding:clamp(22px,2.6vw,36px);--r:12px;-webkit-mask:radial-gradient(circle var(--r) at 0 var(--y,96px),#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle var(--r) at 100% var(--y,96px),#0000 98%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle var(--r) at 0 var(--y,96px),#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle var(--r) at 100% var(--y,96px),#0000 98%,#000) 100% 0/51% 100% no-repeat}
+.bol .tt{display:flex;justify-content:space-between;align-items:center;height:calc(96px - clamp(22px,2.6vw,36px));padding-bottom:14px;border-bottom:2px dashed #f0ece366}.bol .tt b{font:900 22px/1 Cinzel,serif}
+.bol dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #f0ece322}.bol dt{color:var(--mu)}.bol dd{text-align:right;font-weight:700}
+.bol .tot{display:flex;justify-content:space-between;align-items:end;padding-top:18px}.bol .tot b{font:600 50px/.9 "Grenze Gotisch",serif;color:var(--or)}
+.lista .bol{padding-bottom:118px}.lp{font:700 .66em/1 "Alegreya Sans",sans-serif}.sello{position:absolute;left:50%;translate:-50%;bottom:26px;font:700 46px/1 "Grenze Gotisch",serif;color:var(--or);border:4px solid;padding:8px 18px 12px;rotate:-7deg;background:#0f0f11d9;display:none}.lista .sello{display:block;animation:golpe .5s cubic-bezier(.5,0,.2,1) .25s both}@keyframes golpe{0%{opacity:0;scale:2.8}60%{opacity:1;scale:.94}100%{scale:1}}
+.lista .pie .btn{flex:1 1 220px}.lista .poste i{width:100%!important}
+@media(max-width:820px){.res .c{grid-template-columns:minmax(0,1fr)}.bol{position:relative;top:0}.pie .btn{flex:1}.ops{grid-template-columns:minmax(0,1fr)}.ops button{min-height:64px}}
+</style>
+<section class="res claro" id="reserva"><div id="rv"><h2>Reservá tu silla</h2><div class="poste" role="progressbar" aria-label="Avance de la reserva" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1"><i></i></div>
+<div class="c"><form id="fr" novalidate>
+<fieldset class="paso" data-p="1"><legend tabindex="-1">¿Qué te hacemos?</legend><div class="ops" id="oS"></div></fieldset>
+<fieldset class="paso" data-p="2"><legend tabindex="-1">¿En qué silla?</legend><div class="ops" id="oC"></div></fieldset>
+<fieldset class="paso" data-p="3"><legend tabindex="-1">¿Qué día y a qué hora?</legend><div class="dias" id="oD"></div><div id="oH"></div><p class="mu" style="font-size:16px;margin-top:16px">Las horas tachadas están ocupadas (de ejemplo en este demo).</p></fieldset>
+<fieldset class="paso" data-p="4"><legend tabindex="-1">¿A nombre de quién?</legend><label class="campo">Tu nombre<input id="nom" autocomplete="name" maxlength="60"></label><label class="campo">Tu WhatsApp<input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="9999-9999" maxlength="16"></label><label class="campo">Algo que debamos saber (opcional)<input id="not" maxlength="140" placeholder="Degradado bajo, dejar largo arriba…"></label></fieldset>
+<div class="paso" data-p="5"><h3 tabindex="-1" id="ltit"></h3><p id="ltx" style="max-width:34em"></p><div class="pie"><a class="btn neg" id="wa" target="_blank" rel="noopener">Enviar por WhatsApp</a><a class="btn lin" id="gc" target="_blank" rel="noopener">Agregar a Google Calendar</a></div><div class="pie"><button type="button" class="btn lin" id="cam">Cambiar la hora</button><button type="button" class="btn lin" id="can">Cancelar la cita</button></div><p class="mu" style="margin-top:18px;font-size:16px">En este demo la cita se guarda solo en tu navegador. En el sitio final le llega directo al WhatsApp de la barbería.</p></div>
+<p class="err" role="alert" id="er"></p><div class="pie" id="nv"><button type="button" class="btn lin" id="at">Atrás</button><button type="submit" class="btn neg" id="sg">Seguir</button></div></form>
+<aside class="bol" aria-label="Resumen de tu cita"><div class="tt"><b>VALHALLA</b><span id="cod">Tu cita</span></div><dl id="rz" aria-live="polite"></dl><div class="tot"><span>Total de ejemplo</span><b id="to"></b></div><div class="sello" aria-hidden="true">Apartada</div></aside></div></div></section>
+
+<style>
+.vis>div{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(30px,5.4vw,84px);align-items:center}.vis .esp{aspect-ratio:494/384}
+.vis address{font-style:normal;font-size:21px;margin:22px 0 6px}.vis dl{margin:22px 0 28px}.vis dl div{display:flex;justify-content:space-between;gap:16px;border-bottom:2px solid #f0ece333;padding:12px 0;font:600 clamp(26px,2.5vw,36px)/1.1 "Grenze Gotisch",serif}.vis dl .hoy{color:var(--or)}
+footer{background:#08080a;padding:30px var(--m) 34px;display:flex;flex-wrap:wrap;gap:8px 36px;justify-content:space-between;align-items:center;font-size:16px;color:var(--mu)}footer a{display:inline-block;padding:10px 0}
+.fijo{position:fixed;inset:auto 0 0;z-index:25;padding:10px 14px max(10px,env(safe-area-inset-bottom));background:#0f0f11f2;display:none;transform:translateY(110%);transition:transform .4s var(--e)}.fijo .btn{width:100%}.fijo.on{transform:none}
+@media(max-width:820px){.vis>div{grid-template-columns:minmax(0,1fr)}.fijo{display:block}footer{padding-bottom:100px}}
+</style>
+<section class="vis" id="visita"><div><figure class="esp"><img loading="lazy" src="img/local.webp" alt="Fachada de Valhalla en Plaza Valencia, con el horario en la puerta y las sillas adentro"></figure><div><h2>Las puertas están abiertas</h2><address>Plaza Valencia, primer nivel<br>Colonia América, Tegucigalpa</address><p class="abre" data-abre style="margin-top:14px"><i></i><span></span></p><dl><div data-h="1"><dt>Lunes a sábado</dt><dd>9 a. m. a 6 p. m.</dd></div><div data-h="0"><dt>Domingo</dt><dd>10 a. m. a 6 p. m.</dd></div></dl><div class="bts"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Valhalla%20Barbershop%20Plaza%20Valencia%20Colonia%20Am%C3%A9rica%20Tegucigalpa" target="_blank" rel="noopener">Cómo llegar</a><a class="btn lin" href="#reserva">Reservar mi cita</a></div></div></div></section>
+</main>
+<footer><span>Demo de V&amp;M Projects. Precios y horas ocupadas son de ejemplo. Fotos de la lista de servicios: <a href="creditos.html">Unsplash</a>.</span><span><a href="https://vmprojects.site" target="_blank" rel="noopener">Diseño: V&amp;M Projects</a></span></footer>
+<div class="fijo"><a class="btn" href="#reserva">Reservar mi cita</a></div>
+
+<script src="../lib/gsap.min.js"></script>
+<script>
+{
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)],RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* ---- entrada: siempre, en cada visita ---- */
+const IN=$('#in');let tl,chRaf,hecho=false;
+const cierra=()=>{if(hecho)return;hecho=true;IN.classList.add('fin');document.body.classList.remove('quieto');cancelAnimationFrame(chRaf);if(window.gsap)gsap.set('.hero .tx>*,.pared .esp',{clearProps:'all'})};
+const salta=()=>{if(hecho)return;tl?.kill();if(!window.gsap||RM)return cierra();gsap.to(IN,{opacity:0,duration:.35,onComplete:cierra})};
+IN.addEventListener('click',salta);addEventListener('keydown',e=>{if(!hecho&&['Escape','Enter',' '].includes(e.key)){e.preventDefault();salta()}});
+function chispas(){const c=$('#chis'),x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight,P=[];let on=false,u=0;
+ const f=t=>{const d=Math.min(40,t-u)/16;u=t;x.clearRect(0,0,W,H);if(on&&P.length<90)for(let i=0;i<3;i++)P.push({x:W/2+(Math.random()-.5)*W*.12,y:H*(.2+Math.random()*.8),a:(Math.random()-.5)*5,b:-1-Math.random()*4,v:1,r:.8+Math.random()*2});
+  x.globalCompositeOperation='lighter';for(let i=P.length;i--;){const p=P[i];p.x+=p.a*d;p.y+=p.b*d;p.b-=.03*d;p.v-=.013*d;if(p.v<=0){P.splice(i,1);continue}x.fillStyle=`rgba(255,${150+p.v*90|0},70,${p.v})`;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}chRaf=requestAnimationFrame(f)};
+ chRaf=requestAnimationFrame(f);return v=>on=v}
+function entra(){if(hecho)return;if(!window.gsap)return cierra();
+ if(RM){gsap.set('.hoja i',{opacity:.2});gsap.set('.ru',{clipPath:'inset(0 0% 0 0)'});gsap.to(IN,{opacity:0,delay:1.2,duration:.5,onComplete:cierra});return}
+ const ch=chispas();
+ tl=gsap.timeline({onComplete:cierra}).to('.hoja i',{opacity:.3,duration:1.2,ease:'power1.inOut'},.1)
+ .to('.hoja.i .ru',{clipPath:'inset(0 0% 0 0)',duration:.75,ease:'none'},.35).to('.hoja.d .ru',{clipPath:'inset(0 0% 0 0)',duration:.75,ease:'none'},1.1)
+ .to('.raya',{scaleY:1,duration:.35,ease:'power3.in'},1.8).to('.hoja',{x:i=>i?4:-4,duration:.05,yoyo:true,repeat:5},1.95).call(ch,[true],1.95)
+ .to('.hoja.i',{rotationY:98,duration:1.7,ease:'power3.inOut'},2.2).to('.hoja.d',{rotationY:-98,duration:1.7,ease:'power3.inOut'},2.2).to('.raya',{scaleX:5,opacity:0,duration:.45,ease:'power1.out'},2.35).to('#in button',{opacity:0,duration:.3},2.3)
+ .to('#in .luz',{opacity:0,duration:1.1,ease:'power2.inOut'},2.75).call(ch,[false],3)
+ .from('.pared .esp',{scale:.82,opacity:0,duration:1.2,stagger:.14,ease:'power3.out'},2.95).from('.hero .tx>*',{y:34,opacity:0,duration:.9,stagger:.1,ease:'power3.out'},3.05)}
+Promise.race([Promise.all([document.fonts?.ready,...$$('#in img').map(i=>i.decode?.().catch(()=>0))]),new Promise(r=>setTimeout(r,2500))]).then(entra);
+
+/* ---- datos (de ejemplo) ---- */
+const S=[['Corte clásico','Tijera o máquina, lavado y peinado',200,40,'corte'],['Degradado','Bajo, medio o alto, con contorno a navaja',230,45,'fade'],['Barba','Perfilado, toalla caliente y aceite',150,30,'barba'],['Corte y barba','Los dos servicios en una sola visita',320,60,'tijera'],['Corte de niño','Hasta los 12 años, con paciencia',150,30,'herramientas'],['Ritual completo','Corte, barba, navaja y mascarilla negra',420,75,'navaja']];
+const C=['La primera que se libere','Silla 1','Silla 2'],CD=['Te damos la hora más pronta','Junto a la ventana','Junto a los espejos'];
+const L=n=>'L '+n,LH=n=>`<span class="lp">L</span> ${n}`,hora=m=>{const h=Math.floor(m/60),q=m%60;return (h%12||12)+':'+String(q).padStart(2,'0')+(h<12?' a. m.':' p. m.')};
+const ahora=()=>new Date(new Date().toLocaleString('en-US',{timeZone:'America/Tegucigalpa'})),abre=d=>d.getDay()?540:600,CIE=1080;
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),dia=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)},fmt=(k,o)=>dia(k).toLocaleDateString('es-HN',o);
+/* abierto o cerrado, hora de Tegucigalpa */
+const estado=()=>{const n=ahora(),m=n.getHours()*60+n.getMinutes(),a=abre(n),si=m>=a&&m<CIE,mn=new Date(n);mn.setDate(n.getDate()+1);
+ const t=si?'Abierto ahora, hasta las 6 p. m.':m<a?`Cerrado. Abre hoy a las ${a/60} a. m.`:`Cerrado. Abre mañana a las ${abre(mn)/60} a. m.`;
+ $$('[data-abre]').forEach(e=>{e.classList.toggle('si',si);$('span',e).textContent=t});$$('[data-h]').forEach(e=>e.classList.toggle('hoy',!!+e.dataset.h===!!n.getDay()))};estado();setInterval(estado,6e4);
+
+/* ---- servicios ---- */
+$('#ls').innerHTML=S.map((s,i)=>`<li><button type="button" data-i="${i}" class="${i?'':'on'}"><b>${s[0]}</b><span class="p">${LH(s[2])}</span><span class="mu">${s[1]}, ${s[3]}&nbsp;min</span><span class="r">Reservar</span></button></li>`).join('');
+$('#fs').innerHTML=S.map((s,i)=>`<img src="img/ref-${s[4]}.webp" alt="" class="${i?'':'on'}">`).join('');
+const ve=e=>{const b=e.target.closest('[data-i]');if(b)$$('#ls button').forEach((x,i)=>{x.classList.toggle('on',x===b);$$('#fs img')[i].classList.toggle('on',x===b)})};
+$('#ls').addEventListener('pointerover',ve);$('#ls').addEventListener('focusin',ve);
+$('#ls').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;if(E.p===5){E.p=1;E.id=null}E.s=+b.dataset.i;E.h=null;E.p=2;pinta();$('#reserva').scrollIntoView({behavior:RM?'auto':'smooth'})});
+
+/* ---- reserva ---- */
+const K='valhalla-cita';let E={p:1,s:null,c:0,d:null,h:null,q:null,id:null};
+const lee=()=>{try{return JSON.parse(localStorage.getItem(K))}catch{return null}},guarda=v=>{try{v?localStorage.setItem(K,JSON.stringify(v)):localStorage.removeItem(K)}catch{}};
+/* ocupación de ejemplo: fija por día y silla */
+const ocupa=(k,c)=>{let z=c*97;for(const x of k)z=(z*31+x.charCodeAt(0))%9973;const r=[];for(let i=0;i<4;i++){z=(z*61+17)%9973;const a=540+(z%17)*30;r.push([a,a+(z%3?30:60)])}return r};
+const cabe=(k,c,m,du)=>!ocupa(k,c).some(([a,b])=>m<b&&m+du>a),silla=(k,m)=>{const du=S[E.s][3];return E.c?(cabe(k,E.c,m,du)?E.c:0):cabe(k,1,m,du)?1:cabe(k,2,m,du)?2:0};
+const horas=k=>{const d=dia(k),n=ahora(),min=k===iso(n)?n.getHours()*60+n.getMinutes()+20:0,r=[];for(let m=abre(d);m+S[E.s][3]<=CIE;m+=30)if(m>=min)r.push([m,silla(k,m)]);return r};
+const dias=()=>{const r=[],n=ahora();for(let i=0;r.length<14&&i<16;i++){const k=iso(new Date(n.getFullYear(),n.getMonth(),n.getDate()+i));if(horas(k).some(h=>h[1]))r.push(k)}return r};
+const op=(v,on,b,t)=>`<button type="button" data-v="${v}" aria-pressed="${on}"><b>${b}</b><span>${t}</span></button>`;
+function pinta(foco){const p=E.p,ok=p===5;
+ $$('.paso').forEach(x=>x.classList.toggle('on',+x.dataset.p===p));$('#rv').classList.toggle('lista',ok);$('#nv').style.display=ok?'none':'';$('#er').textContent='';
+ $('.poste i').style.width=p*25+'%';$('.poste').setAttribute('aria-valuenow',Math.min(4,p));$('#at').style.display=p>1?'':'none';$('#sg').textContent=p===4?'Apartar mi silla':'Seguir';
+ $('#oS').innerHTML=S.map((s,i)=>op(i,E.s===i,s[0],`${L(s[2])}, ${s[3]} min`)).join('');$('#oC').innerHTML=C.map((c,i)=>op(i,E.c===i,c,CD[i])).join('');
+ if(p===3){const D=dias();if(!D.includes(E.d)){E.d=D[0];E.h=null}const x=$('#oD').scrollLeft;$('#oD').innerHTML=D.map(k=>`<button type="button" data-v="${k}" aria-pressed="${k===E.d}" aria-label="${fmt(k,{weekday:'long',day:'numeric',month:'long'})}">${k===iso(ahora())?'Hoy':fmt(k,{weekday:'short'}).replace('.','')}<b>${dia(k).getDate()}</b>${fmt(k,{month:'short'}).replace('.','')}</button>`).join('');$('#oD').scrollLeft=x;
+  const H=horas(E.d);if(!H.some(h=>h[0]===E.h&&h[1]))E.h=null;$('#oH').innerHTML=[['Mañana',h=>h[0]<720],['Tarde',h=>h[0]>=720]].map(([t,f])=>{const a=H.filter(f);return a.length?`<p class="sub">${t}</p><div class="hrs">${a.map(h=>`<button type="button" data-v="${h[0]}" aria-pressed="${h[0]===E.h}" ${h[1]?'':'disabled'}>${hora(h[0])}</button>`).join('')}</div>`:''}).join('')}
+ const s=S[E.s],f=[['Servicio',s?.[0]||'Por elegir'],['Duración',s?s[3]+' min':'—'],['Silla',E.q?C[E.q]:C[E.c]],['Día',E.d&&(p>2)?fmt(E.d,{weekday:'long',day:'numeric',month:'long'}):'Por elegir'],['Hora',E.h!=null?hora(E.h):'Por elegir']];
+ if(ok)f.push(['A nombre de',E.n]);const dl=$('#rz');dl.textContent='';f.forEach(([a,b])=>{const d=document.createElement('div'),t=document.createElement('dt'),v=document.createElement('dd');t.textContent=a;v.textContent=b;d.append(t,v);dl.append(d)});
+ $('#to').innerHTML=LH(s?s[2]:0);$('#cod').textContent=ok?E.id:'Tu cita';
+ if(ok){const cu=fmt(E.d,{weekday:'long',day:'numeric',month:'long'});$('#ltit').textContent=`${E.n.split(' ')[0]}, tu silla te espera`;$('#ltx').textContent=`Nos vemos el ${cu} a las ${hora(E.h)}, en la ${C[E.q].toLowerCase()}. Mandá el mensaje para confirmar y llegá 5 minutos antes.`;
+  $('#wa').href='https://wa.me/?text='+encodeURIComponent(`Hola, Valhalla. Quiero confirmar mi cita ${E.id}:\n\nServicio: ${s[0]} (${L(s[2])})\nDía: ${cu}\nHora: ${hora(E.h)}\nSilla: ${C[E.q]}\nNombre: ${E.n}\nWhatsApp: ${E.t}${E.o?'\nNota: '+E.o:''}`);
+  const z=m=>E.d.replaceAll('-','')+'T'+String(Math.floor(m/60)).padStart(2,'0')+String(m%60).padStart(2,'0')+'00';$('#gc').href='https://calendar.google.com/calendar/render?action=TEMPLATE&'+new URLSearchParams({text:`${s[0]} en Valhalla Barbershop`,dates:z(E.h)+'/'+z(E.h+s[3]),ctz:'America/Tegucigalpa',location:'Plaza Valencia, Colonia América, Tegucigalpa',details:`Cita ${E.id}, ${C[E.q]}`})}
+ if(foco){const t=$('.paso.on legend,.paso.on h3');t.focus({preventScroll:true});const y=$('#reserva').getBoundingClientRect().top;if(y<-40||y>200)$('#reserva').scrollIntoView({behavior:RM?'auto':'smooth'})}}
+const elige=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;f(b.dataset.v);pinta();$(id+` [data-v="${b.dataset.v}"]`)?.focus({preventScroll:true})});
+elige('#oS',v=>{E.s=+v;E.h=null});elige('#oC',v=>{E.c=+v;E.q=null;E.h=null});elige('#oD',v=>{E.d=v;E.h=null});elige('#oH',v=>{E.h=+v;E.q=silla(E.d,+v)});
+const falla=(t,i)=>{$('#er').textContent=t;if(i){i.setAttribute('aria-invalid','true');i.focus()}};
+$('#fr').addEventListener('input',e=>{e.target.removeAttribute('aria-invalid');$('#er').textContent=''});
+$('#fr').addEventListener('submit',e=>{e.preventDefault();
+ if(E.p===1&&E.s==null)return falla('Escogé un servicio para seguir.');if(E.p===3&&E.h==null)return falla('Escogé una hora libre para seguir.');
+ if(E.p===4){const n=$('#nom').value.trim(),t=$('#tel').value.trim(),dg=t.replace(/\D/g,'');if(n.length<2)return falla('Escribí tu nombre.',$('#nom'));if(dg.length<8)return falla('Escribí un número de 8 dígitos o más.',$('#tel'));
+  if(!horas(E.d).some(h=>h[0]===E.h&&h[1])){E.p=3;E.h=null;pinta(1);return falla('Esa hora ya pasó. Escogé otra.')}
+  Object.assign(E,{n,t,o:$('#not').value.trim(),q:silla(E.d,E.h),id:E.id||'V-'+(1000+Math.floor(Math.random()*9000))});E.p=5;guarda(E);return pinta(1)}
+ E.p++;pinta(1)});
+$('#at').addEventListener('click',()=>{E.p--;pinta(1)});$('#cam').addEventListener('click',()=>{E.p=3;pinta(1)});
+$('#can').addEventListener('click',()=>{guarda(null);E={p:1,s:null,c:0,d:null,h:null,q:null,id:null};pinta(1);$('#er').textContent='Cita cancelada. Podés apartar otra cuando querás.'});
+const campos=()=>{[['#nom','n'],['#tel','t'],['#not','o']].forEach(([i,k])=>{if(E[k])$(i).value=E[k]})};
+{const g=lee();if(g&&S[g.s]&&g.d>=iso(ahora())&&g.id&&g.n)E=g;else if(g)guarda(null)}campos();pinta();
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({E:{...E,n:E.n||$('#nom').value,t:E.t||$('#tel').value,o:E.o||$('#not').value}}));hot?.ready?.(d=>{if(d?.E){E=d.E;campos();pinta()}});
+
+/* ---- reflejo de los espejos y botón fijo ---- */
+if(!RM&&matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{const g=(e.clientX/innerWidth-.5)*70+'%';$$('.esp').forEach(x=>x.style.setProperty('--g',g))},{passive:true});
+const vis={};const ob=new IntersectionObserver(es=>{es.forEach(e=>vis[e.target.id]=e.isIntersecting);$('.fijo').classList.toggle('on',!vis.inicio&&!vis.reserva)});ob.observe($('#inicio'));ob.observe($('#reserva'));
+}
+</script>
+</body></html>
